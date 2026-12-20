@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OPAL MVP</title>
-<meta name="claude:search" content="A clickable web app prototype of OPAL, a mobile-first health records app. Patients sign in or register, upload and review medical records, and share them with a clinic using a time-limited code; providers pick their hospital, open shared records, write patient reports and verify uploaded records. Green-and-white phone-style screens with forms, steppers and status banners.">
+<meta name="claude:search" content="A clickable web app prototype of OPAL, a health records app with phone and desktop layouts. Patients sign in or register, upload and review medical records, and share them with a clinic using a time-limited code; providers pick their hospital, open shared records, write patient reports and verify uploaded records. Green-and-white phone-style screens with forms, steppers and status banners.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -118,6 +118,54 @@ textarea.inp{min-height:90px;resize:vertical}
 .jump{position:fixed;right:14px;bottom:14px;z-index:20;background:var(--ink);color:var(--card);border:0;border-radius:99px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0/.25)}
 .jl{display:grid;gap:4px}.jl h3{font-size:13px;color:var(--muted);margin:12px 0 4px}.jl button{text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}.jl button:hover{background:var(--mint)}
 .ehr{background:#1d3557;color:#fff;margin:-8px -20px 16px;padding:14px 20px;display:flex;gap:10px;align-items:center;font-weight:700}
+</style>
+<style>
+/* ---------- desktop (>=1024px) ---------- */
+body.desk .wrap{padding:0;display:block}
+body.desk .phone{max-width:none;min-height:100vh;border:0;border-radius:0;box-shadow:none;overflow:visible;background:var(--bg)}
+body.desk .top,body.desk .wave{display:none}
+body.desk main{padding:0;min-height:0}
+body.desk h1{font-size:34px}
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+.side{background:var(--card);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.side .logo{margin:0 10px 24px}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;border:0;background:none;cursor:pointer;font-weight:600;color:var(--muted);text-align:left;width:100%;font-size:15px}
+.nav:hover{background:var(--mint);color:var(--ink)}.nav.on{background:var(--mint);color:var(--g)}
+.nav .ct{margin-left:auto;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--amberbg);color:var(--amber)}
+.who{margin-top:auto;border-top:1px solid var(--line);padding:14px 10px 0;display:flex;gap:10px;align-items:center}
+.who .av{width:36px;height:36px;border-radius:50%;background:var(--g);color:var(--on-g);display:grid;place-items:center;font-weight:700;flex:none}
+.dtop{display:flex;align-items:center;gap:18px;padding:16px 40px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5;min-height:64px}
+.dtop h2{margin:0;font-size:16px;color:var(--muted);font-weight:600}.dtop .sp{flex:1}
+.dbody{padding:32px 40px 56px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;max-width:1280px}
+.dbody.solo{grid-template-columns:minmax(0,720px)}.dbody.wide{grid-template-columns:minmax(0,1fr)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px}
+.aside{display:flex;flex-direction:column;gap:14px;position:sticky;top:96px;align-self:start}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh}
+.brand{background:var(--g);color:var(--on-g);padding:48px 56px;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
+.brand .logo{color:var(--on-g)}.brand .logo i{background:var(--on-g);color:var(--g)}
+.brand h1{font-size:46px;line-height:1.05;margin:auto 0 0;max-width:520px}
+.brand p{opacity:.9;font-size:18px;max-width:480px;margin:0}
+.brand ul{list-style:none;padding:0;margin:8px 0 auto;display:grid;gap:14px;max-width:480px}.brand li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.brand:after{content:"";position:absolute;right:-120px;bottom:-140px;width:420px;height:420px;border-radius:50%;background:rgb(255 255 255/.08)}
+.brand .lnk{color:var(--on-g)}
+.form{display:flex;align-items:center;justify-content:center;padding:48px;background:var(--card)}
+.form>div{width:100%;max-width:470px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.stat b{display:block;font-size:32px;line-height:1.1;margin-top:6px}.stat span{color:var(--muted);font-size:14px}
+.big{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;cursor:pointer;text-align:left;width:100%}
+.big:hover{border-color:var(--g)}.big .ic{width:48px;height:48px;border-radius:12px;background:var(--mint);color:var(--g);display:grid;place-items:center}
+.big b{font-size:18px}.big span{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card>header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}.card>header h3{margin:0;font-size:16px;flex:1}
+table.t{width:100%;border-collapse:collapse;font-size:14px}.t th{text-align:left;color:var(--muted);font-weight:600;padding:10px 20px;font-size:13px}.t td{padding:13px 20px;border-top:1px solid var(--line)}
+.t tr.go{cursor:pointer}.t tr.go:hover td{background:var(--mint)}
+.md{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
+.tile.sel{border-color:var(--g);background:var(--mint)}
+.vs{display:grid;gap:2px}.vs button{display:flex;gap:10px;align-items:center;border:0;background:none;padding:9px 10px;border-radius:10px;text-align:left;font-size:14px;color:var(--muted);cursor:default}
+.vs button i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;flex:none}
+.vs .done{color:var(--ink);cursor:pointer}.vs .done i{background:var(--g);border-color:var(--g);color:var(--on-g)}.vs .on{color:var(--g);font-weight:700;background:var(--mint)}.vs .on i{border-color:var(--g)}
+.qc{display:flex;gap:10px}.qc .btn{width:auto;flex:none}
 </style>
 <div class="wrap"><div class="phone" id="app"><main><p class="muted">Loading OPAL…</p></main></div></div>
 <button class="jump" id="jumpBtn" type="button" aria-label="Jump to any screen">All screens</button>
@@ -509,9 +557,64 @@ V['d-verified']={t:'Provider: record verified',g:'Provider: verify records',r:()
 function qr(code){let h=0;for(const c of code)h=(h*31+c.charCodeAt(0))>>>0;const a=[];const fin=(x,y)=>{for(const[ox,oy]of[[0,0],[14,0],[0,14]]){const dx=x-ox,dy=y-oy;if(dx>=0&&dx<7&&dy>=0&&dy<7)return(dx===0||dx===6||dy===0||dy===6||(dx>1&&dx<5&&dy>1&&dy<5))?1:0}return -1};
 for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=fin(x,y);if(f>=0)a.push(f);else{h=(h*1103515245+12345)>>>0;a.push((h>>16)&1)}}return a}
 
+/* ---------- desktop layout (>=1024px) ---------- */
+const mq=matchMedia('(min-width:1024px)');
+const AUTHP=['landing','p-welcome','p-signin','p-manual-signin','p-forgot','p-register','p-reg-1','p-reg-2','p-reg-3'],AUTHD=['d-hospital','d-ehr','d-token'];
+const SHARE=['p-records','p-choose','p-duration','p-confirm','p-code'],ADD=['p-add','p-analyzing','p-found','p-invalid','p-review','p-success','p-bwell'];
+const kind=s=>AUTHP.includes(s)?'authp':AUTHD.includes(s)?'authd':s.startsWith('d-')?'prov':'pat';
+const NAVP=[['p-home','Home','user'],['@startAdd','Add a record','fileplus'],['@startShare','Share with a clinic','share'],['notifications','Notifications','bell']];
+const NAVD=[['d-home','Home','doc'],['d-code','View a patient record','key'],['d-patients','My patients','users'],['@startReport','Patient report','clip'],['d-verify','Verify records','badgec']];
+const group=s=>ADD.includes(s)||(s==='p-consent'&&S.consentMode==='add')?'@startAdd':SHARE.includes(s)||s==='p-none'||s==='p-consent'?'@startShare':['d-record','d-expired'].includes(s)?'d-code':s==='d-report'?'@startReport':s.startsWith('d-verif')||s==='d-reason'?'d-verify':s;
+const navBtn=([to,l,i],on,ct)=>`<button class="nav ${on?'on':''}" ${to[0]==='@'?`data-act="${to.slice(1)}"`:`data-go="${to}"`}>${ic(i,20)}${l}${ct?`<span class="ct">${ct}</span>`:''}</button>`;
+const BRAND={authp:['Your health records, in one safe place','Get your records, add paper records, and share them with a clinic, from any device.',[['lock','Opal cannot read your records. They are locked on your device first.'],['check','You choose what to share, and for how long.'],['shield','Your records stay with b.well, not with Opal.']]],
+ authd:['Clinician access to OPAL','Open records your patients share with you, write visit reports, and verify uploaded records.',[['hosp','Sign in through your own hospital.'],['lock','OPAL never sees your hospital password.'],['clock','Patient access ends automatically.']]]};
+function shell(body,s){const k=kind(s),v=V[s];
+ if(k==='authp'||k==='authd'){const[b1,b2,pts]=BRAND[k];return `<div class="split"><div class="brand"><div class="row" style="align-items:center;flex:none"><button class="logo" data-act="logo" aria-label="OPAL home"><i>${ic('shield',18)}</i>Opal</button><span style="flex:1"></span><button class="lnk" data-act="help">Help</button></div><h1>${b1}</h1><p>${b2}</p><ul>${pts.map(([i,t])=>`<li>${ic(i,22)}<span>${t}</span></li>`).join('')}</ul><div class="xs" style="opacity:.75">Prototype · sample data only</div></div><div class="form"><div>${body}</div></div></div>`}
+ const prov=k==='prov',on=group(s),nm=prov?(S.doc?.name||'Dr. Patel'):`${S.user?.first||'Kayla'} ${S.user?.last||''}`,aside=v.aside?.()||'';
+ const nav=(prov?NAVD:NAVP).map(n=>navBtn(n,n[0]===on,prov&&n[0]==='d-verify'&&S.verify.length?S.verify.length:!prov&&n[0]==='notifications'&&S.notes.some(x=>x.unread)?S.notes.filter(x=>x.unread).length:0)).join('');
+ return `<div class="shell"><nav class="side" aria-label="Main"><button class="logo" data-act="logo" aria-label="OPAL home"><i>${ic('shield',18)}</i>Opal</button>${nav}
+<div class="who"><span class="av">${esc(nm.replace('Dr. ','')[0]||'?')}</span><div style="flex:1"><b class="sm">${esc(nm)}</b><div class="xs muted">${prov?esc(S.hospital||'Riverside Health'):'Patient'}</div></div></div>
+<div class="row" style="padding:10px 10px 0;gap:16px;flex:none"><button class="lnk" data-act="help" style="flex:none">Need help?</button><button class="lnk" data-act="signout" style="flex:none">Sign out</button></div></nav>
+<div><div class="dtop"><h2>${esc(v.t.replace(/^Provider: /,''))}</h2><span class="sp"></span>${prov?`<span class="pill">${ic('hosp',14)}${esc(S.hospital||'Riverside Health')}</span>`:`<button class="bell" data-go="notifications" aria-label="Notifications">${ic('bell',22)}${S.notes.some(n=>n.unread)?'<b></b>':''}</button>`}</div>
+<div class="dbody ${v.d?'wide':aside?'':'solo'}"><div class="${v.d?'':'panel'}">${body}</div>${aside?`<aside class="aside">${aside}</aside>`:''}</div></div></div>`}
+
+/* desktop-only screens and side panels */
+V['p-home'].d=()=>`<main><div class="muted">Welcome back</div><h1 style="margin-top:2px">Hi, ${esc(S.user?.first||'there')}</h1>
+${S.flash==='saved'?banner('ok','Record saved. ','It\'s stored with b.well and ready to share.'):''}
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:20px;align-items:start"><div>
+<div class="grid2" style="margin-bottom:24px"><button class="big" data-act="startShare"><span class="ic">${ic('share',24)}</span><b>Share with a clinic</b><span>Choose what to share, and for how long.</span></button><button class="big" data-act="startAdd"><span class="ic">${ic('fileplus',24)}</span><b>Add a record</b><span>Upload or take a photo of a record.</span></button></div>
+<div class="card"><header><h3>My records (${S.records.length})</h3><button class="lnk" data-act="startAdd">+ Add a record</button></header>
+${S.records.length?`<table class="t"><thead><tr><th>Record</th><th>Facility</th><th>Date</th><th>Status</th></tr></thead><tbody>${S.records.map(r=>`<tr><td><b>${esc(r.title)}</b></td><td>${esc(r.facility)}</td><td>${esc(r.date)}</td><td><span class="pill">${r.verified?'Verified':'Saved'}</span></td></tr>`).join('')}</tbody></table>`:`<p class="muted sm" style="padding:20px;margin:0">No records yet. Add one to start sharing.</p>`}</div></div>
+<div class="stack"><div class="card"><header><h3>Recent activity</h3><button class="lnk" data-go="notifications">See all</button></header><div style="padding:0 20px">${S.notes.slice(0,4).map(n=>`<div class="ntf ${n.unread?'unread':''}"><span class="ic">${ic(n.ic,18)}</span><div><b class="sm">${esc(n.t)}</b><div class="xs muted">${esc(n.d)}</div></div></div>`).join('')}</div></div>
+<div class="mint row" style="gap:10px;align-items:flex-start"><span style="color:var(--g);flex:none">${ic('lock')}</span><span class="sm">Your records stay with b.well. Opal cannot read them.</span></div></div></div></main>`;
+
+V['d-home'].d=()=>{const act=S.shares.filter(x=>x.exp>Date.now()).length,pts=S.shares.filter(x=>x.viewed);return `<main><div class="muted">${esc(S.hospital||'Riverside Health')}</div><h1 style="margin-top:2px">Hi, ${esc(S.doc?.name||'Dr. Patel')}</h1>
+${S.flash==='report-sent'?banner('ok','Report sent. ','The patient report was submitted and added to their record.'):''}${S.flash==='verified'?banner('ok','Record verified. ','The patient will see a verified badge.'):''}${S.flash==='not-verified'?banner('warn','Record not verified. ','The patient was told why.'):''}
+<div class="grid4" style="margin:20px 0 24px"><div class="stat"><span>Active shares</span><b>${act}</b></div><div class="stat"><span>Records to verify</span><b>${S.verify.length}</b></div><div class="stat"><span>My patients</span><b>${pts.length}</b></div><div class="stat"><span>Reports sent</span><b>${S.reportsSent||0}</b></div></div>
+<div class="grid2" style="margin-bottom:24px"><div class="card" style="padding:22px"><b>Open a shared record</b><p class="muted sm" style="margin:4px 0 12px">Enter the 6-character code the patient gave you.</p>${S.flash==='badcode'?banner('err','We couldn\'t find that code. ','',false):''}<div class="qc"><input class="inp" id="dc" placeholder="Ex: OPL-4K7" autocomplete="off" aria-label="Sharing code" style="text-transform:uppercase;letter-spacing:.1em;font-weight:700"><button class="btn" data-act="openCode">View record</button></div>${errs.dc?`<div class="ferr">${ic('alert',14)}${errs.dc}</div>`:''}<div class="xs muted" style="margin-top:8px">Try OPL-4K7 (active) or OPL-9X2 (expired).</div></div>
+<div class="card" style="padding:22px"><b>Create a patient report</b><p class="muted sm" style="margin:4px 0 12px">Document a visit in six short steps.</p><button class="btn" data-act="startReport" style="width:auto">${ic('clip',18)}Start a report</button></div></div>
+<div class="grid2" style="align-items:start"><div class="card"><header><h3>My patients</h3><button class="lnk" data-go="d-patients">See all</button></header>${pts.length?`<table class="t"><thead><tr><th>Patient</th><th>Shared</th><th>Status</th></tr></thead><tbody>${pts.map(x=>`<tr class="go" data-act="openShare" data-v="${x.code}"><td><b>${esc(x.patient)}</b></td><td>${x.cats.length} categories</td><td><span class="pill ${x.exp<Date.now()?'warn':''}">${x.exp<Date.now()?'Expired':'Active'}</span></td></tr>`).join('')}</tbody></table>`:'<p class="muted sm" style="padding:20px;margin:0">No patients yet. Open a sharing code to add one.</p>'}</div>
+<div class="card"><header><h3>Verify queue</h3><button class="lnk" data-go="d-verify">Open</button></header>${S.verify.length?`<table class="t"><tbody>${S.verify.map(v=>`<tr class="go" data-act="openVerify" data-v="${v.id}"><td><b>${esc(v.title)}</b><div class="xs muted">${esc(v.patient)}</div></td><td style="text-align:right"><span class="pill warn">Unverified</span></td></tr>`).join('')}</tbody></table>`:'<p class="muted sm" style="padding:20px;margin:0">All caught up.</p>'}</div></div></main>`};
+
+const reviewInner=v=>{const keys=Object.keys(v.fields),all=keys.every(k=>v.marks[k]==='ok'),no=keys.filter(k=>v.marks[k]==='no').length;return `<div class="row" style="align-items:center"><div><h2 style="margin:0">${esc(v.title)}</h2><div class="sm muted">Uploaded by ${esc(v.patient)}. Mark each field as correct or incorrect.</div></div><span class="pill warn" style="flex:none">Unverified</span></div>
+<div style="margin-top:8px">${keys.map(k=>`<div class="vrow"><span class="k">${esc(k)}</span><span class="v">${esc(v.fields[k])}</span><button class="vbtn ok ${v.marks[k]==='ok'?'on':''}" data-act="mark" data-k="${esc(k)}" data-v="ok" aria-label="${esc(k)} is correct">${ic('check',18,2.4)}</button><button class="vbtn no ${v.marks[k]==='no'?'on':''}" data-act="mark" data-k="${esc(k)}" data-v="no" aria-label="${esc(k)} is incorrect">${ic('x',18,2.4)}</button></div>`).join('')}</div>
+<div class="row" style="align-items:center;margin-top:16px;flex-wrap:wrap"><button class="lnk" data-act="markAll" style="flex:none">Mark all as correct</button><span style="flex:1"></span><button class="btn danger" data-go="d-reason" style="width:auto;flex:none">Don't verify${no?' ('+no+')':''}</button><button class="btn" data-act="doVerify" ${all?'':'disabled'} style="width:auto;flex:none">${ic('badgec',18)}Verify record</button></div>`};
+V['d-verify'].d=V['d-verify-review'].d=()=>{const v=S.verify.find(x=>x.id===S.cur);return `<main><h1>Verify records</h1><p class="muted">Patients uploaded these records and named your facility. Check each one against your system.</p>
+${S.verify.length?`<div class="md"><div class="stack">${S.verify.map(x=>`<button class="tile ${x.id===S.cur?'sel':''}" data-act="openVerify" data-v="${x.id}"><span class="ic">${ic('file',22)}</span><div><b>${esc(x.title)}</b><span>${esc(x.patient)} · ${esc(x.fields['Date of service'])}</span></div></button>`).join('')}</div><div class="card" style="padding:24px">${v?reviewInner(v):`<div class="center muted" style="padding:40px 0">${ic('badgec',40)}<p style="margin-top:10px">Select a record on the left to review it.</p></div>`}</div></div>`:`<div class="card center" style="padding:48px">${ic('checkc',48)}<h2 style="margin-top:10px">All caught up</h2><p class="muted sm">No records waiting for review.</p></div>`}</main>`};
+
+const stepsAside=(title,steps,cur,extra='')=>`<div class="card" style="padding:18px"><b class="sm">${title}</b><div class="vs" style="margin-top:10px">${steps.map((l,i)=>`<button class="${i<cur?'done':i===cur?'on':''}" tabindex="-1"><i>${i<cur?ic('check',13,3):i+1}</i>${l}</button>`).join('')}</div></div>${extra}`;
+const shareSummary=()=>{const recs=S.records.filter(r=>S.share.ids.includes(r.id)),d=DURS.find(x=>x[0]===S.share.dur);return `<div class="card" style="padding:18px"><b class="sm">What the clinic will see</b><div class="xs muted" style="margin-top:10px">Records</div><div class="sm">${recs.length?recs.map(r=>esc(r.title)).join('<br>'):'None selected yet'}</div><div class="xs muted" style="margin-top:10px">Information</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">${S.share.cats.length?S.share.cats.map(c=>`<span class="pill">${esc(c)}</span>`).join(''):'<span class="sm">—</span>'}</div><div class="xs muted" style="margin-top:10px">Access</div><div class="sm">${d?d[1]:'—'}</div></div>`};
+SHARE.forEach((s,i)=>V[s].aside=()=>stepsAside('Share with a clinic',['Pick records','Choose information','Set time limit','Confirm','Get your code'],i,i<4?shareSummary():''));
+const ADDS=['Upload','Check details','Review','Saved to b.well'],addStep={'p-add':0,'p-analyzing':1,'p-found':1,'p-invalid':1,'p-review':2,'p-success':4,'p-bwell':3};
+ADD.forEach(s=>V[s].aside=()=>stepsAside('Add a record',ADDS,addStep[s],`<div class="mint row" style="gap:10px;align-items:flex-start"><span style="color:var(--g);flex:none">${ic('lock')}</span><span class="sm">Files are encrypted on your device. Location and device details are removed before upload.</span></div>`));
+V['d-report'].aside=()=>`<div class="card" style="padding:18px"><b class="sm">Patient report</b><div class="vs" style="margin-top:10px">${RL.map((l,i)=>`<button class="${i+1<S.rstep?'done':i+1===S.rstep?'on':''}" ${i+1<S.rstep?`data-act="rjump" data-v="${i+1}"`:'tabindex="-1"'}><i>${i+1<S.rstep?ic('check',13,3):i+1}</i>${l}</button>`).join('')}</div></div><div class="note">${ic('info',16)}Your progress is kept as you move between steps.</div>`;
+V['d-record'].aside=()=>{const x=S.shares.find(y=>y.code===S.cur);if(!x)return '';return `<div class="card" style="padding:18px"><div class="row" style="align-items:center;gap:12px"><span class="av" style="width:44px;height:44px;border-radius:50%;background:var(--mint);color:var(--g);display:grid;place-items:center;flex:none">${ic('user',22)}</span><div><b>${esc(x.patient)}</b><div class="xs muted">DOB ${esc(x.dob||'—')}</div></div></div><div class="kv" style="margin-top:10px"><div>Code</div><div>${x.code.slice(0,3)}-${x.code.slice(3)}</div><div>Access ends</div><div>${x.once?'After this view':fmt(new Date(x.exp))}</div><div>Categories</div><div>${x.cats.length}</div></div></div><div class="note">${ic('lock',16)}Read only. Nothing is stored on this device.</div>`};
+V['notifications'].aside=()=>`<div class="mint row" style="gap:10px;align-items:flex-start"><span style="color:var(--g);flex:none">${ic('info')}</span><span class="sm">You'll see a notification whenever a clinic opens your shared records or a code is about to expire.</span></div>`;
+mq.addEventListener?.('change',()=>render());
+
 /* ---------- router ---------- */
 const app=document.getElementById('app'),layer=document.getElementById('layer');
-function render(){const v=V[S.screen]||V.landing;app.innerHTML=v.r();save();if(S.screen==='p-analyzing')runAnalyze();if(S.screen==='d-token')setTimeout(()=>{if(S.screen==='d-token'){S.doc={name:'Dr. '+(['Patel','Nguyen','Okoye','Brooks'][S.hospital?.length%4||0])};go('d-home',false);stack=['landing','d-home']}},1400)}
+function render(){const sc=V[S.screen]?S.screen:'landing',v=V[sc],desk=mq.matches;document.body.classList.toggle('desk',desk);app.innerHTML=desk?shell(v.d?v.d():v.r(),sc):v.r();save();if(S.screen==='p-analyzing')runAnalyze();if(S.screen==='d-token')setTimeout(()=>{if(S.screen==='d-token'){S.doc={name:'Dr. '+(['Patel','Nguyen','Okoye','Brooks'][S.hospital?.length%4||0])};go('d-home',false);stack=['landing','d-home']}},1400)}
 function go(s,push=true,keepFlash){if(push&&S.screen&&S.screen!==s)stack.push(S.screen);if(!keepFlash)S.flash=null;errs={};S.screen=s;if(location.hash.slice(1)!==s)history.replaceState(null,'','#'+s);render();app.scrollTop=0;scrollTo(0,0)}
 function back(){errs={};S.flash=null;const p=stack.pop();go(p||'landing',false)}
 const flash=(f,s)=>{S.flash=f;if(s)go(s,true,true);else{errs={};render()}};
@@ -601,7 +704,7 @@ startReport(){S.report={};S.rstep=1;go('d-report')},
 rnext(){const n=S.rstep;if(n<6){const st=RSTEPS[n-1];errs={};st.f.forEach(([id,l,req])=>{S.report[id]=val(id);if(req&&!S.report[id])errs[id]=l.replace(' (optional)','')+' is required.'});
  if(S.report['rp-dob']&&new Date(S.report['rp-dob'])>today)errs['rp-dob']='Date of birth can\'t be in the future.';if(n===2&&S.report['rp-date']&&new Date(S.report['rp-date'])>today)errs['rp-date']='Date of service can\'t be in the future.';
  if(Object.keys(errs).length)return render();S.rstep++;render();scrollTo(0,0)}
- else{stack=['landing'];S.flash='report-sent';go('d-home',false,true)}},
+ else{stack=['landing'];S.reportsSent=(S.reportsSent||0)+1;S.flash='report-sent';go('d-home',false,true)}},
 rback(){if(S.rstep===1)return A.rhome();if(S.rstep<6)RSTEPS[S.rstep-1].f.forEach(([id])=>S.report[id]=val(id));
  modal(`<h2>Go back to the previous step?</h2><p class="muted sm">What you've entered on this step is kept.</p><div class="stack"><button class="btn" data-act="rbackOk">Go back</button><button class="btn ghost" data-act="closeModal">Stay here</button></div>`)},
 rbackOk(){closeModal();S.rstep--;errs={};render()},

@@ -8,6 +8,10 @@ Live prototype: **https://opal-mvp.netlify.app** (deploys automatically from `ma
 
 Also available as a Claude artifact: https://claude.ai/artifact/6NLW7mhxyABSDAztzEQa4L
 
+## Layouts
+
+One file, two layouts. Under 1024px wide it shows the phone screens from the Figma flow. At 1024px and wider it switches to a desktop layout: a sidebar app shell for patients and providers, split sign-in and registration screens, desktop dashboards for both homes, a side-by-side verify queue, and step/summary panels beside the share, add-a-record and patient-report flows. Resize the window to switch.
+
 ## Running it
 
 It's one self-contained file. No build step, no dependencies.
