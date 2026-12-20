@@ -4,7 +4,9 @@ Clickable web prototype of the OPAL MVP, built from the **"Mobile Version"** flo
 
 OPAL lets patients keep their health records in b.well, add paper records by photo or upload, and share them with a clinic through a time-limited code. Providers sign in through their hospital, open shared records, write patient reports and verify records that patients upload.
 
-Live prototype: https://claude.ai/artifact/6NLW7mhxyABSDAztzEQa4L
+Live prototype: **https://opal-mvp.netlify.app** (deploys automatically from `main`; pull requests get preview links)
+
+Also available as a Claude artifact: https://claude.ai/artifact/6NLW7mhxyABSDAztzEQa4L
 
 ## Running it
 
@@ -16,7 +18,7 @@ open index.html          # macOS
 python3 -m http.server 8000   # then visit http://localhost:8000
 ```
 
-It also works as-is on GitHub Pages or Netlify (point it at the repo root).
+Hosted on Netlify from the repo root with no build command. Every merge to `main` redeploys https://opal-mvp.netlify.app.
 
 All data is sample data held in memory (and `sessionStorage`) in the browser tab. Nothing is sent anywhere. CLEAR1, b.well and hospital EHR sign-in are **simulated**.
 
