@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Design sync</title>
+<body style="font:14px system-ui;padding:24px"><p id="o">Working…</p>
+<script>
+(async()=>{const o=document.getElementById('o');try{
+const u=decodeURIComponent(location.hash.slice(1));const p=new URL(u);
+if(p.protocol!=='https:'||p.host!=='mcp.figma.com'||!p.pathname.startsWith('/mcp/upload/'))throw new Error('Not a Figma upload link');
+const b=await(await fetch('figma-payload.png',{cache:'no-store'})).blob();
+const fd=new FormData();fd.append('file',new File([b],'opal-figma-payload.png',{type:'image/png'}));
+const r=await fetch(u,{method:'POST',body:fd});o.textContent='size '+b.size+' status '+r.status+' '+(await r.text()).slice(0,300);
+}catch(e){o.textContent='Error: '+e.message}})();
+</script>
