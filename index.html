@@ -592,7 +592,7 @@ ${S.flash==='saved'?banner('ok','Record saved. ','It\'s stored with b.well and r
 <button class="tile" data-act="startAdd"><span class="ic">${ic('fileplus',22)}</span><div><b>Add a record</b><span>Upload or take a photo of a record</span></div><span class="chev">${ic('chev')}</span></button></div>
 <div class="cap">My records (${S.records.length})</div>
 ${S.records.length?`<div class="stack">${S.records.map(r=>`<button class="tile" data-act="openRecord" data-v="${r.id}" style="padding:12px"><span style="color:var(--g);flex:none">${ic('file')}</span><div><b class="sm">${esc(r.title)}</b><span>${esc(r.facility)} · ${esc(r.date)}</span></div><span class="pill" style="flex:none;margin-left:auto">${r.verified?'Verified':'Saved'}</span><span class="chev" style="margin-left:6px">${ic('chev',18)}</span></button>`).join('')}</div>`:`<p class="sm muted">No records yet. Add one to start sharing.</p>`}
-<button class="lnk" data-act="fhirMine" style="align-self:flex-start;margin-top:12px">Export all my records (FHIR R4)</button><div class="foot" style="justify-content:flex-start">${ic('lock',16)}You decide who sees your records, and for how long.</div><div class="wave"></div></main>`};
+<div class="foot" style="justify-content:flex-start">${ic('lock',16)}You decide who sees your records, and for how long.</div><div class="wave"></div></main>`};
 
 V.notifications={t:'Notifications',g:'Patient: home',r:()=>`${top({out:1})}<main>
 <div class="row" style="align-items:center"><h1>Notifications</h1><button class="lnk" data-act="readAll" style="flex:none">Mark all as read</button></div>
@@ -803,7 +803,8 @@ V['d-verified']={t:'Provider: record verified',g:'Provider: verify records',r:()
 const chip=(sys,code)=>`<span class="cd">${sys} ${esc(code)}</span>`;
 const fmtD=iso=>{const [y,m,d]=String(iso).slice(0,10).split('-');return d?`${m}/${d}/${y}`:iso};
 const sec=(t,b,x='')=>`<div class="box rsec"${x}><b class="sm">${t}</b>${b}</div>`;
-function recBody(r){const i=r.info||{};let b='';
+function recBody(r){try{return recBody0(r)}catch(e){return `<div class="box sm">${esc(r.detail||'')}</div>`}}
+function recBody0(r){const i=r.info||{};let b='';
  if(i.kind==='visit'){b=sec('Reason for visit',`<p class="sm muted" style="margin:4px 0 0">${esc(i.reason)}</p>`)
  +sec('Vitals',`<div class="vit">${i.vitals.map(([l,lo,v,u,show])=>`<div><span class="xs muted">${esc(l)}</span><b>${Array.isArray(v)?v.join('/'):v} <small>${esc(show)}</small></b>${chip('LOINC',lo)}</div>`).join('')}</div>`)
  +(i.exam?sec('Exam',`<p class="sm" style="margin:4px 0 0">${esc(i.exam)}</p>`):'')
@@ -825,19 +826,12 @@ function recBody(r){const i=r.info||{};let b='';
  else if(i.kind==='allergy'){b=`<div class="stack">${i.rows.map(([s,sct,sctd,rx,rxs,crit,onset,note])=>`<div class="box"><div class="row" style="align-items:center"><b>${esc(s)}</b><span class="pill ${crit==='high'?'warn':''}" style="flex:none">${crit==='high'?'High risk':'Low risk'}</span></div><div class="kv" style="margin-top:6px"><div>Reaction</div><div>${esc(rx)}</div><div>Since</div><div>${esc(onset)}</div></div><p class="xs muted" style="margin:6px 0 8px">${esc(note)}</p>${chip('SNOMED',sct)} ${chip('SNOMED',rxs)}</div>`).join('')}</div>`}
  else b=`<div class="box sm">${esc(r.detail)}</div>`;
  return b+stdBox(r)}
-const stdBox=r=>r.info?`<div class="box rsec std"><div class="row" style="align-items:center;gap:10px"><span style="color:var(--g);flex:none">${ic('spark',20)}</span><div><b class="sm">Standards ready</b><div class="xs muted">Coded with ICD-10-CM, CPT, LOINC, RxNorm, CVX and SNOMED CT. Exchange as HL7 FHIR R4 or HL7 v2.5.1.</div></div></div><div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn soft sm2" data-act="fhir" data-v="${r.id}">View as FHIR R4</button><button class="btn soft sm2" data-act="hl7" data-v="${r.id}">View as HL7 v2</button></div></div>`:'';
+const stdBox=r=>r.info?`<div class="note">${ic('checkc',16)}Coded with ICD-10-CM, CPT and LOINC, and structured for HL7 FHIR R4 and HL7 v2 exchange.</div>`:'';
 const summaryBox=recs=>{const dxs=[],seen=new Set();recs.filter(r=>r.info?.kind==='visit').forEach(r=>r.info.dx.forEach(d=>{if(!seen.has(d.c)&&!/^Z23|^Z79/.test(d.c)){seen.add(d.c);dxs.push(d)}}));const al=recs.filter(r=>r.info?.kind==='allergy').flatMap(r=>r.info.rows);
- return dxs.length||al.length?`<div class="box rsec" style="margin-bottom:12px"><b class="sm">Health summary</b>${dxs.length?`<ul class="codes">${dxs.map(d=>`<li>${chip('ICD-10',d.c)}<span>${esc(d.d)}</span></li>`).join('')}</ul>`:''}<div class="sm" style="margin-top:8px"><b>Allergies:</b> ${al.length?al.map(a=>`${esc(a[0])} (${esc(a[3].toLowerCase())})`).join(', '):'None shared'}</div><button class="lnk" data-act="fhirAll" style="margin-top:6px">Export everything shared as FHIR R4</button></div>`:''};
+ return dxs.length||al.length?`<div class="box rsec" style="margin-bottom:12px"><b class="sm">Health summary</b>${dxs.length?`<ul class="codes">${dxs.map(d=>`<li>${chip('ICD-10',d.c)}<span>${esc(d.d)}</span></li>`).join('')}</ul>`:''}<div class="sm" style="margin-top:8px"><b>Allergies:</b> ${al.length?al.map(a=>`${esc(a[0])} (${esc(a[3].toLowerCase())})`).join(', '):'None shared'}</div></div>`:''};
 const allRecs=()=>[...(S.records||[]),...S.shares.flatMap(s=>s.records||[]),...caseRecords(),...Object.values(otherRecords).flat(),...S.accounts.flatMap(a=>a.records||[])];
 const recById=id=>allRecs().find(r=>r.id===id);
-function stdModal(kind,r,recs){const p=personFor(r?r.patient:recs[0].patient),fh=kind==='fhir';
- const txt=fh?JSON.stringify(recs?toFHIRAll(recs,p):toFHIR(r,p),null,2):toHL7(r,p).replace(/\r/g,'\n');
- const name=`${p.id}-${recs?'all':r.id}.${fh?'fhir.json':'hl7'}`;tmp.std={txt,name,type:fh?'application/fhir+json':'text/plain'};
- modal(`<div class="row" style="align-items:center"><h2 style="margin:0">${fh?'FHIR R4 Bundle':'HL7 v2.5.1 message'}</h2>${r&&!recs?`<button class="lnk" data-act="${fh?'hl7':'fhir'}" data-v="${r.id}" style="flex:none">Show ${fh?'HL7 v2':'FHIR'}</button>`:''}</div>
- <p class="muted sm" style="margin:6px 0 10px">${fh?`${(recs?toFHIRAll(recs,p):toFHIR(r,p)).entry.length} resources (US Core profiles) for ${esc(p.first)} ${esc(p.last)}${recs?`, ${recs.length} records`:`: ${esc(r.title)}`}.`:`${esc({visit:'ADT^A08 with DG1 diagnoses and PR1 procedures',labs:'ORU^R01 lab results',micro:'ORU^R01 microbiology result',imaging:'ORU^R01 imaging report',meds:'RDE^O11 pharmacy orders',imm:'VXU^V04 immunization update',allergy:'ADT^A08 with AL1 allergies'}[r.info.kind]||'Message')}. Segments end in carriage returns on the wire.`}</p>
- <pre class="codepre" tabindex="0" aria-label="${fh?'FHIR JSON':'HL7 message'}">${esc(txt)}</pre>
- <div class="row" style="margin-top:12px;gap:10px"><button class="btn" data-act="stdCopy">Copy</button><button class="btn ghost" data-act="stdSave">Download ${fh?'.json':'.hl7'}</button><button class="btn ghost" data-act="closeModal">Close</button></div>
- <p class="xs muted" style="margin:10px 0 0">Sample data for a prototype. Codes are real code-system values; people, places and results are invented.</p>`);layer.querySelector('.sheet')?.classList.add('wide')}
+
 const recHead=r=>`<div class="row" style="align-items:center;gap:12px"><span style="flex:none;width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--g);display:grid;place-items:center">${ic('file',22)}</span><div><h1 style="margin:0;font-size:26px">${esc(r.title)}</h1><div class="sm muted">${esc(r.facility)} · ${esc(r.date)}</div></div></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px"><span class="pill">${esc(r.type)}</span><span class="pill">${r.verified?'Verified by facility':r.uploaded?'Uploaded by you':'From the health network'}</span>${r.clinician?`<span class="pill" style="background:#f3f4f8;color:var(--muted)">${esc(r.clinician)}</span>`:''}</div>`;
 V['p-record']={t:'Record details',g:'Patient: home',r:()=>{const r=S.records.find(x=>x.id===S.curRec)||S.records[0]||seedRecords()[0];return `${top({bell:1,out:1})}<main>${recHead(r)}${recBody(r)}
@@ -974,11 +968,6 @@ reg2(){keepReg();errs={};let pw=document.getElementById('rg-pw').value,pw2=docum
 reg3(){keepReg();errs={};const s=val('rg-ssn');if(s&&!/^\d{4}$/.test(s)){errs['rg-ssn']='Enter exactly 4 digits.';return render()}
  if(s==='0000'){tmp={};S.reg={};stack=['landing','p-welcome'];return flash('reg-failed','p-register')}
  const r=Object.assign({'rg-email':'jordan'+Date.now()%10000+'@example.com','rg-phone':'5551234567','rg-first':'Jordan','rg-last':'Doe',_pw:'Demo2026!'},Object.fromEntries(Object.entries(S.reg).filter(([k,v])=>v)));const acc={id:r['rg-email'].toLowerCase(),phone:r['rg-phone'].replace(/\D/g,''),pw:r._pw,first:r['rg-first'],last:r['rg-last'],records:[]};S.accounts.push(acc);tmp={};S.reg={};signIn(acc);toast('Welcome to OPAL, '+acc.first)},
-fhir(e,v){const r=recById(v);if(r)stdModal('fhir',r)},hl7(e,v){const r=recById(v);if(r)stdModal('hl7',r)},
-fhirAll(){const s=S.shares.find(x=>x.code===S.cur);if(s?.records?.length)stdModal('fhir',null,s.records.filter(r=>r.info))},
-fhirMine(){needAuth();const rs=S.records.filter(r=>r.info);if(rs.length)stdModal('fhir',null,rs);else toast('No coded records yet')},
-async stdCopy(){try{await navigator.clipboard.writeText(tmp.std.txt);toast('Copied')}catch{toast('Copy is blocked here. Select the text instead.')}},
-stdSave(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([tmp.std.txt],{type:tmp.std.type}));a.download=tmp.std.name;document.body.append(a);a.click();a.remove();toast('Downloading '+tmp.std.name)}catch{toast('Download is blocked here. Use Copy instead.')}},
 openRecord(e,v){S.curRec=v;go('p-record')},openPRecord(e,v){S.curPRec=+v;go('d-rec')},shareThis(e,v){needAuth();S.share={ids:[v],cats:[],dur:null};if(!S.consent.share){S.consentMode='share';tmp.agree=false;return go('p-consent')}A.share1()},
 readAll(){S.notes.forEach(n=>n.unread=false);render()},
 startAdd(){needAuth();S.consentMode='add';tmp.agree=S.consent.add;S.consent.add?go('p-add'):go('p-consent')},
@@ -1052,9 +1041,11 @@ document.getElementById('jumpBtn').addEventListener('click',()=>{const groups={}
 A.resetAll=()=>{closeModal();S=fresh();tmp={};stack=[];go('landing',false);toast('Demo reset')};
 
 /* ---------- persistence (this viewer only) ---------- */
-function save(){const snap=JSON.parse(JSON.stringify({...S,reg:{...S.reg,_pw:undefined}}));try{sessionStorage.setItem('opal-mvp',JSON.stringify({S:snap,stack}))}catch{}}
-window.claude?.hot?.snapshot?.(()=>({S:JSON.parse(JSON.stringify({...S,reg:{...S.reg,_pw:undefined}})),stack}));
-function boot(d){let st=d&&d.S?d:null;if(!st){try{st=JSON.parse(sessionStorage.getItem('opal-mvp')||'null')}catch{}}
+const DATAV=3;
+function save(){const snap=JSON.parse(JSON.stringify({...S,reg:{...S.reg,_pw:undefined}}));try{sessionStorage.setItem('opal-mvp',JSON.stringify({v:DATAV,S:snap,stack}))}catch{}}
+window.claude?.hot?.snapshot?.(()=>({v:DATAV,S:JSON.parse(JSON.stringify({...S,reg:{...S.reg,_pw:undefined}})),stack}));
+function boot(d){let st=d&&d.S&&d.v===DATAV?d:null;if(!st){try{st=JSON.parse(sessionStorage.getItem('opal-mvp')||'null')}catch{}}
+ if(st&&st.v!==DATAV)st=null;
  if(st&&st.S){S=Object.assign(fresh(),st.S);stack=st.stack||[];if(S.user){const a=S.accounts.find(x=>x.id===S.user.id);if(a){S.user=a;S.records=a.records}}}
  const h=location.hash.slice(1);go(V[h]?h:(S.screen&&V[S.screen]?S.screen:'landing'),false,true)}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==S.screen)A.jump(null,h)});
