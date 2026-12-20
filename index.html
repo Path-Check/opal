@@ -552,7 +552,7 @@ let stack=[];let errs={};let tmp={};
 
 /* ---------- layout helpers ---------- */
 const top=(o={})=>`<div class="top"><button class="bell mmbtn" data-act="mmenu" aria-label="Menu" aria-haspopup="dialog">${ic('menu',22)}</button><div class="lockup lk2 mlk"><button class="logo" data-act="logo" aria-label="OPAL home">${OMARK}<span class="lstack"><span class="owm">opal</span><span class="tagl">Health records you control.</span></span></button><a class="by brandlnk" href="${PCURL}" target="_blank" rel="noopener" aria-label="By PathCheck Foundation (opens in a new tab)">by ${PCMARK}</a></div><span class="sp"></span>
-${o.bell?`<button class="bell" data-go="notifications" aria-label="Notifications">${ic('bell',22)}${S.notes.some(n=>n.unread)?'<b></b>':''}</button>`:''}</div>`;
+${(o.bell||(S.role==='patient'&&S.user&&!REMOTE))?`<button class="bell" data-go="notifications" aria-label="Notifications">${ic('bell',22)}${S.notes.some(n=>n.unread)?'<b></b>':''}</button>`:''}</div>`;
 const backBtn=(label='Back',to)=>`<button class="back" ${to?`data-go="${to}"`:'data-act="back"'}>${ic('back',16,2.4)}${label}</button>`;
 const fld=(id,label,o={})=>{const e=errs[id];const v=o.val??tmp[id]??'';
  const input=o.type==='select'?`<select class="inp${e?' bad':''}" id="${id}"><option value="">${esc(o.ph||'Select')}</option>${o.opts.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`
@@ -1108,7 +1108,7 @@ ${v.d?body:`<div class="acenter"><div class="acard">${body}</div></div>`}
 V.landing.d=()=>`<main class="hero" style="position:relative">${PCMARK.replace('class="pcmark"','class="pcmark wm" style="height:460px;width:auto;left:-300px;top:140px"')}${PCMARK.replace('class="pcmark"','class="pcmark wm" style="height:300px;width:auto;right:-260px;top:-10px"')}<div class="eyebrow">${PCMARK}A PathCheck Foundation project</div><h1>Your health, <span class="hl">shared on your terms.</span></h1>
 <p class="lead">Choose what to share, and for how long. Opal reaches the national health network through our partner ${blnk(BWURL,BWLOGO,'b.well Connected Health website (opens in a new tab)')}.</p>
 <div class="roles"><button class="role" data-act="role" data-v="patient"><span class="ric">${ic('user',28)}</span><b>I'm a patient</b><span>Get your records, add paper records, and share them with a clinic for as long as you choose.</span><em>Continue as patient ${ic('right',16)}</em></button>
-<button class="role" data-act="role" data-v="provider"><span class="ric">${ic('doc',28)}</span><b>I'm a provider</b><span>Sign in through your hospital to open shared records, write reports and verify uploads.</span><em>Continue as provider ${ic('right',16)}</em></button></div>
+<button class="role" data-act="role" data-v="provider"><span class="ric">${ic('hosp',28)}</span><b>I'm a provider</b><span>Sign in through your hospital to open shared records, write reports and verify uploads.</span><em>Continue as provider ${ic('right',16)}</em></button></div>
 <ul class="trust"><li>${ic('lock',18)}Opal can't read your records</li><li>${ic('check',18)}You choose what to share, and for how long</li><li>${ic('shield',18)}Connected to the national health network</li></ul></main>`;
 
 V['p-home'].d=()=>`<main><div class="welcome"><div style="flex:1"><div class="muted">Welcome back</div><h1>Hi, ${esc(S.user?.first||'Kayla')}</h1></div>${PCMARK}</div>
