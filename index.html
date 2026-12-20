@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPAL MVP</title>
+<meta name="claude:search" content="A clickable web app prototype of OPAL, a mobile-first health records app. Patients sign in or register, upload and review medical records, and share them with a clinic using a time-limited code; providers pick their hospital, open shared records, write patient reports and verify uploaded records. Green-and-white phone-style screens with forms, steppers and status banners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f0,#0c1412);--card:light-dark(#fff,#15201d);--ink:light-dark(#0f172a,#e8efec);--muted:light-dark(#4b5563,#9fb0aa);--line:light-dark(#d6dde1,#2a3935);--g:light-dark(#0e6e58,#2bb48f);--g2:light-dark(#0a5a48,#4cc9a5);--on-g:light-dark(#fff,#04201a);--mint:light-dark(#e7f4ef,#17312a);--mint2:light-dark(#cfe9df,#1f4238);--red:light-dark(#c0262d,#ff7b7b);--redbg:light-dark(#fdeceb,#3a1d1e);--amber:light-dark(#9a5b00,#ffc266);--amberbg:light-dark(#fff4e0,#3a2c12);--field:light-dark(#fff,#0f1917)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1{font-size:30px;line-height:1.1;margin:6px 0 8px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:18px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px}.muted{color:var(--muted)}.sm{font-size:14px}.xs{font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:0}
+.phone{width:100%;max-width:440px;min-height:100vh;background:var(--card);position:relative;display:flex;flex-direction:column}
+@media(min-width:620px){.wrap{padding:28px 16px}.phone{min-height:860px;border-radius:28px;border:1px solid var(--line);box-shadow:0 20px 60px rgb(0 0 0/.12);overflow:hidden}}
+.top{display:flex;align-items:center;gap:14px;padding:16px 20px 8px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;background:none;border:0;padding:0;cursor:pointer}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--g);color:var(--on-g);display:grid;place-items:center}
+.top .sp{flex:1}
+.lnk{background:none;border:0;padding:6px 0;color:var(--g);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600;font-size:14px}
+.bell{position:relative;background:none;border:0;cursor:pointer;color:var(--g);padding:4px;display:grid}
+.bell b{position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+main{flex:1;padding:8px 20px 24px;display:flex;flex-direction:column}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--g);font-weight:600;font-size:14px;background:none;border:0;padding:6px 0;cursor:pointer;margin-bottom:4px;align-self:flex-start}
+.badge{width:52px;height:52px;border-radius:14px;background:var(--g);color:var(--on-g);display:grid;place-items:center;margin:8px 0 6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--g);background:var(--g);color:var(--on-g);font-weight:700;cursor:pointer;padding:10px 16px;font-size:16px}
+.btn:hover{background:var(--g2)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}.btn.ghost:hover{background:var(--mint)}
+.btn.soft{background:var(--mint);color:var(--g);border-color:var(--mint)}
+.btn.danger{background:var(--card);color:var(--red);border-color:var(--red)}
+.btn .div{width:1px;align-self:stretch;background:currentColor;opacity:.35}
+.stack{display:grid;gap:12px}.row{display:flex;gap:12px}.row>*{flex:1}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);margin:14px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.center{text-align:center}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.mint{background:var(--mint);border-radius:14px;padding:14px}
+.list{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}.list li{display:flex;gap:10px;align-items:flex-start;color:var(--muted)}.list svg{color:var(--g);flex:none;margin-top:2px}
+.foot{margin-top:auto;padding-top:18px;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px;justify-content:center;text-align:center}
+.banner{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;margin:4px 0 14px;font-size:14px}
+.banner.err{background:var(--redbg);color:var(--red)}.banner.ok{background:var(--mint);color:var(--g)}.banner.warn{background:var(--amberbg);color:var(--amber)}
+.banner svg{flex:none;margin-top:1px}.banner b{display:block;color:inherit}
+.banner .x{margin-left:auto;background:none;border:0;color:inherit;cursor:pointer;padding:0 2px}
+</style>
+<style>
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}label.f em{color:var(--red);font-style:normal}
+.inp{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--field);font-size:16px}
+.inp:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px var(--mint2)}
+.inp.bad{border-color:var(--red)}.ferr{color:var(--red);font-size:13px;margin-top:5px;display:flex;gap:5px;align-items:center}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;color:var(--muted);padding:8px}
+textarea.inp{min-height:90px;resize:vertical}
+.stepper{display:flex;justify-content:space-between;position:relative;margin:14px 0 10px}
+.stepper:before{content:"";position:absolute;left:16%;right:16%;top:15px;height:2px;background:var(--line)}
+.stepper .bar{position:absolute;left:16%;top:15px;height:2px;background:var(--g)}
+.st{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;font-size:12px;text-align:center;color:var(--muted);gap:4px}
+.st i{width:30px;height:30px;border-radius:50%;border:2px solid var(--g);background:var(--card);display:grid;place-items:center;color:var(--g);font-style:normal;font-weight:700;font-size:13px}
+.st.on i,.st.done i{background:var(--g);color:var(--on-g)}
+.sect{display:flex;gap:8px;align-items:center;background:var(--mint);border-radius:10px;padding:10px 12px;font-weight:700;margin-top:6px;color:var(--ink)}.sect svg{color:var(--g)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--g);flex:none;margin-top:2px}
+.chk.on{border-color:var(--g);background:var(--mint)}
+.tile{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);cursor:pointer}
+.tile:hover{border-color:var(--g)}
+.tile .ic{width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--g);display:grid;place-items:center;flex:none}
+.tile b{display:block}.tile span{color:var(--muted);font-size:13px}.tile .chev{margin-left:auto;color:var(--ink);flex:none}
+.cap{font-size:13px;font-weight:700;color:var(--muted);margin:18px 0 10px}
+.kv{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:0;font-size:14px}
+.kv div{padding:9px 0;border-bottom:1px solid var(--line)}.kv div:nth-child(odd){font-weight:600}.kv div:nth-last-child(-n+2){border:0}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--mint);color:var(--g)}
+.pill.warn{background:var(--amberbg);color:var(--amber)}.pill.err{background:var(--redbg);color:var(--red)}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--mint2);border-top-color:var(--g);animation:sp 1s linear infinite;margin:6px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.prog{height:10px;background:var(--mint);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--g);transition:width .4s}
+.code{font-size:34px;font-weight:800;letter-spacing:.12em;text-align:center;padding:18px;border:2px dashed var(--g);border-radius:14px;background:var(--mint);color:var(--g)}
+.qr{width:150px;height:150px;margin:14px auto;display:grid;grid-template-columns:repeat(21,1fr);gap:0;padding:8px;background:#fff;border-radius:8px;border:1px solid var(--line)}.qr i{background:#0f172a}.qr s{background:#fff}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:var(--card);text-align:left}
+.opt b{display:block}.opt span{font-size:13px;color:var(--muted)}.opt.on{border-color:var(--g);background:var(--mint)}
+.rec{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rec>button{display:flex;gap:10px;width:100%;align-items:center;background:var(--card);border:0;padding:12px;cursor:pointer;text-align:left}
+.rec .body{padding:0 12px 12px 44px;font-size:14px}
+.rec input{width:20px;height:20px;accent-color:var(--g)}
+.chev2{margin-left:auto;transition:transform .2s;flex:none}.rec.open .chev2{transform:rotate(180deg)}
+.vrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.vrow .k{font-weight:600;width:38%;flex:none}.vrow .v{flex:1}
+.vbtn{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;flex:none}
+.vbtn.ok.on{background:var(--g);border-color:var(--g);color:var(--on-g)}.vbtn.no.on{background:var(--red);border-color:var(--red);color:#fff}
+.note{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);background:var(--mint);padding:10px 12px;border-radius:10px;margin:12px 0}
+.note svg{color:var(--g);flex:none;margin-top:1px}
+.demo{font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin-top:14px}
+.wave{height:60px;margin:auto -20px -24px;background:radial-gradient(120% 90px at 30% 100%,var(--mint2) 0 50%,transparent 51%),radial-gradient(90% 70px at 85% 100%,var(--mint) 0 60%,transparent 61%)}
+.ntf{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.ntf .ic{width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--g);display:grid;place-items:center;flex:none}
+.ntf.unread b:after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:middle}
+.upl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.upl label{border-radius:14px;padding:22px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;cursor:pointer;font-weight:700;border:1.5px solid var(--line)}
+.upl label:first-child{background:var(--g);color:var(--on-g);border-color:var(--g)}
+.upl input{position:absolute;opacity:0;width:1px;height:1px}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:12px;margin-top:10px}.tips div{display:flex;flex-direction:column;align-items:center;gap:6px}.tips svg{color:var(--g)}
+.hs{display:grid;gap:8px;max-height:300px;overflow:auto}
+</style>
+<style>
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:flex;align-items:flex-end;justify-content:center;z-index:30;padding:0}
+@media(min-width:620px){.modal{align-items:center;padding:16px}}
+.sheet{background:var(--card);width:100%;max-width:440px;border-radius:20px 20px 0 0;padding:22px 20px 24px;max-height:90vh;overflow:auto}
+@media(min-width:620px){.sheet{border-radius:20px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;z-index:40;max-width:90vw;box-shadow:0 8px 30px rgb(0 0 0/.25)}
+.jump{position:fixed;right:14px;bottom:14px;z-index:20;background:var(--ink);color:var(--card);border:0;border-radius:99px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0/.25)}
+.jl{display:grid;gap:4px}.jl h3{font-size:13px;color:var(--muted);margin:12px 0 4px}.jl button{text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}.jl button:hover{background:var(--mint)}
+.ehr{background:#1d3557;color:#fff;margin:-8px -20px 16px;padding:14px 20px;display:flex;gap:10px;align-items:center;font-weight:700}
+</style>
+<div class="wrap"><div class="phone" id="app"><main><p class="muted">Loading OPAL…</p></main></div></div>
+<button class="jump" id="jumpBtn" type="button" aria-label="Jump to any screen">All screens</button>
+<div id="layer"></div>
+
+<script>
+{
+/* ---------- icons ---------- */
+const P={
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 9v6M9 12h6"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+doc:'<circle cx="12" cy="6" r="3"/><path d="M6 21v-3a6 6 0 0112 0v3"/><path d="M9 15v3a2 2 0 104 0"/><circle cx="16.5" cy="18.5" r="1.5"/>',
+ext:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',
+share:'<path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',
+fileplus:'<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h6"/><path d="M14 3l5 5v4"/><path d="M8 12h6M8 16h3"/><circle cx="17.5" cy="17.5" r="3.5"/><path d="M17.5 16v3M16 17.5h3"/>',
+file:'<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+upload:'<path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+checkc:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+chev:'<path d="M9 6l6 6-6 6"/>',chevd:'<path d="M6 9l6 6 6-6"/>',
+left:'<path d="M19 12H5M11 6l-6 6 6 6"/>',right:'<path d="M5 12h14M13 6l6 6-6 6"/>',back:'<path d="M15 6l-6 6 6 6"/>',
+bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+hosp:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v6M9 10h6M9 21v-4h6v4"/>',
+pin:'<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.5-5 7-5s6.2 1.5 7 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.3 1.2 5 4"/>',
+clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+badgec:'<path d="M12 3l2.5 2 3.2-.3.8 3.1 2.7 1.8-1.3 3 1.3 3-2.7 1.8-.8 3.1-3.2-.3L12 21l-2.5-2-3.2.3-.8-3.1L2.8 14.4l1.3-3-1.3-3 2.7-1.8.8-3.1 3.2.3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+frame:'<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>'
+};
+const ic=(n,s=20,w=1.8)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- sample data ---------- */
+const today=new Date();
+const fmt=d=>`${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}/${d.getFullYear()}`;
+const addH=h=>new Date(Date.now()+h*36e5);
+const seedRecords=()=>[
+ {id:'r1',title:'Visit summary',facility:'Riverside Health',date:'01/20/2025',type:'Visit summaries',patient:'Kayla Lee',detail:'Persistent cough and congestion for 5 days. Advised rest, fluids, follow-up if fever.'},
+ {id:'r2',title:'Lab results: complete blood count',facility:'Northside Medical Center',date:'11/02/2026',type:'Lab results',patient:'Kayla Lee',detail:'All values within normal range.'},
+ {id:'r3',title:'Immunization record',facility:'Lakeview Pharmacy',date:'09/14/2026',type:'Immunizations',patient:'Kayla Lee',detail:'Influenza vaccine, 2026–27 season.'}
+];
+const CATS=['Visit summaries','Lab results','Medications','Immunizations','Allergies','Imaging reports'];
+const HOSPITALS=['Riverside Health','Mercy General Hospital','Northside Medical Center','St. Clare Regional','Lakeview University Hospital','Harbor Community Clinic'];
+const DURS=[['24h','24 hours','Good for a single visit',24],['7d','7 days','Covers a short course of care',168],['30d','30 days','For ongoing treatment',720],['once','One view only','Expires after first open',0.5]];
+
+const fresh=()=>({
+ role:null,user:null,records:[],flash:null,
+ accounts:[{id:'kayla@opal.health',pw:'Opal2026!',first:'Kayla',last:'Lee',records:seedRecords()}],
+ reg:{},upload:null,consent:{add:false,share:false},
+ share:{ids:[],cats:[],dur:null},
+ shares:[{code:'OPL4K7',patient:'Jordan Rivera',dob:'03/08/1989',cats:['Visit summaries','Lab results','Medications'],exp:addH(70).getTime(),viewed:false},
+         {code:'OPL9X2',patient:'Amara Okafor',dob:'07/22/1975',cats:['Lab results'],exp:addH(-5).getTime(),viewed:true}],
+ notes:[{t:'Riverside Health opened your shared records',d:'Today',ic:'eye',unread:true},{t:'Your share code OPL7M3 expires in 2 days',d:'Yesterday',ic:'clock',unread:true},{t:'Your immunization record was saved to b.well',d:'Dec 14',ic:'checkc',unread:false}],
+ doc:null,hospital:null,report:{},rstep:1,
+ verify:[{id:'v1',patient:'Jordan Rivera',title:'Visit summary',fields:{'Patient name':'Jordan Rivera','Date of birth':'03/08/1989','Date of service':'10/04/2026','Provider / facility':'Riverside Health','Diagnosis':'Acute bronchitis','Medications':'Benzonatate 100 mg'},marks:{}},
+         {id:'v2',patient:'Amara Okafor',title:'Lab results',fields:{'Patient name':'Amara Okafor','Date of birth':'07/22/1975','Date of service':'11/18/2026','Provider / facility':'Riverside Health','Test':'Lipid panel','Result':'LDL 162 mg/dL (high)'},marks:{}}],
+ cur:null,vReason:null
+});
+let S=fresh();
+let stack=[];let errs={};let tmp={};
+
+/* ---------- layout helpers ---------- */
+const top=(o={})=>`<div class="top"><button class="logo" data-act="logo" aria-label="OPAL home"><i>${ic('shield',18)}</i>Opal</button><span class="sp"></span>
+${o.bell?`<button class="bell" data-go="notifications" aria-label="Notifications">${ic('bell',22)}${S.notes.some(n=>n.unread)?'<b></b>':''}</button>`:''}
+${o.back?`<button class="lnk" data-act="back">Back</button>`:''}
+<button class="lnk" data-act="help">${o.needHelp?'Need help?':'Help'}</button>
+${o.out?`<button class="lnk" data-act="signout">Sign out</button>`:''}</div>`;
+const backBtn=(label='Back',to)=>`<button class="back" ${to?`data-go="${to}"`:'data-act="back"'}>${ic('back',16,2.4)}${label}</button>`;
+const fld=(id,label,o={})=>{const e=errs[id];const v=o.val??tmp[id]??'';
+ const input=o.type==='select'?`<select class="inp${e?' bad':''}" id="${id}"><option value="">${esc(o.ph||'Select')}</option>${o.opts.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`
+ :o.type==='textarea'?`<textarea class="inp${e?' bad':''}" id="${id}" placeholder="${esc(o.ph||'')}">${esc(v)}</textarea>`
+ :o.type==='password'?`<div class="pw"><input class="inp${e?' bad':''}" type="password" id="${id}" placeholder="${esc(o.ph||'')}" autocomplete="${o.ac||'current-password'}"><button type="button" data-act="eye" data-for="${id}" aria-label="Show password">${ic('eye')}</button></div>`
+ :`<input class="inp${e?' bad':''}" id="${id}" type="${o.type||'text'}" placeholder="${esc(o.ph||'')}" value="${esc(v)}" ${o.attrs||''}>`;
+ return `<label class="f" for="${id}">${esc(label)}${o.req?' <em>*</em>':''}</label>${input}${e?`<div class="ferr">${ic('alert',14)}${esc(e)}</div>`:''}`};
+const banner=(kind,title,msg,x=true)=>`<div class="banner ${kind}" role="alert">${ic(kind==='ok'?'checkc':'alert')}<div><b>${esc(title)}</b>${msg?esc(msg):''}</div>${x?`<button class="x" data-act="dismiss" aria-label="Dismiss">${ic('x',16)}</button>`:''}</div>`;
+const stepper=(n,labels)=>`<div class="stepper"><span class="bar" style="width:${(n-1)/(labels.length-1)*68}%"></span>${labels.map((l,i)=>`<div class="st ${i+1<n?'done':i+1===n?'on':''}"><i>${i+1<n?ic('check',14,3):i+1}</i>${l}</div>`).join('')}</div>`;
+const privacy=`<div class="foot">${ic('lock',16)}Your records stay with b.well. Opal cannot read them.</div>`;
+const val=id=>(document.getElementById(id)?.value||'').trim();
+const keep=ids=>ids.forEach(i=>{const el=document.getElementById(i);if(el&&el.type!=='password')tmp[i]=el.value});
+const emailOrPhone=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)||/^\+?[\d\s().-]{10,}$/.test(v);
+
+/* ---------- screens ---------- */
+const V={};
+V.landing={t:'Landing: who am I',g:'Start',r:()=>`${top()}<main>
+<div class="badge">${ic('shield',26)}</div><h1>Your health history, when you need it.</h1>
+<p class="muted">Choose what to share, and for how long. Records are held by b.well, not OPAL.</p>
+<div class="mint row" style="align-items:center;gap:12px;flex:none">${ic('info',22)}<div style="border-left:1px solid var(--mint2);padding-left:12px"><b>Get started</b><div class="sm muted">Tell us who you are to continue.</div></div></div>
+<h2 style="margin:22px 0 12px">Who am I?</h2>
+<div class="stack"><button class="btn" data-act="role" data-v="patient">${ic('user',24)}Patient</button>
+<button class="btn ghost" data-act="role" data-v="provider"><span style="color:var(--g)">${ic('doc',24)}</span>Provider</button></div>
+<div class="demo">Prototype built from the "Mobile Version" flow in the OPAL MVP board. All data is sample data and stays in this browser tab.</div></main>`};
+
+V['p-welcome']={t:'Patient welcome',g:'Patient: sign in & register',r:()=>`${top({back:1})}<main>
+<div class="badge">${ic('shield',26)}</div><h1>Your health records, in one safe place</h1>
+<p class="muted">Get your records, add paper records, and share them with a clinic, all from your phone.</p>
+<ul class="list"><li>${ic('lock',18)}Opal cannot read your records. They are locked on your phone first.</li><li>${ic('check',18)}You choose what to share, and for how long.</li><li>${ic('lock',18)}Your records stay with b.well, not with Opal.</li></ul>
+<div class="stack" style="margin-top:auto;border-top:1px solid var(--line);padding-top:16px"><button class="btn" data-go="p-signin">Sign in</button><button class="btn ghost" data-go="p-register">Make a new account</button></div></main>`};
+
+V['p-signin']={t:'Sign in (CLEAR1 or manual)',g:'Patient: sign in & register',r:()=>`${top({back:1})}<main>
+${S.flash==='clear-signin'?banner('err','Sign in with CLEAR1 didn\'t work. ','Please try again, or sign in manually.'):''}
+<div class="badge">${ic('shield',26)}</div><h1>Welcome back</h1><p class="muted">Sign in securely with CLEAR1 for a faster, more seamless experience.</p>
+<div class="stack"><button class="btn" data-act="clear" data-v="signin">${ic('ext',22)}<span class="div"></span>Continue with CLEAR1</button>
+<div class="or" style="margin:4px 0">or</div>
+<button class="btn ghost" data-go="p-manual-signin"><span style="color:var(--g)">${ic('user',22)}</span>Manual Sign In</button></div>
+<p class="center sm muted" style="margin-top:22px">No account yet? <button class="lnk" data-go="p-register">Make a new account</button></p></main>`};
+
+V['p-manual-signin']={t:'Manual sign in',g:'Patient: sign in & register',r:()=>`${top({back:1})}<main>
+${S.flash==='badpw'?banner('err','Incorrect email, phone number or password. ','Check your details and try again.'):''}
+<h1>Sign In</h1><p class="muted">Access your OPAL account to view and manage your health records.</p>
+${fld('si-id','Email Address or Phone Number',{req:1,ph:'Ex: john.doe@gmail.com or (555) 123-4567',attrs:'autocomplete="username"'})}
+${fld('si-pw','Password',{req:1,type:'password',ph:'Enter your password'})}
+<button class="lnk" data-go="p-forgot" style="margin:8px 0 14px">Forgot Password?</button>
+<button class="btn" data-act="manualSignin">Sign In</button>
+<div class="or">or</div>
+<button class="btn soft" data-act="clear" data-v="signin">${ic('ext',20)}Sign In with CLEAR1</button>
+<p class="center sm muted" style="margin-top:16px">Don't have an account? <button class="lnk" data-go="p-register">Register</button></p>
+<div class="demo">Demo login: kayla@opal.health / Opal2026! (or any account you register here)</div></main>`};
+
+V['p-forgot']={t:'Forgot password',g:'Patient: sign in & register',r:()=>`${top()}<main>
+${S.flash==='reset-sent'?banner('ok','Check your inbox. ','If an OPAL account matches, we sent a link to reset your password.',false):''}
+<h1>Forgot Password?</h1><p class="muted">Enter the email address or phone number associated with your OPAL account, and we'll send a link to reset your password.</p>
+${fld('fp-id','Email Address or Phone Number',{req:1,ph:'Ex: john.doe@gmail.com or (123) 456-7890'})}
+<div class="stack" style="margin-top:18px"><button class="btn" data-act="forgot">Send Reset Link</button>
+<button class="lnk" data-go="p-manual-signin" style="justify-self:center">← Back to Sign In</button></div></main>`};
+
+V['p-register']={t:'Create account (CLEAR1 or manual)',g:'Patient: sign in & register',r:()=>`${top({back:1})}<main>
+${S.flash==='clear-register'?banner('err','Registration with CLEAR1 didn\'t work. ','Please try again, or register manually.'):''}
+${S.flash==='reg-failed'?banner('err','We couldn\'t verify your identity. ','Your account wasn\'t created. Check your details and try again.'):''}
+<h1 style="margin-top:30px">Create your account</h1><p class="muted">Register with CLEAR1 for a faster, simpler setup.</p>
+<div class="stack"><button class="btn" data-act="clear" data-v="register">${ic('ext',22)}<span class="div"></span>Register with CLEAR1</button>
+<div class="or" style="margin:4px 0">or</div>
+<button class="btn ghost" data-act="startReg"><span style="color:var(--g)">${ic('user',22)}</span>Manual Registration</button></div>
+<p class="center sm muted" style="margin-top:22px">Already have an account? <button class="lnk" data-go="p-signin">Log in</button></p></main>`};
+
+const REGL=['Personal<br>Information','Contact &amp;<br>Account Setup','Identity<br>Verification'];
+const regHead=n=>`${top({back:n===1,needHelp:1})}<main><h1>Manual Registration</h1><p class="muted sm">Create an OPAL account to securely access and share your health records.</p>${stepper(n,REGL)}`;
+V['p-reg-1']={t:'Manual registration 1: personal info',g:'Patient: sign in & register',r:()=>`${regHead(1)}
+<div class="sect">${ic('user')}Personal Information</div>
+${fld('rg-first','Legal First Name',{req:1,ph:'Ex: John'})}${fld('rg-mid','Legal Middle Name (Optional)',{ph:'Ex: Richard'})}
+${fld('rg-last','Legal Last Name',{req:1,ph:'Ex: Doe'})}${fld('rg-dob','Date of Birth',{req:1,type:'date',attrs:`max="${today.toISOString().slice(0,10)}"`})}
+<div style="margin-top:auto;padding-top:20px"><button class="btn" data-act="reg1">Continue ${ic('right',18)}</button></div></main>`};
+V['p-reg-2']={t:'Manual registration 2: contact & account',g:'Patient: sign in & register',r:()=>`${regHead(2)}
+<div class="sect">${ic('pin')}Contact &amp; Account Setup</div>
+${fld('rg-st','Current Address',{req:1,ph:'Street Address'})}
+<div class="row" style="margin-top:8px"><div><input class="inp${errs['rg-city']?' bad':''}" id="rg-city" placeholder="City" value="${esc(tmp['rg-city']||'')}" aria-label="City"></div>
+<div><select class="inp${errs['rg-state']?' bad':''}" id="rg-state" aria-label="State"><option value="">State</option>${['AL','AK','AZ','CA','CO','CT','DC','FL','GA','IL','MA','MD','MI','MN','NC','NJ','NY','OH','PA','TX','VA','WA'].map(s=>`<option ${tmp['rg-state']===s?'selected':''}>${s}</option>`).join('')}</select></div>
+<div><input class="inp${errs['rg-zip']?' bad':''}" id="rg-zip" placeholder="Zip Code" inputmode="numeric" value="${esc(tmp['rg-zip']||'')}" aria-label="Zip code"></div></div>
+${errs['rg-city']||errs['rg-state']||errs['rg-zip']?`<div class="ferr">${ic('alert',14)}Enter your city, state and a 5-digit zip code.</div>`:''}
+${fld('rg-phone','Mobile Phone Number',{req:1,type:'tel',ph:'Ex: +1 (###) ###-####'})}${fld('rg-email','Email Address',{req:1,type:'email',ph:'Ex: john.doe@gmail.com'})}
+${fld('rg-pw','Create Password',{req:1,type:'password',ph:'Create a password',ac:'new-password'})}
+<div class="xs muted" style="margin-top:4px">At least 8 characters, with a number and a symbol.</div>
+${fld('rg-pw2','Confirm Password',{req:1,type:'password',ph:'Re-enter your password',ac:'new-password'})}
+<div class="row" style="margin-top:20px"><button class="btn ghost" data-act="regBack" data-v="p-reg-1">${ic('left',18)}Back</button><button class="btn" data-act="reg2">Continue ${ic('right',18)}</button></div></main>`};
+V['p-reg-3']={t:'Manual registration 3: identity',g:'Patient: sign in & register',r:()=>`${regHead(3)}
+<div class="sect">${ic('shield')}Identity Verification</div>
+${fld('rg-ssn','Last 4 digits of SSN',{req:1,ph:'####',attrs:'inputmode="numeric" maxlength="4" autocomplete="off"'})}
+<p class="xs muted" style="margin-top:8px">Used only to confirm who you are. OPAL doesn't store it.</p>
+<div class="demo">Demo: entering 0000 simulates a failed identity check.</div>
+<div class="row" style="margin-top:auto;padding-top:20px"><button class="btn ghost" data-act="regBack" data-v="p-reg-2">${ic('left',18)}Back</button><button class="btn" data-act="reg3">Register</button></div></main>`};
+
+V['p-home']={t:'Patient home',g:'Patient: home',r:()=>`${top({bell:1,out:1})}<main>
+<div class="muted sm">Welcome</div><h1 style="margin-top:0">Hi, ${esc(S.user?.first||'there')}</h1>
+${S.flash==='saved'?banner('ok','Record saved. ','It\'s stored with b.well and ready to share.'):''}
+<div class="mint row" style="align-items:center;gap:14px;flex:none;margin:8px 0 4px"><span style="color:var(--g)">${ic('user',34,1.5)}</span><div><b style="font-size:17px">Patient portal</b><div class="sm muted">Manage and share your health records.</div></div></div>
+<div class="cap">What would you like to do?</div>
+<div class="stack"><button class="tile" data-act="startShare"><span class="ic">${ic('share',22)}</span><div><b>Share with a clinic</b><span>Choose what to share, and for how long</span></div><span class="chev">${ic('chev')}</span></button>
+<button class="tile" data-act="startAdd"><span class="ic">${ic('fileplus',22)}</span><div><b>Add a record</b><span>Upload or take a photo of a record</span></div><span class="chev">${ic('chev')}</span></button></div>
+<div class="cap">My records (${S.records.length})</div>
+${S.records.length?`<div class="stack">${S.records.map(r=>`<div class="box row" style="align-items:center"><span style="color:var(--g);flex:none">${ic('file')}</span><div><b class="sm">${esc(r.title)}</b><div class="xs muted">${esc(r.facility)} · ${esc(r.date)}</div></div><span class="pill" style="flex:none">${r.verified?'Verified':'Saved'}</span></div>`).join('')}</div>`:`<p class="sm muted">No records yet. Add one to start sharing.</p>`}
+<div class="foot" style="justify-content:flex-start">${ic('lock',16)}Your records stay with b.well. Opal cannot read them.</div><div class="wave"></div></main>`};
+
+V.notifications={t:'Notifications',g:'Patient: home',r:()=>`${top({out:1})}<main>${backBtn('Home','p-home')}
+<div class="row" style="align-items:center"><h1>Notifications</h1><button class="lnk" data-act="readAll" style="flex:none">Mark all as read</button></div>
+<div>${S.notes.map(n=>`<div class="ntf ${n.unread?'unread':''}"><span class="ic">${ic(n.ic,18)}</span><div><b class="sm">${esc(n.t)}</b><div class="xs muted">${esc(n.d)}</div></div></div>`).join('')}</div>
+<div class="stack" style="margin-top:auto;padding-top:20px"><button class="btn" data-go="p-home">Back to Home</button></div></main>`};
+
+V['p-consent']={t:'Consent',g:'Patient: add a record',r:()=>{const m=S.consentMode||'add';return `${top({out:1})}<main>${backBtn('Home','p-home')}
+<div class="badge">${ic('shield',26)}</div><h1>${m==='add'?'Before you add a record':'Before you share'}</h1>
+<p class="muted">${m==='add'?'OPAL needs your permission to process this document and save it to your b.well account.':'OPAL needs your permission to create a secure, time-limited link to the records you pick.'}</p>
+<ul class="list">${(m==='add'?['Your file is encrypted on your phone before upload.','We remove extra data like photo location.','The record is saved to b.well. Opal cannot read it.','You can delete it from b.well at any time.']:['Only the records you select are shared.','Access ends automatically when the time is up.','You can see when a clinic opens your records.','Opal never keeps a copy of what you share.']).map(t=>`<li>${ic('check',18)}${t}</li>`).join('')}</ul>
+<label class="chk ${tmp.agree?'on':''}"><input type="checkbox" id="agree" ${tmp.agree?'checked':''} data-act="agree"><span class="sm">I agree to let OPAL ${m==='add'?'process this record and save it to b.well':'share my selected records with a clinic'}.</span></label>
+${errs.agree?`<div class="ferr">${ic('alert',14)}${errs.agree}</div>`:''}
+<div class="stack" style="margin-top:auto;padding-top:20px"><button class="btn" data-act="consent">I agree, continue</button><button class="btn ghost" data-go="p-home">Not now</button></div></main>`}};
+
+V['p-add']={t:'Add a record',g:'Patient: add a record',r:()=>`${top({out:1})}<main>${backBtn('Home','p-home')}
+<div class="row" style="align-items:center;gap:12px"><span class="ic" style="flex:none;width:40px;height:40px;border-radius:10px;background:var(--mint);color:var(--g);display:grid;place-items:center">${ic('file')}</span><h1 style="margin:0">Add a Record</h1></div>
+<p class="muted sm" style="margin-top:8px">Capture a photo or upload a file of a medical record, such as a lab result, visit summary, or vaccine card.</p>
+<div class="upl"><label>${ic('camera',28)}Take a Photo<input type="file" accept="image/*" capture="environment" data-act="file"></label>
+<label>${ic('upload',28)}<span>Upload a File<br><span class="xs muted" style="font-weight:500">PDF, JPG or PNG</span></span><input type="file" accept="image/*,application/pdf,.pdf,.doc,.docx,.txt" data-act="file"></label></div>
+<div class="mint"><b class="sm">Tips for a successful upload:</b><div class="tips"><div>${ic('frame',22)}Include the entire document</div><div>${ic('sun',22)}Use good, even lighting</div><div>${ic('file',22)}Make sure the text is clear and readable</div></div></div>
+<div class="row" style="gap:10px;margin-top:16px;align-items:flex-start"><span style="color:var(--g);flex:none">${ic('lock')}</span><div class="xs muted"><b style="color:var(--ink)">Your privacy matters.</b><br>Files are processed securely, and any unnecessary information (e.g., the photo's location) is removed before the file is uploaded.</div></div>
+<div class="demo">No file handy? <button class="lnk" data-act="sampleFile" data-v="good">Use a sample visit summary</button> or <button class="lnk" data-act="sampleFile" data-v="bad">a blurry sample</button>.</div></main>`};
+
+V['p-analyzing']={t:'Analyzing your record',g:'Patient: add a record',r:()=>`${top({out:1})}<main>
+<h1 style="margin-top:20px">Analyzing your record</h1><p class="muted sm">We're extracting the key details needed to start your report.</p>
+<div class="box center"><div class="spin"></div><p class="sm" style="margin:6px 0 10px">Analyzing ${esc(S.upload?.name||'your document')}…</p><div class="prog"><i id="pg" style="width:8%"></i></div></div>
+<div class="box" style="margin-top:14px;padding:0;overflow:hidden"><div class="sect" style="margin:0;border-radius:0">${ic('spark')}Looking for these key details:</div>
+<div style="padding:4px 14px" id="chk">${['Patient name','Date of service','Provider or facility','At least one clinical detail (diagnosis, result, or note)'].map((t,i)=>`<div class="row sm" style="padding:9px 0;align-items:center;gap:10px;border-bottom:1px solid var(--line)"><span data-i="${i}" style="flex:none;color:var(--muted)">${ic('info',18)}</span><span>${t}</span></div>`).join('')}</div></div>
+<div class="note">${ic('info',16)}This may take a few seconds, depending on the length and clarity of your document.</div></main>`};
+
+V['p-invalid']={t:'Upload: required details missing',g:'Patient: add a record',r:()=>`${top({out:1})}<main>${backBtn('Back','p-add')}
+<h1>We couldn't read this record</h1>
+${banner('err','Some required details are missing. ','We need these to create your report.',false)}
+<div class="box" style="padding:4px 14px">${(S.upload?.missing||[]).map(([t,ok])=>`<div class="row sm" style="padding:10px 0;align-items:center;gap:10px;border-bottom:1px solid var(--line)"><span style="flex:none;color:${ok?'var(--g)':'var(--red)'}">${ic(ok?'checkc':'alert',18)}</span><span>${t}</span><span class="pill ${ok?'':'err'}" style="margin-left:auto;flex:none">${ok?'Found':'Not found'}</span></div>`).join('')}</div>
+<div class="note">${ic('info',16)}${esc(S.upload?.why||'Try a sharper photo with the whole page in frame, or upload a PDF.')}</div>
+<div class="stack" style="margin-top:auto;padding-top:20px"><button class="btn" data-go="p-add">Try another upload</button><button class="btn ghost" data-go="p-home">Back to Home</button></div></main>`};
+
+V['p-found']={t:'Upload: required details found',g:'Patient: add a record',r:()=>{const x=S.upload?.data||{};return `${top({out:1})}<main>${backBtn('Back','p-add')}
+<h1>We found the required details</h1>
+${banner('ok','','Your upload includes the minimum information needed to start a report.',false)}
+<div class="box" style="padding:0;overflow:hidden"><div class="sect" style="margin:0;border-radius:0">${ic('file')}Extracted details from your document</div>
+<div class="kv" style="padding:4px 14px"><div>Patient Name</div><div>${esc(x.patient)}</div><div>Date of Service</div><div>${esc(x.date)}</div><div>Provider / Facility</div><div>${esc(x.facility)}</div><div>Clinical Detail</div><div>${esc(x.detail)}</div></div></div>
+<div class="note">${ic('info',16)}You can view the rest of the report on the next page.</div>
+<div class="stack" style="margin-top:auto;padding-top:16px"><button class="btn" data-go="p-review">Continue to Review</button><button class="btn ghost" data-go="p-add">${ic('upload',18)}Upload a different record</button></div></main>`}};
+
+V['p-review']={t:'Upload: review full report',g:'Patient: add a record',r:()=>{const x=S.upload?.data||{};return `${top({out:1})}<main>${backBtn('Back','p-found')}
+<h1>Review your report</h1><p class="muted sm">Check that this matches your document. These details come straight from your file and can't be edited here. If something looks wrong, retake or re-upload it.</p>
+<div class="box" style="padding:4px 14px"><div class="kv">
+<div>Record type</div><div>${esc(x.type)}</div><div>Patient name</div><div>${esc(x.patient)}</div><div>Date of service</div><div>${esc(x.date)}</div><div>Provider / facility</div><div>${esc(x.facility)}</div><div>Clinician</div><div>${esc(x.clinician)}</div><div>Clinical detail</div><div>${esc(x.detail)}</div><div>Plan</div><div>${esc(x.plan)}</div><div>Source file</div><div>${esc(S.upload?.name)}</div></div></div>
+<button class="lnk" data-go="p-bwell" style="margin-top:10px;align-self:flex-start">What will be saved to b.well?</button>
+<div class="stack" style="margin-top:auto;padding-top:16px"><button class="btn" data-act="saveRecord">${ic('check',18,2.4)}Confirm and save</button><button class="btn ghost" data-go="p-add">${ic('camera',18)}Retake or re-upload</button></div></main>`}};
+
+V['p-bwell']={t:'What b.well saves',g:'Patient: add a record',r:()=>{const x=S.upload?.data||S.records[0]||{};return `${top({out:1})}<main>${backBtn('Back')}
+<h1>Saved to b.well</h1><p class="muted sm">This is exactly what goes into your b.well health record. Opal keeps nothing.</p>
+<div class="box"><div class="row" style="align-items:center;margin-bottom:8px"><b>${esc(x.type||x.title||'Visit summary')}</b><span class="pill" style="flex:none">b.well</span></div>
+<div class="kv"><div>Patient</div><div>${esc(x.patient)}</div><div>Date</div><div>${esc(x.date)}</div><div>Facility</div><div>${esc(x.facility)}</div><div>Summary</div><div>${esc(x.detail)}</div><div>Original file</div><div>Encrypted copy</div></div></div>
+<div class="note">${ic('lock',16)}Your photo's location and device details are removed before upload.</div>
+<div style="margin-top:auto;padding-top:16px"><button class="btn" data-act="back">Got it</button></div></main>`}};
+
+V['p-success']={t:'Record saved successfully',g:'Patient: add a record',r:()=>`${top({out:1})}<main class="center">
+<div style="margin:40px auto 10px;width:84px;height:84px;border-radius:50%;background:var(--mint);color:var(--g);display:grid;place-items:center">${ic('check',44,2.6)}</div>
+<h1>Record saved successfully</h1><p class="muted">Your ${esc((S.records[0]?.title||'record').toLowerCase())} from ${esc(S.records[0]?.facility||'')} is now stored with b.well.</p>
+<div class="box" style="text-align:left;margin:10px 0"><div class="kv"><div>Record</div><div>${esc(S.records[0]?.title)}</div><div>Date</div><div>${esc(S.records[0]?.date)}</div><div>Stored with</div><div>b.well</div></div></div>
+<button class="lnk" data-go="p-bwell">What was saved to b.well?</button>
+<div class="stack" style="margin-top:auto;padding-top:20px"><button class="btn" data-act="startShare">Share it with a clinic</button><button class="btn ghost" data-go="p-home">Back to Home</button></div></main>`};
+
+V['p-none']={t:'Share: no records yet',g:'Patient: share with a clinic',r:()=>`${top({out:1})}<main>${backBtn('Home','p-home')}
+<div style="margin:30px auto 10px;width:84px;height:84px;border-radius:50%;background:var(--mint);color:var(--g);display:grid;place-items:center">${ic('search',38)}</div>
+<h1 class="center">Nothing to share yet</h1><p class="muted center">It looks like you don't have any records to share. Upload a record to start sharing.</p>
+<div style="margin-top:auto;padding-top:20px"><button class="btn" data-act="startAdd">${ic('upload',18)}Upload Record</button></div></main>`};
+
+V['p-records']={t:'Share 1: available records',g:'Patient: share with a clinic',r:()=>`${top({out:1})}<main>${backBtn('Home','p-home')}
+<h1>Your available records</h1><p class="muted sm">Pick the records you want to share. Tap a record to see what's in it.</p>
+<div class="stack">${S.records.map(r=>{const on=S.share.ids.includes(r.id),op=tmp.open===r.id;return `<div class="rec ${op?'open':''}" style="${on?'border-color:var(--g)':''}"><button data-act="openRec" data-v="${r.id}"><input type="checkbox" ${on?'checked':''} data-act="pickRec" data-v="${r.id}" aria-label="Select ${esc(r.title)}"><div><b class="sm">${esc(r.title)}</b><div class="xs muted">${esc(r.facility)} · ${esc(r.date)}</div></div><span class="chev2">${ic('chevd')}</span></button>${op?`<div class="body muted">${esc(r.type)}. ${esc(r.detail)}</div>`:''}</div>`}).join('')}</div>
+${errs.recs?`<div class="ferr">${ic('alert',14)}${errs.recs}</div>`:''}
+<button class="lnk" data-act="startAdd" style="align-self:flex-start;margin-top:10px">+ Add another record</button>
+<div style="margin-top:auto;padding-top:16px"><button class="btn" data-act="share1">Continue (${S.share.ids.length} selected)</button></div></main>`};
+
+V['p-choose']={t:'Share 2: choose what to share',g:'Patient: share with a clinic',r:()=>{const have=[...new Set(S.records.filter(r=>S.share.ids.includes(r.id)).map(r=>r.type))];return `${top({out:1})}<main>${backBtn('Back')}
+<h1>Choose what to share</h1><p class="muted sm">Turn on only the kinds of information this clinic needs.</p>
+<div class="stack">${CATS.map(c=>{const on=S.share.cats.includes(c),has=have.includes(c);return `<label class="chk ${on?'on':''}" style="${has?'':'opacity:.55'}"><input type="checkbox" ${on?'checked':''} ${has?'':'disabled'} data-act="pickCat" data-v="${esc(c)}"><span><b class="sm">${esc(c)}</b><br><span class="xs muted">${has?'From your selected records':'None in your selected records'}</span></span></label>`}).join('')}</div>
+${errs.cats?`<div class="ferr">${ic('alert',14)}${errs.cats}</div>`:''}
+<div style="margin-top:auto;padding-top:16px"><button class="btn" data-act="share2">Continue</button></div></main>`}};
+
+V['p-duration']={t:'Share 3: how long to share',g:'Patient: share with a clinic',r:()=>`${top({out:1})}<main>${backBtn('Back')}
+<h1>How long should the clinic have access?</h1><p class="muted sm">Access ends on its own. You can also end it sooner.</p>
+<div class="seg">${DURS.map(([k,l,s])=>`<button class="opt ${S.share.dur===k?'on':''}" data-act="pickDur" data-v="${k}"><b>${l}</b><span>${s}</span></button>`).join('')}</div>
+${errs.dur?`<div class="ferr">${ic('alert',14)}${errs.dur}</div>`:''}
+<div class="note">${ic('clock',16)}${S.share.dur?`Access will end ${S.share.dur==='once'?'after the clinic opens it once':'on '+fmt(addH(DURS.find(d=>d[0]===S.share.dur)[3]))}.`:'Pick a time limit to continue.'}</div>
+<div style="margin-top:auto;padding-top:16px"><button class="btn" data-act="share3">Continue</button></div></main>`};
+
+V['p-confirm']={t:'Share 4: confirm selections',g:'Patient: share with a clinic',r:()=>{const d=DURS.find(x=>x[0]===S.share.dur)||DURS[0];const recs=S.records.filter(r=>S.share.ids.includes(r.id));return `${top({out:1})}<main>${backBtn('Back')}
+<h1>Review and confirm</h1><p class="muted sm">Here's exactly what the clinic will be able to see.</p>
+<div class="box"><div class="row" style="align-items:center"><b class="sm">Records</b><button class="lnk" data-go="p-records" style="flex:none">Edit</button></div>${recs.map(r=>`<div class="sm muted">• ${esc(r.title)} (${esc(r.date)})</div>`).join('')}</div>
+<div class="box" style="margin-top:10px"><div class="row" style="align-items:center"><b class="sm">Information</b><button class="lnk" data-go="p-choose" style="flex:none">Edit</button></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${S.share.cats.map(c=>`<span class="pill">${esc(c)}</span>`).join('')}</div></div>
+<div class="box" style="margin-top:10px"><div class="row" style="align-items:center"><b class="sm">Access</b><button class="lnk" data-go="p-duration" style="flex:none">Edit</button></div><div class="sm muted">${d[1]}</div></div>
+<div style="margin-top:auto;padding-top:16px"><button class="btn" data-act="share4">${ic('key',18)}Create sharing code</button></div></main>`}};
+
+V['p-code']={t:'Share 5: sharing code',g:'Patient: share with a clinic',r:()=>{const s=S.shares.find(x=>x.code===S.lastCode)||S.shares[0];const bits=qr(s.code);return `${top({out:1})}<main class="center">
+<h1 style="margin-top:16px">Your sharing code</h1><p class="muted sm">Give this code to the front desk, or let them scan it.</p>
+<div class="code" aria-label="Sharing code ${s.code}">${s.code.slice(0,3)}-${s.code.slice(3)}</div>
+<div class="qr" aria-hidden="true">${bits.map(b=>b?'<i></i>':'<s></s>').join('')}</div>
+<p class="sm"><span class="pill">${ic('clock',14)}${s.once?'Expires after first view':'Expires '+fmt(new Date(s.exp))}</span></p>
+<div class="stack" style="margin-top:auto;padding-top:16px"><button class="btn soft" data-act="copy" data-v="${s.code}">${ic('copy',18)}Copy code</button><button class="btn danger" data-act="endShare" data-v="${s.code}">End access now</button><button class="btn" data-go="p-home">Done</button></div></main>`}};
+
+/* ---------- provider ---------- */
+V['d-hospital']={t:'Provider: choose hospital',g:'Provider: sign in',r:()=>`${top({back:1})}<main>
+<div class="badge">${ic('hosp',26)}</div><h1>Sign in as a provider</h1><p class="muted sm">Find your hospital or health system. We'll send you to its login page.</p>
+<div class="pw"><input class="inp" id="hq" placeholder="Search hospital name or email domain" value="${esc(tmp.hq||'')}" data-act="hq" aria-label="Search hospitals"><button type="button" tabindex="-1" aria-hidden="true">${ic('search')}</button></div>
+<div class="hs" style="margin-top:12px">${HOSPITALS.filter(h=>h.toLowerCase().includes((tmp.hq||'').toLowerCase())).map(h=>`<button class="opt ${S.hospital===h?'on':''}" data-act="pickHosp" data-v="${esc(h)}"><b class="sm">${esc(h)}</b></button>`).join('')||'<p class="sm muted">No matches. Try another name.</p>'}</div>
+${errs.hosp?`<div class="ferr">${ic('alert',14)}${errs.hosp}</div>`:''}
+<div style="margin-top:auto;padding-top:16px"><button class="btn" data-act="toEhr">Continue to hospital login ${ic('ext',18)}</button></div>
+<p class="xs muted center" style="margin-top:10px">Opening OPAL from inside your EHR? You'll be signed in automatically.</p></main>`};
+
+V['d-ehr']={t:'Provider: hospital EHR login (simulated)',g:'Provider: sign in',r:()=>`<main style="padding-top:0"><div class="ehr">${ic('hosp',22)}${esc(S.hospital||'Riverside Health')}<span class="sp" style="flex:1"></span><span class="xs" style="opacity:.8">Simulated</span></div>
+<h1>Clinician sign in</h1><p class="muted sm">You're on your hospital's sign-in page. OPAL never sees your password.</p>
+${S.flash==='ehr-bad'?banner('err','Sign in failed. ','Enter your username, password and MFA code.'):''}
+${fld('ehr-u','Username',{req:1,ph:'jsmith',attrs:'autocomplete="off"'})}${fld('ehr-p','Password',{req:1,type:'password',ph:'Hospital password'})}${fld('ehr-m','MFA code',{req:1,ph:'6-digit code',attrs:'inputmode="numeric" maxlength="6" autocomplete="off"'})}
+<div class="demo">Demo: any username, password and 6-digit code works.</div>
+<div class="stack" style="margin-top:auto;padding-top:16px"><button class="btn" data-act="ehr" style="background:#1d3557;border-color:#1d3557;color:#fff">Sign in</button><button class="btn ghost" data-go="d-hospital">Cancel and return to OPAL</button></div></main>`};
+
+V['d-token']={t:'Provider: verifying sign in',g:'Provider: sign in',r:()=>`${top()}<main class="center"><div style="margin:auto 0"><div class="spin"></div><h2 style="margin-top:14px">Finishing sign in…</h2><p class="muted sm">Confirming your access with ${esc(S.hospital||'your hospital')}.</p></div></main>`};
+
+V['d-home']={t:'Provider home',g:'Provider: home',r:()=>`${top({out:1})}<main>
+<div class="muted sm">${esc(S.hospital||'Riverside Health')}</div><h1 style="margin-top:0">Hi, ${esc(S.doc?.name||'Dr. Patel')}</h1>
+${S.flash==='report-sent'?banner('ok','Report sent. ','The patient report was submitted and added to their record.'):''}
+${S.flash==='verified'?banner('ok','Record verified. ','The patient will see a verified badge.'):''}
+${S.flash==='not-verified'?banner('warn','Record not verified. ','The patient was told why.'):''}
+<div class="mint row" style="align-items:center;gap:14px;flex:none;margin:8px 0 4px"><span style="color:var(--g)">${ic('doc',34,1.5)}</span><div><b style="font-size:17px">Provider portal</b><div class="sm muted">View shared records, write reports, verify uploads.</div></div></div>
+<div class="cap">What would you like to do?</div>
+<div class="stack">
+<button class="tile" data-go="d-code"><span class="ic">${ic('key',22)}</span><div><b>View a patient record</b><span>Enter a patient's sharing code</span></div><span class="chev">${ic('chev')}</span></button>
+<button class="tile" data-go="d-patients"><span class="ic">${ic('users',22)}</span><div><b>My patients</b><span>Records shared with you</span></div><span class="chev">${ic('chev')}</span></button>
+<button class="tile" data-act="startReport"><span class="ic">${ic('clip',22)}</span><div><b>Create a patient report</b><span>Document a visit in 6 steps</span></div><span class="chev">${ic('chev')}</span></button>
+<button class="tile" data-go="d-verify"><span class="ic">${ic('badgec',22)}</span><div><b>Verify records</b><span>${S.verify.length} waiting for review</span></div>${S.verify.length?`<span class="pill warn" style="margin-left:auto;flex:none">${S.verify.length}</span>`:''}<span class="chev" style="${S.verify.length?'margin-left:6px':''}">${ic('chev')}</span></button></div>
+<div class="foot">Need help? <button class="lnk" data-act="help">Contact OPAL support</button></div></main>`};
+
+V['d-code']={t:'Provider: enter sharing code',g:'Provider: view records',r:()=>`${top({out:1})}<main>${backBtn('Home','d-home')}
+<h1>View a patient record</h1><p class="muted sm">Enter the 6-character code the patient shared with you.</p>
+${S.flash==='badcode'?banner('err','We couldn\'t find that code. ','Check it with the patient, or ask them to create a new one.'):''}
+${fld('dc','Sharing code',{req:1,ph:'Ex: OPL-4K7',attrs:'autocomplete="off" style="text-transform:uppercase;letter-spacing:.1em;font-weight:700"'})}
+<div class="demo">Sample codes: OPL-4K7 (active), OPL-9X2 (expired), or any code you create as a patient.</div>
+<div style="margin-top:auto;padding-top:16px"><button class="btn" data-act="openCode">View record</button></div></main>`};
+
+V['d-record']={t:'Provider: patient record view',g:'Provider: view records',r:()=>{const s=S.shares.find(x=>x.code===S.cur);if(!s)return V['d-code'].r();const left=Math.max(0,s.exp-Date.now()),h=Math.floor(left/36e5);
+const recs=s.records||seedRecords().map(r=>({...r,patient:s.patient}));return `${top({out:1})}<main>${backBtn('Back')}
+<div class="row" style="align-items:center"><h1 style="margin:0">${esc(s.patient)}</h1><span class="pill" style="flex:none">${ic('clock',14)}${s.once?'One view':h>=24?Math.floor(h/24)+'d left':h+'h left'}</span></div>
+<p class="muted sm">DOB ${esc(s.dob||'—')} · shared via code ${s.code.slice(0,3)}-${s.code.slice(3)}</p>
+<div class="stack">${s.cats.map(c=>{const r=recs.filter(x=>x.type===c);return `<div class="box"><b class="sm">${esc(c)}</b>${r.length?r.map(x=>`<div style="margin-top:8px"><div class="sm"><b>${esc(x.title)}</b> · ${esc(x.date)}</div><div class="xs muted">${esc(x.facility)}. ${esc(x.detail)}</div></div>`).join(''):`<div class="xs muted" style="margin-top:6px">${c==='Medications'?'Benzonatate 100 mg, three times daily as needed (10/04/2026).':'No entries.'}</div>`}</div>`}).join('')}</div>
+<div class="note">${ic('lock',16)}Read only. Access ends automatically; nothing is stored on this device.</div>
+<div style="margin-top:auto;padding-top:16px"><button class="btn ghost" data-go="d-home">Back to Home</button></div></main>`}};
+
+V['d-expired']={t:'Provider: access expired',g:'Provider: view records',r:()=>`${top({out:1})}<main class="center">
+<div style="margin:40px auto 10px;width:84px;height:84px;border-radius:50%;background:var(--amberbg);color:var(--amber);display:grid;place-items:center">${ic('clock',40)}</div>
+<h1>Access has expired</h1><p class="muted">The patient's sharing period for this record has ended. Ask them to share again with a new code.</p>
+<div class="stack" style="margin-top:auto;padding-top:20px"><button class="btn" data-go="d-code">Enter a different code</button><button class="btn ghost" data-go="d-home">Back to Home</button></div></main>`};
+
+V['d-patients']={t:'Provider: patient list',g:'Provider: view records',r:()=>{const list=S.shares.filter(s=>s.viewed);return `${top({out:1})}<main>${backBtn('Home','d-home')}
+<h1>My patients</h1><p class="muted sm">Patients who have shared records with you.</p>
+${list.length?`<div class="stack">${list.map(s=>{const exp=s.exp<Date.now();return `<button class="tile" data-act="openShare" data-v="${s.code}"><span class="ic">${ic('user',22)}</span><div><b>${esc(s.patient)}</b><span>${s.cats.length} categories · ${exp?'Expired':'Active until '+fmt(new Date(s.exp))}</span></div><span class="pill ${exp?'warn':''}" style="margin-left:auto;flex:none">${exp?'Expired':'Active'}</span></button>`}).join('')}</div>`:
+`<div class="center" style="margin:30px 0"><div style="margin:0 auto 10px;width:84px;height:84px;border-radius:50%;background:var(--mint);color:var(--g);display:grid;place-items:center">${ic('users',38)}</div><h2>No patients yet</h2><p class="muted sm">When a patient shares records with you, they'll show up here.</p></div>`}
+<div style="margin-top:auto;padding-top:16px"><button class="btn" data-go="d-code">${ic('key',18)}Enter a sharing code</button></div></main>`}};
+
+const RL=['Patient','Visit','Findings','Treatment','Follow-up','Review'];
+const RSTEPS=[
+ {h:'Patient information',f:[['rp-first','First name',1],['rp-last','Last name',1],['rp-dob','Date of birth',1,'date'],['rp-mrn','Medical record number (optional)',0]]},
+ {h:'Visit details',f:[['rp-date','Date of service',1,'date'],['rp-type','Visit type',1,'select',['Office visit','Telehealth','Urgent care','Emergency','Follow-up']],['rp-reason','Reason for visit',1]]},
+ {h:'Clinical findings',f:[['rp-dx','Diagnosis',1],['rp-bp','Blood pressure (optional)',0],['rp-notes','Exam notes',1,'textarea']]},
+ {h:'Treatment and orders',f:[['rp-meds','Medications prescribed',0,'textarea'],['rp-orders','Tests or referrals ordered',0,'textarea'],['rp-plan','Treatment plan',1,'textarea']]},
+ {h:'Follow-up',f:[['rp-fu','Follow-up needed',1,'select',['No follow-up','In 1 week','In 2 weeks','In 1 month','As needed']],['rp-instr','Patient instructions',1,'textarea']]}
+];
+V['d-report']={t:'Provider: patient report (steps 1–6)',g:'Provider: patient report',r:()=>{const n=S.rstep;const rp=S.report;
+const body=n<6?`<div class="sect">${ic('clip')}${RSTEPS[n-1].h}</div>${RSTEPS[n-1].f.map(([id,l,req,type,opts])=>fld(id,l,{req,type,opts,val:rp[id]})).join('')}`
+:`<div class="sect">${ic('checkc')}Review and submit</div>${RSTEPS.map((s,i)=>`<div class="box" style="margin-top:10px"><div class="row" style="align-items:center"><b class="sm">${s.h}</b><button class="lnk" data-act="rjump" data-v="${i+1}" style="flex:none">Edit</button></div><div class="kv">${s.f.map(([id,l])=>`<div>${esc(l.replace(' (optional)',''))}</div><div>${esc(rp[id]||'—')}</div>`).join('')}</div></div>`).join('')}`;
+return `${top({out:1})}<main><div class="row" style="align-items:center"><button class="back" data-act="rback" style="flex:none">${ic('back',16,2.4)}Back</button><button class="lnk" data-act="rhome" style="flex:none;margin-left:auto">Back to home</button></div>
+<h1>Patient report</h1><p class="muted sm">Step ${n} of 6</p>
+<div class="prog" style="margin:4px 0 6px"><i style="width:${n/6*100}%"></i></div><div class="xs muted" style="display:flex;justify-content:space-between">${RL.map((l,i)=>`<span style="${i+1===n?'color:var(--g);font-weight:700':''}">${l}</span>`).join('')}</div>
+${Object.keys(errs).length?banner('err','Please fix the highlighted fields. ','',false):''}
+${body}
+<div class="row" style="margin-top:auto;padding-top:20px">${n>1?`<button class="btn ghost" data-act="rback">${ic('left',18)}Back</button>`:''}<button class="btn" data-act="rnext">${n<6?`Continue ${ic('right',18)}`:'Submit report'}</button></div></main>`}};
+
+V['d-verify']={t:'Provider: records to verify',g:'Provider: verify records',r:()=>`${top({out:1})}<main>${backBtn('Home','d-home')}
+<h1>Verify records</h1><p class="muted sm">Patients uploaded these records and named your facility. Check each against your system.</p>
+${S.verify.length?`<div class="stack">${S.verify.map(v=>`<button class="tile" data-act="openVerify" data-v="${v.id}"><span class="ic">${ic('file',22)}</span><div><b>${esc(v.title)}</b><span>${esc(v.patient)} · ${esc(v.fields['Date of service'])}</span></div><span class="pill warn" style="margin-left:auto;flex:none">Unverified</span></button>`).join('')}</div>`:`<div class="center" style="margin:30px 0">${ic('checkc',48)}<h2 style="margin-top:10px">All caught up</h2><p class="muted sm">No records waiting for review.</p></div>`}
+</main>`};
+
+V['d-verify-review']={t:'Provider: review unverified record',g:'Provider: verify records',r:()=>{const v=S.verify.find(x=>x.id===S.cur)||S.verify[0];if(!v)return V['d-verify'].r();const keys=Object.keys(v.fields);const all=keys.every(k=>v.marks[k]==='ok'),anyNo=keys.some(k=>v.marks[k]==='no');
+return `${top({out:1})}<main>${backBtn('Back','d-verify')}
+<h1>Review record</h1><p class="muted sm">${esc(v.title)} uploaded by ${esc(v.patient)}. Mark each field as correct or incorrect.</p>
+<div>${keys.map(k=>`<div class="vrow"><span class="k">${esc(k)}</span><span class="v">${esc(v.fields[k])}</span><button class="vbtn ok ${v.marks[k]==='ok'?'on':''}" data-act="mark" data-k="${esc(k)}" data-v="ok" aria-label="${esc(k)} is correct">${ic('check',18,2.4)}</button><button class="vbtn no ${v.marks[k]==='no'?'on':''}" data-act="mark" data-k="${esc(k)}" data-v="no" aria-label="${esc(k)} is incorrect">${ic('x',18,2.4)}</button></div>`).join('')}</div>
+<button class="lnk" data-act="markAll" style="align-self:flex-start;margin-top:10px">Mark all as correct</button>
+<div class="stack" style="margin-top:auto;padding-top:16px"><button class="btn" data-act="doVerify" ${all?'':'disabled'}>${ic('badgec',18)}Verify record</button><button class="btn danger" data-go="d-reason">Don't verify${anyNo?' ('+keys.filter(k=>v.marks[k]==='no').length+' incorrect)':''}</button></div></main>`}};
+
+V['d-reason']={t:'Provider: reason not to verify',g:'Provider: verify records',r:()=>{const R=['Information doesn\'t match our records','Not a patient at our facility','Document is unreadable or incomplete','Document appears altered','Other'];return `${top({out:1})}<main>${backBtn('Back')}
+<h1>Why can't you verify this?</h1><p class="muted sm">The patient will see your reason so they can fix it.</p>
+<div class="stack">${R.map(r=>`<label class="chk ${S.vReason===r?'on':''}"><input type="radio" name="vr" ${S.vReason===r?'checked':''} data-act="vr" data-v="${esc(r)}"><span class="sm">${esc(r)}</span></label>`).join('')}</div>
+${errs.vr?`<div class="ferr">${ic('alert',14)}${errs.vr}</div>`:''}
+${fld('vr-note','Note for the patient (optional)',{type:'textarea',ph:'Ex: Date of service doesn\'t match our visit on 10/05/2026.'})}
+<div style="margin-top:auto;padding-top:16px"><button class="btn" data-act="noVerify">Submit</button></div></main>`}};
+
+V['d-verified']={t:'Provider: record verified',g:'Provider: verify records',r:()=>`${top({out:1})}<main class="center">
+<div style="margin:40px auto 10px;width:84px;height:84px;border-radius:50%;background:var(--mint);color:var(--g);display:grid;place-items:center">${ic('badgec',44)}</div>
+<h1>Record verified</h1><p class="muted">The patient's record now shows as verified by ${esc(S.hospital||'Riverside Health')}.</p>
+<div class="stack" style="margin-top:auto;padding-top:20px"><button class="btn" data-go="d-verify">${S.verify.length?'Review next record':'Back to list'}</button><button class="btn ghost" data-go="d-home">Back to Home</button></div></main>`};
+
+/* ---------- QR-like pattern ---------- */
+function qr(code){let h=0;for(const c of code)h=(h*31+c.charCodeAt(0))>>>0;const a=[];const fin=(x,y)=>{for(const[ox,oy]of[[0,0],[14,0],[0,14]]){const dx=x-ox,dy=y-oy;if(dx>=0&&dx<7&&dy>=0&&dy<7)return(dx===0||dx===6||dy===0||dy===6||(dx>1&&dx<5&&dy>1&&dy<5))?1:0}return -1};
+for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=fin(x,y);if(f>=0)a.push(f);else{h=(h*1103515245+12345)>>>0;a.push((h>>16)&1)}}return a}
+
+/* ---------- router ---------- */
+const app=document.getElementById('app'),layer=document.getElementById('layer');
+function render(){const v=V[S.screen]||V.landing;app.innerHTML=v.r();save();if(S.screen==='p-analyzing')runAnalyze();if(S.screen==='d-token')setTimeout(()=>{if(S.screen==='d-token'){S.doc={name:'Dr. '+(['Patel','Nguyen','Okoye','Brooks'][S.hospital?.length%4||0])};go('d-home',false);stack=['landing','d-home']}},1400)}
+function go(s,push=true,keepFlash){if(push&&S.screen&&S.screen!==s)stack.push(S.screen);if(!keepFlash)S.flash=null;errs={};S.screen=s;if(location.hash.slice(1)!==s)history.replaceState(null,'','#'+s);render();app.scrollTop=0;scrollTo(0,0)}
+function back(){errs={};S.flash=null;const p=stack.pop();go(p||'landing',false)}
+const flash=(f,s)=>{S.flash=f;if(s)go(s,true,true);else{errs={};render()}};
+let tt;function toast(m){clearTimeout(tt);layer.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;layer.append(d);tt=setTimeout(()=>d.remove(),2600)}
+function modal(html){layer.innerHTML=`<div class="modal" data-act="closeModal"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;layer.querySelector('.sheet button')?.focus()}
+const closeModal=()=>{layer.querySelector('.modal')?.remove()};
+function signIn(acc){S.user=acc;S.records=acc.records;S.role='patient';stack=['landing'];go('p-home',false)}
+const needAuth=()=>{if(!S.user){S.user=S.accounts[0];S.records=S.user.records}};
+
+/* ---------- analysis simulation ---------- */
+let aT;function runAnalyze(){clearInterval(aT);let p=8,i=0;const u=S.upload;aT=setInterval(()=>{if(S.screen!=='p-analyzing')return clearInterval(aT);p+=11;const pg=document.getElementById('pg');if(pg)pg.style.width=Math.min(p,100)+'%';
+if(p>30+i*16&&i<4){const el=document.querySelector(`#chk [data-i="${i}"]`);const ok=u.valid||u.missing[i][1];if(el){el.style.color=ok?'var(--g)':'var(--red)';el.innerHTML=ic(ok?'checkc':'alert',18)}i++}
+if(p>=100){clearInterval(aT);setTimeout(()=>go(u.valid?'p-found':'p-invalid',false),400)}},280)}
+function handleFile(name,type,size){const okType=/^image\//.test(type)||type==='application/pdf'||/\.(pdf|jpe?g|png|heic|webp)$/i.test(name);const blurry=/blur|bad|dark/i.test(name)||size<2000;
+const valid=okType&&!blurry;
+const data={type:'Visit summary',patient:S.user?`${S.user.first} ${S.user.last}`:'Jane Marie Thompson',date:'01/20/2025',facility:'Riverside Health',clinician:'Dr. Alicia Moreno, MD',detail:'Persistent cough and congestion for 5 days',plan:'Rest, fluids, honey for cough. Return if fever over 101°F or symptoms last 10+ days.'};
+S.upload={name,valid,data,missing:okType?[['Patient name',true],['Date of service',false],['Provider or facility',true],['At least one clinical detail',false]]:[['Patient name',false],['Date of service',false],['Provider or facility',false],['At least one clinical detail',false]],
+why:okType?'The photo looks blurry or cut off. Try again with the whole page in frame and good, even lighting.':'This file type can\'t be read. Upload a photo (JPG, PNG) or a PDF.'};
+go('p-analyzing')}
+
+/* ---------- actions ---------- */
+const A={
+logo(){go(S.role==='patient'&&S.user?'p-home':S.role==='provider'&&S.doc?'d-home':'landing')},
+back,help(){modal(`<h2>Need help?</h2><p class="muted sm">OPAL support is available Monday to Friday, 8am to 8pm ET.</p><div class="box sm"><b>Email</b><div class="muted">support@opal.health</div></div><div class="box sm" style="margin-top:10px"><b>Common questions</b><ul class="muted" style="margin:6px 0 0;padding-left:18px"><li>Opal can't read your records. They stay with b.well.</li><li>Sharing codes expire on their own.</li><li>CLEAR1 sign-in needs a CLEAR account.</li></ul></div><button class="btn" style="margin-top:16px" data-act="closeModal">Close</button>`)},
+closeModal(e){if(e.target.classList.contains('modal')||e.target.closest('button'))closeModal()},
+dismiss(){S.flash=null;render()},
+signout(){S.user=null;S.doc=null;S.role=null;stack=[];go('landing',false);toast('Signed out')},
+role(e,v){S.role=v;go(v==='patient'?'p-welcome':'d-hospital')},
+eye(e){const b=e.target.closest('button'),i=document.getElementById(b.dataset.for);i.type=i.type==='password'?'text':'password'},
+clear(e,v){modal(`<div class="row" style="align-items:center;margin-bottom:8px"><b style="font-size:20px;letter-spacing:.04em">CLEAR1</b><span class="pill warn" style="flex:none">Simulated</span></div>
+<p class="muted sm">${v==='signin'?'Verify your identity to sign in to OPAL.':'Verify your identity to create your OPAL account. Uses 1 CLEAR1 credit.'}</p>
+<div class="box center" style="margin:10px 0"><span style="color:var(--g)">${ic('user',40,1.4)}</span><div class="sm"><b>Kayla Lee</b></div><div class="xs muted">Face match ready</div></div>
+<div class="stack"><button class="btn" data-act="clearOk" data-v="${v}">Verify and continue</button><button class="btn ghost" data-act="clearFail" data-v="${v}">Simulate a CLEAR1 failure</button></div>`)},
+clearOk(e,v){closeModal();if(v==='signin')return signIn(S.accounts[0]);const acc={id:'kayla.clear',first:'Kayla',last:'Lee',records:[]};S.accounts.push(acc);signIn(acc);toast('Account created with CLEAR1')},
+clearFail(e,v){closeModal();flash(v==='signin'?'clear-signin':'clear-register',v==='signin'?'p-signin':'p-register')},
+manualSignin(){const id=val('si-id'),pw=document.getElementById('si-pw').value;keep(['si-id']);errs={};
+ if(!id)errs['si-id']='Enter your email address or phone number.';else if(!emailOrPhone(id))errs['si-id']='Enter a valid email address or phone number.';
+ if(!pw)errs['si-pw']='Enter your password.';if(Object.keys(errs).length){S.flash=null;return render()}
+ const acc=S.accounts.find(a=>(a.id===id.toLowerCase()||a.phone===id.replace(/\D/g,''))&&a.pw===pw);if(!acc){S.flash='badpw';errs={};return render()}tmp={};signIn(acc)},
+forgot(){const id=val('fp-id');keep(['fp-id']);errs={};if(!id)errs['fp-id']='Enter your email address or phone number.';else if(!emailOrPhone(id))errs['fp-id']='That doesn\'t look like an email address or phone number.';
+ S.flash=Object.keys(errs).length?null:'reset-sent';render()},
+startReg(){S.reg={};go('p-reg-1')},
+regBack(e,v){keepReg();go(v,false)},
+reg1(){keepReg();errs={};const f=val('rg-first'),l=val('rg-last'),d=val('rg-dob');if(!f)errs['rg-first']='Enter your legal first name.';if(!l)errs['rg-last']='Enter your legal last name.';
+ if(!d)errs['rg-dob']='Enter your date of birth.';else{const age=(Date.now()-new Date(d+'T00:00'))/31557600000;if(age<18)errs['rg-dob']='You must be 18 or older to create an account.';else if(age>120)errs['rg-dob']='Enter a valid date of birth.'}
+ Object.keys(errs).length?render():go('p-reg-2')},
+reg2(){keepReg();errs={};const pw=document.getElementById('rg-pw').value,pw2=document.getElementById('rg-pw2').value;
+ if(!val('rg-st'))errs['rg-st']='Enter your street address.';if(!val('rg-city'))errs['rg-city']=1;if(!val('rg-state'))errs['rg-state']=1;if(!/^\d{5}$/.test(val('rg-zip')))errs['rg-zip']=1;
+ if(val('rg-phone').replace(/\D/g,'').length<10)errs['rg-phone']='Enter a 10-digit mobile number.';
+ const em=val('rg-email');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))errs['rg-email']='Enter a valid email address.';else if(S.accounts.some(a=>a.id===em.toLowerCase()))errs['rg-email']='An account with this email already exists. Try signing in.';
+ if(pw.length<8||!/\d/.test(pw)||!/[^A-Za-z0-9]/.test(pw))errs['rg-pw']='Use at least 8 characters, with a number and a symbol.';else if(pw!==pw2)errs['rg-pw2']='Passwords don\'t match.';
+ if(Object.keys(errs).length)return render();S.reg._pw=pw;go('p-reg-3')},
+reg3(){keepReg();errs={};const s=val('rg-ssn');if(!/^\d{4}$/.test(s)){errs['rg-ssn']='Enter exactly 4 digits.';return render()}
+ if(s==='0000'){tmp={};S.reg={};stack=['landing','p-welcome'];return flash('reg-failed','p-register')}
+ const r=S.reg;const acc={id:r['rg-email'].toLowerCase(),phone:r['rg-phone'].replace(/\D/g,''),pw:r._pw,first:r['rg-first'],last:r['rg-last'],records:[]};S.accounts.push(acc);tmp={};S.reg={};signIn(acc);toast('Welcome to OPAL, '+acc.first)},
+readAll(){S.notes.forEach(n=>n.unread=false);render()},
+startAdd(){needAuth();S.consentMode='add';tmp.agree=S.consent.add;S.consent.add?go('p-add'):go('p-consent')},
+startShare(){needAuth();S.consentMode='share';tmp.agree=S.consent.share;S.share={ids:[],cats:[],dur:null};if(!S.consent.share)return go('p-consent');go(S.records.length?'p-records':'p-none')},
+agree(e){tmp.agree=e.target.checked;errs={};render()},
+consent(){if(!tmp.agree){errs={agree:'Check the box to give your permission.'};return render()}const m=S.consentMode;S.consent[m]=true;stack.pop();if(m==='add')go('p-add');else go(S.records.length?'p-records':'p-none')},
+file(e){const f=e.target.files?.[0];if(f)handleFile(f.name,f.type,f.size)},
+sampleFile(e,v){v==='good'?handleFile('visit-summary-riverside.jpg','image/jpeg',240000):handleFile('blurry-photo.jpg','image/jpeg',240000)},
+saveRecord(){const x=S.upload.data;S.records.unshift({id:'r'+Date.now(),title:x.type,facility:x.facility,date:x.date,type:'Visit summaries',patient:x.patient,detail:x.detail});
+ S.notes.unshift({t:x.type+' from '+x.facility+' was saved to b.well',d:'Just now',ic:'checkc',unread:true});S.verify.push({id:'v'+Date.now(),patient:x.patient,title:x.type,fields:{'Patient name':x.patient,'Date of birth':'—','Date of service':x.date,'Provider / facility':x.facility,'Diagnosis':x.detail,'Medications':'None listed'},marks:{}});
+ stack=['landing','p-home'];go('p-success',false)},
+openRec(e,v){if(e.target.matches('input'))return;tmp.open=tmp.open===v?null:v;render()},
+pickRec(e,v){e.stopPropagation();const a=S.share.ids;a.includes(v)?a.splice(a.indexOf(v),1):a.push(v);errs={};render()},
+share1(){if(!S.share.ids.length){errs={recs:'Select at least one record to share.'};return render()}
+ const have=new Set(S.records.filter(r=>S.share.ids.includes(r.id)).map(r=>r.type));S.share.cats=S.share.cats.filter(c=>have.has(c));if(!S.share.cats.length)S.share.cats=[...have];go('p-choose')},
+pickCat(e,v){const a=S.share.cats;a.includes(v)?a.splice(a.indexOf(v),1):a.push(v);errs={};render()},
+share2(){if(!S.share.cats.length){errs={cats:'Choose at least one kind of information.'};return render()}go('p-duration')},
+pickDur(e,v){S.share.dur=v;errs={};render()},
+share3(){if(!S.share.dur){errs={dur:'Choose how long the clinic can see your records.'};return render()}go('p-confirm')},
+share4(){const ch='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='OPL';for(let i=0;i<3;i++)c+=ch[Math.floor(Math.random()*ch.length)];const d=DURS.find(x=>x[0]===S.share.dur);
+ S.shares.unshift({code:c,patient:`${S.user.first} ${S.user.last}`,dob:'—',cats:[...S.share.cats],exp:addH(d[0]==='once'?24:d[3]).getTime(),once:d[0]==='once',records:S.records.filter(r=>S.share.ids.includes(r.id)),viewed:false});
+ S.lastCode=c;stack=['landing','p-home'];go('p-code',false)},
+async copy(e,v){try{await navigator.clipboard.writeText(v.slice(0,3)+'-'+v.slice(3));toast('Code copied')}catch{toast('Copy not allowed here. Code: '+v)}},
+endShare(e,v){const s=S.shares.find(x=>x.code===v);if(s)s.exp=Date.now()-1;toast('Access ended');go('p-home',false)},
+hq(){},
+pickHosp(e,v){S.hospital=v;errs={};render()},
+toEhr(){if(!S.hospital){errs={hosp:'Choose your hospital to continue.'};return render()}go('d-ehr')},
+ehr(){const ok=val('ehr-u')&&document.getElementById('ehr-p').value&&/^\d{6}$/.test(val('ehr-m'));if(!ok){S.flash='ehr-bad';return render()}go('d-token')},
+openCode(){const c=val('dc').toUpperCase().replace(/[^A-Z0-9]/g,'');keep(['dc']);if(!c){errs={dc:'Enter the sharing code.'};S.flash=null;return render()}
+ const s=S.shares.find(x=>x.code===c);if(!s){errs={};S.flash='badcode';return render()}openShare(s)},
+openShare(e,v){openShare(S.shares.find(x=>x.code===v))},
+startReport(){S.report={};S.rstep=1;go('d-report')},
+rnext(){const n=S.rstep;if(n<6){const st=RSTEPS[n-1];errs={};st.f.forEach(([id,l,req])=>{S.report[id]=val(id);if(req&&!S.report[id])errs[id]=l.replace(' (optional)','')+' is required.'});
+ if(S.report['rp-dob']&&new Date(S.report['rp-dob'])>today)errs['rp-dob']='Date of birth can\'t be in the future.';if(n===2&&S.report['rp-date']&&new Date(S.report['rp-date'])>today)errs['rp-date']='Date of service can\'t be in the future.';
+ if(Object.keys(errs).length)return render();S.rstep++;render();scrollTo(0,0)}
+ else{stack=['landing'];S.flash='report-sent';go('d-home',false,true)}},
+rback(){if(S.rstep===1)return A.rhome();if(S.rstep<6)RSTEPS[S.rstep-1].f.forEach(([id])=>S.report[id]=val(id));
+ modal(`<h2>Go back to the previous step?</h2><p class="muted sm">What you've entered on this step is kept.</p><div class="stack"><button class="btn" data-act="rbackOk">Go back</button><button class="btn ghost" data-act="closeModal">Stay here</button></div>`)},
+rbackOk(){closeModal();S.rstep--;errs={};render()},
+rhome(){modal(`<h2>Leave this report?</h2><p class="muted sm">If you go back to home now, this report won't be saved.</p><div class="stack"><button class="btn danger" data-act="rhomeOk">Discard and go home</button><button class="btn ghost" data-act="closeModal">Keep working</button></div>`)},
+rhomeOk(){closeModal();S.report={};go('d-home',false)},
+rjump(e,v){S.rstep=+v;errs={};render()},
+openVerify(e,v){S.cur=v;go('d-verify-review')},
+mark(e){const b=e.target.closest('button');const v=S.verify.find(x=>x.id===S.cur);v.marks[b.dataset.k]=v.marks[b.dataset.k]===b.dataset.v?null:b.dataset.v;render()},
+markAll(){const v=S.verify.find(x=>x.id===S.cur);Object.keys(v.fields).forEach(k=>v.marks[k]='ok');render()},
+doVerify(){S.verify=S.verify.filter(x=>x.id!==S.cur);const r=S.accounts.flatMap(a=>a.records).find(r=>r.patient&&r.title);if(r)r.verified=true;stack=['landing','d-home','d-verify'];go('d-verified',false)},
+vr(e,v){S.vReason=v;errs={};keep(['vr-note']);render()},
+noVerify(){keep(['vr-note']);if(!S.vReason){errs={vr:'Choose a reason.'};return render()}S.verify=S.verify.filter(x=>x.id!==S.cur);S.vReason=null;tmp['vr-note']='';stack=['landing'];S.flash='not-verified';go('d-home',false,true)},
+jump(e,v){closeModal();if(v.startsWith('p-')&&!['p-welcome','p-signin','p-manual-signin','p-forgot','p-register','p-reg-1','p-reg-2','p-reg-3'].includes(v)){needAuth();S.role='patient';
+ if(['p-found','p-review','p-invalid','p-analyzing'].includes(v)&&!S.upload){handleFile(v==='p-invalid'?'blurry-photo.jpg':'visit-summary.jpg','image/jpeg',240000)}
+ if(['p-choose','p-duration','p-confirm'].includes(v)&&!S.share.ids.length&&S.records.length){S.share={ids:[S.records[0].id],cats:[S.records[0].type],dur:'7d'}}
+ if(v==='p-code'&&!S.lastCode)S.lastCode=S.shares[0].code}
+ if(v.startsWith('d-')&&!['d-hospital','d-ehr'].includes(v)){S.role='provider';S.hospital=S.hospital||'Riverside Health';S.doc=S.doc||{name:'Dr. Patel'}}
+ if(v==='d-record'&&!S.shares.find(x=>x.code===S.cur))S.cur='OPL4K7';if(v==='d-verify-review')S.cur=S.verify[0]?.id;if(v==='d-report'){S.rstep=S.rstep||1}
+ go(v)}
+};
+function keepReg(){document.querySelectorAll('main input,main select').forEach(i=>{if(i.id&&i.id.startsWith('rg-')&&i.type!=='password'){S.reg[i.id]=i.value;tmp[i.id]=i.value}})}
+function openShare(s){S.cur=s.code;if(s.exp<Date.now())return go('d-expired');s.viewed=true;if(s.once)s.exp=Date.now()+6e5;go('d-record')}
+
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!e.target.closest('[data-act]:not([data-go])')){e.preventDefault();return go(g.dataset.go)}
+ const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;if(['agree','pickRec','pickCat','vr','file','hq'].includes(act)&&e.target.tagName==='INPUT'&&act!=='pickRec')return;
+ if(A[act]){if(act==='pickRec'){A.pickRec(e,a.dataset.v);return}A[act](e,a.dataset.v)}});
+document.addEventListener('change',e=>{const a=e.target.dataset.act;if(['agree','pickCat','vr','file'].includes(a))A[a](e,e.target.dataset.v)});
+document.addEventListener('input',e=>{if(e.target.id==='hq'){tmp.hq=e.target.value;const p=e.target.selectionStart;render();const n=document.getElementById('hq');n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='Enter'&&e.target.matches('main input:not([type=checkbox]):not([type=radio])')){const b=[...document.querySelectorAll('main .btn')].find(b=>!b.classList.contains('ghost')&&!b.classList.contains('soft')&&!b.disabled);if(b){e.preventDefault();b.click()}}});
+
+document.getElementById('jumpBtn').addEventListener('click',()=>{const groups={};for(const[k,v]of Object.entries(V))(groups[v.g]??=[]).push([k,v.t]);
+ modal(`<div class="row" style="align-items:center"><h2 style="margin:0">All screens</h2><button class="lnk" data-act="closeModal" style="flex:none">Close</button></div><p class="xs muted">Jump anywhere in the flow. Sample data fills in what's needed.</p><div class="jl">${Object.entries(groups).map(([g,l])=>`<h3>${esc(g)}</h3>${l.map(([k,t])=>`<button data-act="jump" data-v="${k}">${esc(t)}</button>`).join('')}`).join('')}</div><button class="btn ghost" style="margin-top:14px" data-act="resetAll">Reset demo data</button>`)});
+A.resetAll=()=>{closeModal();S=fresh();tmp={};stack=[];go('landing',false);toast('Demo reset')};
+
+/* ---------- persistence (this viewer only) ---------- */
+function save(){const snap=JSON.parse(JSON.stringify({...S,reg:{...S.reg,_pw:undefined}}));try{sessionStorage.setItem('opal-mvp',JSON.stringify({S:snap,stack}))}catch{}}
+window.claude?.hot?.snapshot?.(()=>({S:JSON.parse(JSON.stringify({...S,reg:{...S.reg,_pw:undefined}})),stack}));
+function boot(d){let st=d&&d.S?d:null;if(!st){try{st=JSON.parse(sessionStorage.getItem('opal-mvp')||'null')}catch{}}
+ if(st&&st.S){S=Object.assign(fresh(),st.S);stack=st.stack||[];if(S.user){const a=S.accounts.find(x=>x.id===S.user.id);if(a){S.user=a;S.records=a.records}}}
+ const h=location.hash.slice(1);go(V[h]?h:(S.screen&&V[S.screen]?S.screen:'landing'),false,true)}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==S.screen)A.jump(null,h)});
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
