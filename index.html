@@ -1011,7 +1011,7 @@ const syncRec=(id,f)=>{const seen=new Set();[S.records||[],...S.shares.map(x=>x.
 /* Paper copy, split into blocks so parts can be blacked out before sharing */
 const ALWAYS='Name, date and clinic',IDS='ID numbers';
 const wrap=(t,n=34)=>(String(t||'').match(new RegExp('.{1,'+n+'}(\\s|$)','g'))||[]).map(x=>x.trim()).filter(Boolean);
-const paperBlocks=r=>{const i=r.info||{},B=[];const fac=(r.facility||'').replace(/ \(not on the network\)/,'');
+const paperBlocks=r=>{const i=r.paperInfo||r.info||{},B=[];const fac=(r.facility||'').replace(/ \(not on the network\)/,'');
  B.push({cat:ALWAYS,label:'Clinic, date and your name',lines:[fac,'Date: '+(r.date||''),'Pt: '+(r.patient||'')],hdr:1});
  let h=0;for(const ch of (r.patient||'x')+r.id)h=(h*31+ch.charCodeAt(0))%1e8;B.push({cat:IDS,label:'Medicaid ID number',lines:['Medicaid ID: MN '+String(h).padStart(8,'0').replace(/(\d{4})(\d{4})/,'$1 $2')]});
  if(i.kind==='visit'){
@@ -1027,7 +1027,7 @@ const hiddenSet=(r,cats,over={})=>{const B=paperBlocks(r);return B.map((b,k)=>{i
 const redactRec=(r,H)=>{if(!H.some(Boolean))return {...r,redact:H};const B=paperBlocks(r),i=JSON.parse(JSON.stringify(r.info||{}));let pi=0;const keepPlan=[];
  B.forEach((b,k)=>{const h=H[k];if(b.label==='Reason for visit'&&h)i.reason='';else if(b.label==='Exam notes'&&h)i.exam='';else if(b.label==='Test results'&&h)i.vitals=[];else if(b.label.startsWith('Diagnosis: ')&&h)i.dx=(i.dx||[]).filter(d=>'Diagnosis: '+d.d!==b.label);else if(b.label==='Plan'||b.label==='Medication instructions'){if(!h)keepPlan.push((r.info.plan||[])[pi]);pi++}});
  if(i.kind==='visit'){i.plan=keepPlan.filter(Boolean);if(H.some((h,k)=>h&&/Medication/.test(B[k].label)))i.meds=[];if(!(i.dx||[]).length&&!i.reason)i.procs=[]}
- return {...r,redact:H,info:i,detail:'Some details on this record were hidden by the patient.',partial:1}};
+ return {...r,redact:H,paperInfo:r.info,info:i,detail:'Some details on this record were hidden by the patient.',partial:1}};
 const paperSVG=(r,w=320,o={})=>{const B=paperBlocks(r),hid=o.hide||[];let L=[];B.forEach((b,bi)=>b.lines.forEach(t=>L.push({t,bi,last:b.hdr&&bi===B.length-1})));
  const head=L.slice(0,3),body=L.slice(3).slice(0,13);
  const pos=(k)=>k<3?44+k*18:84+(k-2)*22;
