@@ -820,8 +820,8 @@ ${S.flash==='not-verified'?banner('warn','Record not verified. ','The patient wa
 <div class="foot">Need help? <button class="lnk" data-act="help">Contact OPAL support</button></div></main>`};
 
 V['d-code']={t:'Provider: enter sharing code',g:'Provider: view records',r:()=>`${top({out:1})}<main>
-<h1>View a patient record</h1><p class="muted sm">Find the patient with CLEAR1, or enter the code they shared with you.</p>
-<button class="btn" data-act="clearLookup" style="margin-top:6px">${ic('user',20)}<span class="div"></span>Find patient with CLEAR1</button>
+<h1>View a patient record</h1><p class="muted sm">Scan the patient\u2019s face with CLEAR1, or enter their code.</p>
+<button class="btn" data-act="clearLookup" style="margin-top:6px">${ic('camera',20)}<span class="div"></span>Verify the patient\u2019s face</button>
 <p class="xs muted" style="margin:8px 0 0">Scan the patient's face with CLEAR1. It is matched to their government-verified ID and linked on the national health network. You see only what they chose to share, and every view needs a new scan.</p>
 <div class="or">or use the patient\u2019s sharing code</div>
 <button class="btn ghost" data-act="scanPatientQR" style="margin-bottom:10px">${ic('frame',18)}Scan the patient\u2019s QR code with a clinic phone</button>
