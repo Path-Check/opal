@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f8f9fc,#0b0d1f);--card:light-dark(#fff,#14172e);--ink:light-dark(#00052c,#e8eaf6);--muted:light-dark(#4a4f6a,#a3a9c9);--line:light-dark(#dde0ea,#2a2f52);--g:light-dark(#4051db,#8c97f2);--g2:light-dark(#3141c0,#a7aff5);--on-g:light-dark(#fff,#0a0d2e);--mint:light-dark(#eef0fd,#1a1f45);--mint2:light-dark(#d9ddfa,#262c5c);--sky:light-dark(#1e90ff,#6cb6ff);--red:light-dark(#c0262d,#ff7b7b);--redbg:light-dark(#fdeceb,#3a1d1e);--amber:light-dark(#9a5b00,#ffc266);--amberbg:light-dark(#fff4e0,#3a2c12);--field:light-dark(#fff,#10132a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d1f);--card:light-dark(#fff,#14172e);--ink:light-dark(#00052c,#e8eaf6);--muted:light-dark(#4a4f6a,#a3a9c9);--line:light-dark(#dde0ea,#2a2f52);--g:light-dark(#4051db,#8c97f2);--g2:light-dark(#3141c0,#a7aff5);--on-g:light-dark(#fff,#0a0d2e);--mint:light-dark(#eef0fd,#1a1f45);--mint2:light-dark(#d9ddfa,#262c5c);--sky:light-dark(#1e90ff,#6cb6ff);--red:light-dark(#c0262d,#ff7b7b);--redbg:light-dark(#fdeceb,#3a1d1e);--amber:light-dark(#9a5b00,#ffc266);--amberbg:light-dark(#fff4e0,#3a2c12);--field:light-dark(#fff,#10132a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -128,8 +128,8 @@ body.desk .phone{max-width:none;min-height:100vh;border:0;border-radius:0;box-sh
 body.desk .top,body.desk .wave{display:none}
 body.desk main{padding:0;min-height:0}
 body.desk h1{font-size:34px}
-.shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
-.side{background:var(--card);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;max-height:100%}
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:var(--vh,100vh)}
+.side{background:var(--card);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:var(--vh,100vh)}
 .side .logo{margin:0 10px 24px}
 .nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;border:0;background:none;cursor:pointer;font-weight:600;color:var(--muted);text-align:left;width:100%;font-size:15px}
 .nav:hover{background:var(--mint);color:var(--ink)}.nav.on{background:var(--mint);color:var(--g)}
@@ -142,13 +142,13 @@ body.desk h1{font-size:34px}
 .dbody.solo{grid-template-columns:minmax(0,720px)}.dbody.wide{grid-template-columns:minmax(0,1fr)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px}
 .aside{display:flex;flex-direction:column;gap:14px;position:sticky;top:96px;align-self:start}
-.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh}
-.brand{background:var(--card);color:var(--ink);border-right:1px solid var(--line);padding:48px 56px;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:var(--vh,100vh)}
+.brand{background:var(--card);color:var(--ink);padding:48px 56px;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
 
 .brand h1{font-size:46px;line-height:1.05;margin:auto 0 0;max-width:520px}
 .brand p{color:var(--muted);font-size:18px;max-width:480px;margin:0}
 .brand ul{list-style:none;padding:0;margin:8px 0 auto;display:grid;gap:14px;max-width:480px}.brand li svg{color:var(--g);flex:none}.brand li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
-.brand:after{content:"";position:absolute;right:-120px;bottom:-140px;width:420px;height:420px;border-radius:50%;background:var(--mint)}
+
 
 .form{display:flex;align-items:center;justify-content:center;padding:48px;background:var(--card)}
 .form>div{width:100%;max-width:470px}
@@ -341,7 +341,7 @@ ${fld('rg-ssn','Last 4 digits of SSN',{req:1,ph:'####',attrs:'inputmode="numeric
 <div class="row" style="margin-top:auto;padding-top:20px"><button class="btn ghost" data-act="regBack" data-v="p-reg-2">${ic('left',18)}Back</button><button class="btn" data-act="reg3">Register</button></div></main>`};
 
 V['p-home']={t:'Patient home',g:'Patient: home',r:()=>`${top({bell:1,out:1})}<main>
-<div class="muted sm">Welcome</div><h1 style="margin-top:0">Hi, ${esc(S.user?.first||'there')}</h1>
+<div class="muted sm">Welcome</div><h1 style="margin-top:0">Hi, ${esc(S.user?.first||'Kayla')}</h1>
 ${S.flash==='saved'?banner('ok','Record saved. ','It\'s stored with b.well and ready to share.'):''}
 <div class="mint row" style="align-items:center;gap:14px;flex:none;margin:8px 0 4px"><span style="color:var(--g);flex:none">${ic('user',34,1.5)}</span><div><b style="font-size:17px">Patient portal</b><div class="sm muted">Manage and share your health records.</div></div></div>
 <div class="cap">What would you like to do?</div>
@@ -564,7 +564,7 @@ for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=fin(x,y);if(f>=0)a.push(f);el
 /* ---------- desktop layout (>=1024px) ---------- */
 const mq=matchMedia('(min-width:1024px)');let VIEW=null;try{VIEW=sessionStorage.getItem('opal-view')}catch{}
 const isDesk=()=>VIEW==='desk'||(VIEW!=='phone'&&mq.matches);
-function fit(){const d=document.body.classList.contains('desk');const z=d&&innerWidth<1280?innerWidth/1280:1;app.style.zoom=z===1?'':z;app.style.width=z===1?'':'1280px';
+function fit(){const d=document.body.classList.contains('desk');const z=d&&innerWidth<1280?innerWidth/1280:1;app.style.zoom=z===1?'':z;document.documentElement.style.setProperty('--vh',(innerHeight/z)+'px');app.style.width=z===1?'':'1280px';
  document.getElementById('vPhone')?.setAttribute('aria-pressed',String(!d));document.getElementById('vDesk')?.setAttribute('aria-pressed',String(d))}
 addEventListener('resize',fit);
 const AUTHP=['landing','p-welcome','p-signin','p-manual-signin','p-forgot','p-register','p-reg-1','p-reg-2','p-reg-3'],AUTHD=['d-hospital','d-ehr','d-token'];
@@ -587,7 +587,7 @@ function shell(body,s){const k=kind(s),v=V[s];
 <div class="dbody ${v.d?'wide':aside?'':'solo'}"><div class="${v.d?'':'panel'}">${body}</div>${aside?`<aside class="aside">${aside}</aside>`:''}</div></div></div>`}
 
 /* desktop-only screens and side panels */
-V['p-home'].d=()=>`<main><div class="muted">Welcome back</div><h1 style="margin-top:2px">Hi, ${esc(S.user?.first||'there')}</h1>
+V['p-home'].d=()=>`<main><div class="muted">Welcome back</div><h1 style="margin-top:2px">Hi, ${esc(S.user?.first||'Kayla')}</h1>
 ${S.flash==='saved'?banner('ok','Record saved. ','It\'s stored with b.well and ready to share.'):''}
 <div style="display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:20px;align-items:start"><div>
 <div class="grid2" style="margin-bottom:24px"><button class="big" data-act="startShare"><span class="ic">${ic('share',24)}</span><b>Share with a clinic</b><span>Choose what to share, and for how long.</span></button><button class="big" data-act="startAdd"><span class="ic">${ic('fileplus',24)}</span><b>Add a record</b><span>Upload or take a photo of a record.</span></button></div>
@@ -758,6 +758,7 @@ function boot(d){let st=d&&d.S?d:null;if(!st){try{st=JSON.parse(sessionStorage.g
  const h=location.hash.slice(1);go(V[h]?h:(S.screen&&V[S.screen]?S.screen:'landing'),false,true)}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==S.screen)A.jump(null,h)});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+window.__opal={get S(){return S},set S(v){S=v},set errs(v){errs=v},set tmp(v){tmp=v},render,go,A,fresh,handleFile,modal};
 }
 </script>
 </body>
