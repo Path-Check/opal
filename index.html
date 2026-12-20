@@ -123,51 +123,65 @@ textarea.inp{min-height:90px;resize:vertical}
 </style>
 <style>
 /* ---------- desktop (>=1024px) ---------- */
+body.desk{background:radial-gradient(1200px 560px at -5% -10%,#e9ecfd 0,rgb(233 236 253/0) 62%),radial-gradient(1000px 520px at 105% -5%,#e3f1ff 0,rgb(227 241 255/0) 58%),radial-gradient(900px 600px at 50% 120%,#f1f0fe 0,rgb(241 240 254/0) 60%),#fbfbfe;background-attachment:fixed}
 body.desk .wrap{padding:0;display:block}
-body.desk .phone{max-width:none;min-height:100vh;border:0;border-radius:0;box-shadow:none;overflow:visible;background:var(--bg)}
+body.desk .phone{max-width:none;min-height:var(--vh,100vh);border:0;border-radius:0;box-shadow:none;overflow:visible;background:transparent}
 body.desk .top,body.desk .wave{display:none}
 body.desk main{padding:0;min-height:0}
 body.desk h1{font-size:34px}
 .shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:var(--vh,100vh)}
-.side{background:var(--card);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:var(--vh,100vh)}
+.side{background:rgb(255 255 255/.78);backdrop-filter:blur(10px);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:var(--vh,100vh)}
 .side .logo{margin:0 10px 24px}
 .nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;border:0;background:none;cursor:pointer;font-weight:600;color:var(--muted);text-align:left;width:100%;font-size:15px}
 .nav:hover{background:var(--mint);color:var(--ink)}.nav.on{background:var(--mint);color:var(--g)}
 .nav .ct{margin-left:auto;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--amberbg);color:var(--amber)}
 .who{margin-top:auto;border-top:1px solid var(--line);padding:14px 10px 0;display:flex;gap:10px;align-items:center}
 .who .av{width:36px;height:36px;border-radius:50%;background:var(--g);color:var(--on-g);display:grid;place-items:center;font-weight:700;flex:none}
-.dtop{display:flex;align-items:center;gap:18px;padding:16px 40px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5;min-height:64px}
+.dtop{display:flex;align-items:center;gap:18px;padding:16px 40px;border-bottom:1px solid var(--line);background:rgb(255 255 255/.72);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5;min-height:64px}
 .dtop h2{margin:0;font-size:16px;color:var(--muted);font-weight:600}.dtop .sp{flex:1}
-.dbody{padding:32px 40px 56px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;max-width:1280px}
-.dbody.solo{grid-template-columns:minmax(0,720px)}.dbody.wide{grid-template-columns:minmax(0,1fr)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px}
-.aside{display:flex;flex-direction:column;gap:14px;position:sticky;top:96px;align-self:start}
-.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:var(--vh,100vh)}
-.brand{background:var(--card);color:var(--ink);padding:48px 56px;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
-
-.brand h1{font-size:46px;line-height:1.05;margin:auto 0 0;max-width:520px}
-.brand p{color:var(--muted);font-size:18px;max-width:480px;margin:0}
-.brand ul{list-style:none;padding:0;margin:8px 0 auto;display:grid;gap:14px;max-width:480px}.brand li svg{color:var(--g);flex:none}.brand li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
-
-
-.form{display:flex;align-items:center;justify-content:center;padding:48px;background:var(--card)}
-.form>div{width:100%;max-width:470px}
+.dbody{padding:36px 48px 96px;max-width:1120px;margin:0 auto}
+.page{background:#fff;border:1px solid var(--line);border-radius:22px;padding:40px 48px 36px;max-width:780px;margin:0 auto;box-shadow:0 1px 2px rgb(0 5 44/.04),0 16px 40px rgb(0 5 44/.06)}
+.flow{max-width:780px;margin:0 auto 18px}
+.steps{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.sx{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}.sx i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;flex:none}
+.sx.done{color:var(--ink)}.sx.done i{background:var(--g);border-color:var(--g);color:#fff}.sx.on{color:var(--g);font-weight:700}.sx.on i{border-color:var(--g)}
+.sl{flex:1;height:2px;background:var(--line);min-width:12px}
+body.desk .page .btn{width:auto;min-width:200px;padding-inline:24px}
+body.desk .page .stack:has(> .btn){display:flex;flex-direction:row-reverse;flex-wrap:wrap;justify-content:flex-start;gap:12px}
+body.desk .page .row:has(> .btn){justify-content:flex-end}body.desk .page main > div:has(> .btn:only-child){display:flex;justify-content:flex-end}body.desk .page .row > .btn{flex:none}
+body.desk .page .stack:has(> .tile){grid-template-columns:repeat(2,minmax(0,1fr))}
+body.desk .page .foot,body.desk .page .pcf{display:none}
+body.desk .page .seg{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.desk .page h1{margin-top:4px}
+.auth{min-height:var(--vh,100vh);display:flex;flex-direction:column}
+.abar{display:flex;align-items:center;gap:12px;padding:18px 48px;border-bottom:1px solid var(--line);background:rgb(255 255 255/.72);backdrop-filter:blur(10px)}
+.acenter{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:56px 24px 40px}
+.acard{width:100%;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px 40px;box-shadow:0 1px 2px rgb(0 5 44/.04),0 20px 48px rgb(0 5 44/.08)}
+.acard .pcf{display:none}
+.afoot{padding:22px 48px;display:flex;gap:10px;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+.hero{max-width:980px;margin:0 auto;padding:72px 24px 24px;text-align:center;flex:1}
+.hero h1{font-size:52px;line-height:1.05;margin:0 0 14px}.lead{font-size:19px;color:var(--muted);max-width:620px;margin:0 auto 40px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:820px;margin:0 auto;text-align:left}
+.role{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;cursor:pointer;box-shadow:0 1px 2px rgb(0 5 44/.04),0 14px 36px rgb(0 5 44/.06);transition:border-color .15s,transform .15s}
+.role:hover{border-color:var(--g);transform:translateY(-2px)}.role b{font-size:21px}.role span{color:var(--muted);font-size:15px}
+.ric{width:56px;height:56px;border-radius:16px;background:var(--mint);color:var(--g);display:grid;place-items:center}
+.role em{font-style:normal;color:var(--g);font-weight:700;display:flex;align-items:center;gap:6px;margin-top:6px}
+.trust{list-style:none;padding:0;margin:40px auto 0;display:flex;justify-content:center;gap:28px;flex-wrap:wrap;color:var(--muted);font-size:14px}.trust li{display:flex;gap:8px;align-items:center}.trust svg{color:var(--g)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.stat b{display:block;font-size:32px;line-height:1.1;margin-top:6px}.stat span{color:var(--muted);font-size:14px}
-.big{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;cursor:pointer;text-align:left;width:100%}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}.stat b{display:block;font-size:32px;line-height:1.1;margin-top:6px}.stat span{color:var(--muted);font-size:14px}
+.big{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;cursor:pointer;text-align:left;width:100%}
 .big:hover{border-color:var(--g)}.big .ic{width:48px;height:48px;border-radius:12px;background:var(--mint);color:var(--g);display:grid;place-items:center}
 .big b{font-size:18px}.big span{color:var(--muted);font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .card>header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}.card>header h3{margin:0;font-size:16px;flex:1}
 table.t{width:100%;border-collapse:collapse;font-size:14px}.t th{text-align:left;color:var(--muted);font-weight:600;padding:10px 20px;font-size:13px}.t td{padding:13px 20px;border-top:1px solid var(--line)}
 .t tr.go{cursor:pointer}.t tr.go:hover td{background:var(--mint)}
 .md{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
 .tile.sel{border-color:var(--g);background:var(--mint)}
-.vs{display:grid;gap:2px}.vs button{display:flex;gap:10px;align-items:center;border:0;background:none;padding:9px 10px;border-radius:10px;text-align:left;font-size:14px;color:var(--muted);cursor:default}
-.vs button i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;flex:none}
-.vs .done{color:var(--ink);cursor:pointer}.vs .done i{background:var(--g);border-color:var(--g);color:var(--on-g)}.vs .on{color:var(--g);font-weight:700;background:var(--mint)}.vs .on i{border-color:var(--g)}
 .qc{display:flex;gap:10px}.qc .btn{width:auto;flex:none}
+.welcome{background:linear-gradient(120deg,#4051db 0%,#5b6cf0 55%,#1e90ff 130%);color:#fff;border-radius:22px;padding:28px 32px;display:flex;align-items:center;gap:20px;margin-bottom:24px}
+.welcome h1{color:#fff;margin:2px 0 0}.welcome .muted{color:rgb(255 255 255/.85)}
 </style>
 <div class="wrap"><div class="phone" id="app"><main><p class="muted">Loading OPAL…</p></main></div></div>
 <div class="dock"><div class="seg2" role="group" aria-label="Layout"><button type="button" id="vPhone" aria-pressed="false">Phone</button><button type="button" id="vDesk" aria-pressed="false">Desktop</button></div><button class="jump" id="jumpBtn" type="button" aria-label="Jump to any screen">All screens</button></div>
@@ -577,28 +591,36 @@ const navBtn=([to,l,i],on,ct)=>`<button class="nav ${on?'on':''}" ${to[0]==='@'?
 const BRAND={authp:['Your health records, in one safe place','Get your records, add paper records, and share them with a clinic, from any device.',[['lock','Opal cannot read your records. They are locked on your device first.'],['check','You choose what to share, and for how long.'],['shield','Your records stay with b.well, not with Opal.']]],
  authd:['Clinician access to OPAL','Open records your patients share with you, write visit reports, and verify uploaded records.',[['hosp','Sign in through your own hospital.'],['lock','OPAL never sees your hospital password.'],['clock','Patient access ends automatically.']]]};
 function shell(body,s){const k=kind(s),v=V[s];
- if(k==='authp'||k==='authd'){const[b1,b2,pts]=BRAND[k];return `<div class="split"><div class="brand"><div class="row" style="align-items:center;flex:none"><button class="logo" data-act="logo" aria-label="OPAL home"><i>${ic('shield',18)}</i>Opal</button><span style="flex:1"></span><button class="lnk" data-act="help">Help</button></div><h1>${b1}</h1><p>${b2}</p><ul>${pts.map(([i,t])=>`<li>${ic(i,22)}<span>${t}</span></li>`).join('')}</ul><div class="row" style="align-items:center;gap:10px;flex:none"><span class="xs muted" style="flex:none">OPAL is a project of</span><span style="flex:none">${PCLOGO.replace('class="pclogo"','class="pclogo" style="height:20px"')}</span></div><div class="xs muted">Prototype · sample data only</div></div><div class="form"><div>${body}</div></div></div>`}
- const prov=k==='prov',on=group(s),nm=prov?(S.doc?.name||'Dr. Patel'):`${S.user?.first||'Kayla'} ${S.user?.last||''}`,aside=v.aside?.()||'';
+ const pcl=PCLOGO.replace('class="pclogo"','class="pclogo" style="height:18px"');
+ if(k==='authp'||k==='authd'){return `<div class="auth"><header class="abar"><button class="logo" data-act="logo" aria-label="OPAL home"><i>${ic('shield',18)}</i>Opal</button><span class="xs muted" style="margin-left:6px">${k==='authd'?'for clinicians':'Health records you control'}</span><span style="flex:1"></span><button class="lnk" data-act="help">Help</button></header>
+${v.d?body:`<div class="acenter"><div class="acard">${body}</div></div>`}
+<footer class="afoot"><span>OPAL is a project of</span>${pcl}<span>· Prototype with sample data</span></footer></div>`}
+ const prov=k==='prov',on=group(s),nm=prov?(S.doc?.name||'Dr. Patel'):`${S.user?.first||'Kayla'} ${S.user?.last||'Lee'}`,flow=v.aside?.()||'';
  const nav=(prov?NAVD:NAVP).map(n=>navBtn(n,n[0]===on,prov&&n[0]==='d-verify'&&S.verify.length?S.verify.length:!prov&&n[0]==='notifications'&&S.notes.some(x=>x.unread)?S.notes.filter(x=>x.unread).length:0)).join('');
  return `<div class="shell"><nav class="side" aria-label="Main"><button class="logo" data-act="logo" aria-label="OPAL home"><i>${ic('shield',18)}</i>Opal</button>${nav}
 <div class="who"><span class="av">${esc(nm.replace('Dr. ','')[0]||'?')}</span><div style="flex:1"><b class="sm">${esc(nm)}</b><div class="xs muted">${prov?esc(S.hospital||'Riverside Health'):'Patient'}</div></div></div>
 <div class="row" style="padding:10px 10px 0;gap:16px;flex:none"><button class="lnk" data-act="help" style="flex:none">Need help?</button><button class="lnk" data-act="signout" style="flex:none">Sign out</button></div><div style="padding:16px 10px 0"><div class="xs muted" style="margin-bottom:6px">A project of</div>${PCLOGO}</div></nav>
-<div><div class="dtop"><h2>${esc((t=>t[0].toUpperCase()+t.slice(1))(v.t.replace(/^Provider: /,'').replace(/^Share \d: /,'Share with a clinic: ').replace(/^Upload: /,'Add a record: ')))}</h2><span class="sp"></span>${prov?`<span class="pill">${ic('hosp',14)}${esc(S.hospital||'Riverside Health')}</span>`:`<button class="bell" data-go="notifications" aria-label="Notifications">${ic('bell',22)}${S.notes.some(n=>n.unread)?'<b></b>':''}</button>`}</div>
-<div class="dbody ${v.d?'wide':aside?'':'solo'}"><div class="${v.d?'':'panel'}">${body}</div>${aside?`<aside class="aside">${aside}</aside>`:''}</div></div></div>`}
+<div class="dmain"><div class="dtop"><h2>${esc((t=>t[0].toUpperCase()+t.slice(1))(v.t.replace(/^Provider: /,'').replace(/^Share \d: /,'Share with a clinic: ').replace(/^Upload: /,'Add a record: ')))}</h2><span class="sp"></span>${prov?`<span class="pill">${ic('hosp',14)}${esc(S.hospital||'Riverside Health')}</span>`:`<button class="bell" data-go="notifications" aria-label="Notifications">${ic('bell',22)}${S.notes.some(n=>n.unread)?'<b></b>':''}</button>`}</div>
+<div class="dbody ${v.d?'wide':''}">${flow?`<div class="flow">${flow}</div>`:''}<div class="${v.d?'':'page'}">${body}</div></div></div></div>`}
 
 /* desktop-only screens and side panels */
-V['p-home'].d=()=>`<main><div class="muted">Welcome back</div><h1 style="margin-top:2px">Hi, ${esc(S.user?.first||'Kayla')}</h1>
-${S.flash==='saved'?banner('ok','Record saved. ','It\'s stored with b.well and ready to share.'):''}
-<div style="display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:20px;align-items:start"><div>
-<div class="grid2" style="margin-bottom:24px"><button class="big" data-act="startShare"><span class="ic">${ic('share',24)}</span><b>Share with a clinic</b><span>Choose what to share, and for how long.</span></button><button class="big" data-act="startAdd"><span class="ic">${ic('fileplus',24)}</span><b>Add a record</b><span>Upload or take a photo of a record.</span></button></div>
-<div class="card"><header><h3>My records (${S.records.length})</h3><button class="lnk" data-act="startAdd">+ Add a record</button></header>
-${S.records.length?`<table class="t"><thead><tr><th>Record</th><th>Facility</th><th>Date</th><th>Status</th></tr></thead><tbody>${S.records.map(r=>`<tr><td><b>${esc(r.title)}</b></td><td>${esc(r.facility)}</td><td>${esc(r.date)}</td><td><span class="pill">${r.verified?'Verified':'Saved'}</span></td></tr>`).join('')}</tbody></table>`:`<p class="muted sm" style="padding:20px;margin:0">No records yet. Add one to start sharing.</p>`}</div></div>
-<div class="stack"><div class="card"><header><h3>Recent activity</h3><button class="lnk" data-go="notifications">See all</button></header><div style="padding:0 20px">${S.notes.slice(0,4).map(n=>`<div class="ntf ${n.unread?'unread':''}"><span class="ic">${ic(n.ic,18)}</span><div><b class="sm">${esc(n.t)}</b><div class="xs muted">${esc(n.d)}</div></div></div>`).join('')}</div></div>
-<div class="mint row" style="gap:10px;align-items:flex-start"><span style="color:var(--g);flex:none">${ic('lock')}</span><span class="sm">Your records stay with b.well. Opal cannot read them.</span></div></div></div></main>`;
+V.landing.d=()=>`<main class="hero"><div class="badge" style="margin:0 auto 18px">${ic('shield',26)}</div><h1>Your health history, when you need it.</h1>
+<p class="lead">Choose what to share, and for how long. Records are held by b.well, not OPAL.</p>
+<div class="roles"><button class="role" data-act="role" data-v="patient"><span class="ric">${ic('user',28)}</span><b>I'm a patient</b><span>Get your records, add paper records, and share them with a clinic for as long as you choose.</span><em>Continue as patient ${ic('right',16)}</em></button>
+<button class="role" data-act="role" data-v="provider"><span class="ric">${ic('doc',28)}</span><b>I'm a provider</b><span>Sign in through your hospital to open shared records, write reports and verify uploads.</span><em>Continue as provider ${ic('right',16)}</em></button></div>
+<ul class="trust"><li>${ic('lock',18)}Opal can't read your records</li><li>${ic('check',18)}You choose what to share, and for how long</li><li>${ic('shield',18)}Records stay with b.well</li></ul></main>`;
 
-V['d-home'].d=()=>{const act=S.shares.filter(x=>x.exp>Date.now()).length,pts=S.shares.filter(x=>x.viewed);return `<main><div class="muted">${esc(S.hospital||'Riverside Health')}</div><h1 style="margin-top:2px">Hi, ${esc(S.doc?.name||'Dr. Patel')}</h1>
+V['p-home'].d=()=>`<main><div class="welcome"><div style="flex:1"><div class="muted">Welcome back</div><h1>Hi, ${esc(S.user?.first||'Kayla')}</h1></div><span style="opacity:.9">${ic('shield',40,1.4)}</span></div>
+${S.flash==='saved'?banner('ok','Record saved. ','It\'s stored with b.well and ready to share.'):''}
+<div class="grid2" style="margin-bottom:24px"><button class="big" data-act="startShare"><span class="ic">${ic('share',24)}</span><b>Share with a clinic</b><span>Choose what to share, and for how long.</span></button><button class="big" data-act="startAdd"><span class="ic">${ic('fileplus',24)}</span><b>Add a record</b><span>Upload or take a photo of a record.</span></button></div>
+<div class="card" style="margin-bottom:24px"><header><h3>My records (${S.records.length})</h3><button class="lnk" data-act="startAdd">+ Add a record</button></header>
+${S.records.length?`<table class="t"><thead><tr><th>Record</th><th>Facility</th><th>Date</th><th>Status</th></tr></thead><tbody>${S.records.map(r=>`<tr><td><b>${esc(r.title)}</b></td><td>${esc(r.facility)}</td><td>${esc(r.date)}</td><td><span class="pill">${r.verified?'Verified':'Saved'}</span></td></tr>`).join('')}</tbody></table>`:`<p class="muted sm" style="padding:20px;margin:0">No records yet. Add one to start sharing.</p>`}</div>
+<div class="card"><header><h3>Recent activity</h3><button class="lnk" data-go="notifications">See all</button></header><div style="padding:0 20px">${S.notes.slice(0,3).map(n=>`<div class="ntf ${n.unread?'unread':''}"><span class="ic">${ic(n.ic,18)}</span><div><b class="sm">${esc(n.t)}</b><div class="xs muted">${esc(n.d)}</div></div></div>`).join('')}</div></div>
+<div class="row" style="gap:10px;align-items:center;margin-top:18px;color:var(--muted)"><span style="color:var(--g);flex:none">${ic('lock')}</span><span class="sm">Your records stay with b.well. Opal cannot read them.</span></div></main>`;
+
+V['d-home'].d=()=>{const act=S.shares.filter(x=>x.exp>Date.now()).length,pts=S.shares.filter(x=>x.viewed);return `<main><div class="welcome"><div style="flex:1"><div class="muted">${esc(S.hospital||'Riverside Health')}</div><h1>Hi, ${esc(S.doc?.name||'Dr. Patel')}</h1></div><span style="opacity:.9">${ic('doc',40,1.4)}</span></div>
 ${S.flash==='report-sent'?banner('ok','Report sent. ','The patient report was submitted and added to their record.'):''}${S.flash==='verified'?banner('ok','Record verified. ','The patient will see a verified badge.'):''}${S.flash==='not-verified'?banner('warn','Record not verified. ','The patient was told why.'):''}
-<div class="grid4" style="margin:20px 0 24px"><div class="stat"><span>Active shares</span><b>${act}</b></div><div class="stat"><span>Records to verify</span><b>${S.verify.length}</b></div><div class="stat"><span>My patients</span><b>${pts.length}</b></div><div class="stat"><span>Reports sent</span><b>${S.reportsSent||0}</b></div></div>
+<div class="grid4" style="margin:0 0 24px"><div class="stat"><span>Active shares</span><b>${act}</b></div><div class="stat"><span>Records to verify</span><b>${S.verify.length}</b></div><div class="stat"><span>My patients</span><b>${pts.length}</b></div><div class="stat"><span>Reports sent</span><b>${S.reportsSent||0}</b></div></div>
 <div class="grid2" style="margin-bottom:24px"><div class="card" style="padding:22px"><b>Open a shared record</b><p class="muted sm" style="margin:4px 0 12px">Enter the 6-character code the patient gave you.</p>${S.flash==='badcode'?banner('err','We couldn\'t find that code. ','',false):''}<div class="qc"><input class="inp" id="dc" placeholder="Ex: OPL-4K7" autocomplete="off" aria-label="Sharing code" style="text-transform:uppercase;letter-spacing:.1em;font-weight:700"><button class="btn" data-act="openCode">View record</button></div>${errs.dc?`<div class="ferr">${ic('alert',14)}${errs.dc}</div>`:''}<div class="xs muted" style="margin-top:8px">Try OPL-4K7 (active) or OPL-9X2 (expired).</div></div>
 <div class="card" style="padding:22px"><b>Create a patient report</b><p class="muted sm" style="margin:4px 0 12px">Document a visit in six short steps.</p><button class="btn" data-act="startReport" style="width:auto">${ic('clip',18)}Start a report</button></div></div>
 <div class="grid2" style="align-items:start"><div class="card"><header><h3>My patients</h3><button class="lnk" data-go="d-patients">See all</button></header>${pts.length?`<table class="t"><thead><tr><th>Patient</th><th>Shared</th><th>Status</th></tr></thead><tbody>${pts.map(x=>`<tr class="go" data-act="openShare" data-v="${x.code}"><td><b>${esc(x.patient)}</b></td><td>${x.cats.length} ${x.cats.length===1?'category':'categories'}</td><td><span class="pill ${x.exp<Date.now()?'warn':''}">${x.exp<Date.now()?'Expired':'Active'}</span></td></tr>`).join('')}</tbody></table>`:'<p class="muted sm" style="padding:20px;margin:0">No patients yet. Open a sharing code to add one.</p>'}</div>
@@ -610,15 +632,12 @@ const reviewInner=v=>{const keys=Object.keys(v.fields),all=keys.every(k=>v.marks
 V['d-verify'].d=V['d-verify-review'].d=()=>{const v=S.verify.find(x=>x.id===S.cur);return `<main><h1>Verify records</h1><p class="muted">Patients uploaded these records and named your facility. Check each one against your system.</p>
 ${S.verify.length?`<div class="md"><div class="stack">${S.verify.map(x=>`<button class="tile ${x.id===S.cur?'sel':''}" data-act="openVerify" data-v="${x.id}"><span class="ic">${ic('file',22)}</span><div><b>${esc(x.title)}</b><span>${esc(x.patient)} · ${esc(x.fields['Date of service'])}</span></div></button>`).join('')}</div><div class="card" style="padding:24px">${v?reviewInner(v):`<div class="center muted" style="padding:40px 0">${ic('badgec',40)}<p style="margin-top:10px">Select a record on the left to review it.</p></div>`}</div></div>`:`<div class="card center" style="padding:48px">${ic('checkc',48)}<h2 style="margin-top:10px">All caught up</h2><p class="muted sm">No records waiting for review.</p></div>`}</main>`};
 
-const stepsAside=(title,steps,cur,extra='')=>`<div class="card" style="padding:18px"><b class="sm">${title}</b><div class="vs" style="margin-top:10px">${steps.map((l,i)=>`<button class="${i<cur?'done':i===cur?'on':''}" tabindex="-1"><i>${i<cur?ic('check',13,3):i+1}</i>${l}</button>`).join('')}</div></div>${extra}`;
-const shareSummary=()=>{const recs=S.records.filter(r=>S.share.ids.includes(r.id)),d=DURS.find(x=>x[0]===S.share.dur);return `<div class="card" style="padding:18px"><b class="sm">What the clinic will see</b><div class="xs muted" style="margin-top:10px">Records</div><div class="sm">${recs.length?recs.map(r=>esc(r.title)).join('<br>'):'None selected yet'}</div><div class="xs muted" style="margin-top:10px">Information</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">${S.share.cats.length?S.share.cats.map(c=>`<span class="pill">${esc(c)}</span>`).join(''):'<span class="sm">—</span>'}</div><div class="xs muted" style="margin-top:10px">Access</div><div class="sm">${d?d[1]:'—'}</div></div>`};
-SHARE.forEach((s,i)=>V[s].aside=()=>stepsAside('Share with a clinic',['Pick records','Choose information','Set time limit','Confirm','Get your code'],i,i<4?shareSummary():''));
+const stepsAside=(title,steps,cur)=>`<div class="steps" aria-label="${title} progress">${steps.map((l,i)=>`<div class="sx ${i<cur?'done':i===cur?'on':''}"><i>${i<cur?ic('check',13,3):i+1}</i><span>${l}</span></div>`).join('<span class="sl"></span>')}</div>`;
+SHARE.forEach((s,i)=>V[s].aside=()=>stepsAside('Share with a clinic',['Pick records','Choose information','Set time limit','Confirm','Get your code'],i));
 const ADDS=['Upload','Check details','Review','Saved to b.well'],addStep={'p-add':0,'p-analyzing':1,'p-found':1,'p-invalid':1,'p-review':2,'p-success':4,'p-bwell':3};
-ADD.forEach(s=>V[s].aside=()=>stepsAside('Add a record',ADDS,addStep[s],`<div class="mint row" style="gap:10px;align-items:flex-start"><span style="color:var(--g);flex:none">${ic('lock')}</span><span class="sm">Files are encrypted on your device. Location and device details are removed before upload.</span></div>`));
-V['d-report'].aside=()=>`<div class="card" style="padding:18px"><b class="sm">Patient report</b><div class="vs" style="margin-top:10px">${RL.map((l,i)=>`<button class="${i+1<S.rstep?'done':i+1===S.rstep?'on':''}" ${i+1<S.rstep?`data-act="rjump" data-v="${i+1}"`:'tabindex="-1"'}><i>${i+1<S.rstep?ic('check',13,3):i+1}</i>${l}</button>`).join('')}</div></div><div class="note">${ic('info',16)}Your progress is kept as you move between steps.</div>`;
-V['d-record'].aside=()=>{const x=S.shares.find(y=>y.code===S.cur);if(!x)return '';return `<div class="card" style="padding:18px"><div class="row" style="align-items:center;gap:12px"><span class="av" style="width:44px;height:44px;border-radius:50%;background:var(--mint);color:var(--g);display:grid;place-items:center;flex:none">${ic('user',22)}</span><div><b>${esc(x.patient)}</b><div class="xs muted">DOB ${esc(x.dob||'—')}</div></div></div><div class="kv" style="margin-top:10px"><div>Code</div><div>${x.code.slice(0,3)}-${x.code.slice(3)}</div><div>Access ends</div><div>${x.once?'After this view':fmt(new Date(x.exp))}</div><div>Categories</div><div>${x.cats.length}</div></div></div><div class="note">${ic('lock',16)}Read only. Nothing is stored on this device.</div>`};
-V['notifications'].aside=()=>`<div class="mint row" style="gap:10px;align-items:flex-start"><span style="color:var(--g);flex:none">${ic('info')}</span><span class="sm">You'll see a notification whenever a clinic opens your shared records or a code is about to expire.</span></div>`;
+ADD.forEach(s=>V[s].aside=()=>stepsAside('Add a record',ADDS,addStep[s]));
 mq.addEventListener?.('change',()=>render());
+
 
 /* ---------- router ---------- */
 const app=document.getElementById('app'),layer=document.getElementById('layer');
