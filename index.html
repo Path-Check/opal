@@ -228,14 +228,14 @@ h1,.role b,.welcome h1{font-family:'Plus Jakarta Sans',Inter,sans-serif;letter-s
 .pcf{flex-wrap:wrap;gap:6px 16px}.pcf>span{display:inline-flex;align-items:center;gap:6px}.pcf .bwlogo{height:14px}
 .afoot .bwlogo{height:15px}.afoot .sep{width:1px;height:14px;background:var(--line);margin:0 4px}.side .bwlogo{height:16px}
 
-.rtool .srch{flex:1 1 240px}.gearb{flex:none;width:42px;height:42px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--g);display:grid;place-items:center;cursor:pointer}body.desk .gearb{display:none}
+.rtool .srch{flex:1 1 240px}
 .rtool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 12px}.card .rtool{padding:14px 20px 0;margin:0 0 10px}
 .srch{position:relative;flex:none;display:flex;align-items:center}.srch>svg{position:absolute;left:12px;color:var(--muted);pointer-events:none}.srch .inp{padding-left:38px;min-height:42px}
 .sel{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}.sel select{min-height:40px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff;font-size:14px;color:var(--ink)}
 .tscroll{overflow-x:auto}table.rt .thb{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;display:inline-flex;gap:2px}table.rt .thb:hover{color:var(--g)}table.rt .thb span{color:var(--g)}
-table.rt tr.fr th{padding:0 20px 10px;font-weight:400}table.rt tr.fr .inp{min-height:34px;font-size:13px;padding:6px 10px;border-radius:8px}table.rt tr.gh td{background:#f5f6fd;font-weight:700;font-size:13px;color:var(--ink);padding:9px 20px}table.rt tr.gh td span{font-weight:500;color:var(--muted);margin-left:10px}
+table.rt tr.fr th{padding:0 20px 10px;font-weight:400}table.rt tr.fr .inp{min-height:34px;font-size:13px;padding:6px 10px;border-radius:8px}table.rt tr.gh td{background:#f5f6fd;font-weight:700;font-size:13px;color:var(--ink);padding:9px 20px}table.rt tr.gh td{padding:0}.gbtn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer}table.rt tr.gh .gbtn{padding:9px 20px}.gbtn:focus-visible,.gtog:focus-visible{outline:2px solid var(--g);outline-offset:-2px;border-radius:8px}.gbtn .gn{font-weight:500;color:var(--muted)}.car{margin-left:auto;display:grid;place-items:center;color:var(--muted);transition:transform .15s}[aria-expanded=false]>.car{transform:rotate(-90deg)}.gbtn:hover .car,.gtog:hover .car{color:var(--g)}.gselw{display:flex;align-items:stretch;gap:0;position:relative}.gselw .gsel{flex:1;padding-right:48px}.gtog{position:absolute;right:4px;top:0;bottom:8px;width:40px;border:0;background:none;cursor:pointer;display:grid;place-items:center}.gtog .car{margin:0}
 .morefl{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.morefl summary{cursor:pointer;padding:10px 12px;font-size:14px;font-weight:600;color:var(--g);display:flex;gap:8px;align-items:center;list-style:none}.morefl summary::-webkit-details-marker{display:none}.morefl .mf{display:grid;gap:8px;padding:0 12px 12px}.morefl .inp{min-height:40px;font-size:14px}
-.gcap{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--ink);margin:16px 2px 8px}.gcap span{color:var(--muted);font-weight:500}
+.gcap{display:flex;gap:10px;font-size:13px;font-weight:700;color:var(--ink);margin:16px 2px 8px}.gcap span{color:var(--muted);font-weight:500}
 .nomatch{display:flex;gap:10px;align-items:flex-start;padding:16px 20px;color:var(--muted)}
 .sharall{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--g);border-radius:14px;padding:14px;background:var(--mint);cursor:pointer;margin-top:6px}.sharall b{display:block;color:var(--ink)}.sharall span{font-size:13px;color:var(--muted)}.sharall .cb{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--g);background:#fff;display:grid;place-items:center;color:#fff}.sharall.on .cb{background:var(--g)}
 .segb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#eef0f6;border-radius:12px;padding:4px}.segb button{border:0;background:none;border-radius:9px;padding:9px 4px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer}.segb button.on{background:#fff;color:var(--g);box-shadow:0 1px 3px rgb(0 5 44/.12)}
@@ -492,7 +492,7 @@ const CATS=['Visit summaries','Lab results','Medications','Immunizations','Aller
 const HOSPITALS=['Riverside Health','Mercy General Hospital','Northside Medical Center','St. Clare Regional','Lakeview University Hospital','Harbor Community Clinic'];
 const DURS=[['24h','24 hours','Good for a single visit',24],['7d','7 days','Covers a short course of care',168],['30d','30 days','For ongoing treatment',720],['once','One view only','Expires after first open',0.5]];
 
-const fresh=()=>({
+const fresh=()=>({fold:{},
  role:null,user:null,records:[],flash:null,
  accounts:[{id:'kayla@opal.health',pw:'Opal2026!',first:'Kayla',last:'Lee',records:seedRecords()}],
  reg:{},upload:null,consent:{add:false,share:false},
@@ -502,7 +502,7 @@ const fresh=()=>({
          {code:'OPL8QW',patient:'Samuel Okoro',dob:'05/02/1997',cats:['Lab results','Immunizations'],exp:addH(20).getTime(),viewed:true,records:otherRecords['Samuel Okoro']},
          {code:'OPL3LT',patient:'Linh Tran',dob:'02/14/1981',cats:['Visit summaries'],exp:addH(-30).getTime(),viewed:true,records:otherRecords['Linh Tran']},
          {code:'OPL9X2',patient:'Amara Okafor',dob:'07/22/1975',cats:['Lab results'],exp:addH(-5).getTime(),viewed:true,records:otherRecords['Amara Okafor']}],
- notes:[{t:'Riverside Health opened your shared records',d:'Today',ic:'eye',unread:true},{t:'Your share code OPL-4K7 expires in 3 days',d:'Yesterday',ic:'clock',unread:true},{t:'Your immunization record was saved to b.well',d:'Dec 14',ic:'checkc',unread:false}],
+ notes:[{t:'Riverside Health opened your shared records',d:'Today',ic:'eye',unread:true},{t:'Your share code OPL-4K7 expires in 3 days',d:'Yesterday',ic:'clock',unread:true},{t:'Your immunization record was added to your health record',d:'Dec 14',ic:'checkc',unread:false}],
  doc:null,hospital:null,report:{},rstep:1,view:{q:'',col:{title:'',type:'',facility:'',date:''},group:'encounter',sort:'date-desc'},
  verify:[{id:'v1',patient:'Jordan Rivera',title:'Visit summary',fields:{'Patient name':'Jordan Rivera','Date of birth':'03/08/1989','Date of service':'10/04/2026','Provider / facility':'Riverside Health','Diagnosis':'J20.9 Acute bronchitis, unspecified (ICD-10-CM)','Medications':'Benzonatate 100 mg capsule (RxNorm 197388)'},marks:{}},
          {id:'v2',patient:'Amara Okafor',title:'Lab results',fields:{'Patient name':'Amara Okafor','Date of birth':'07/22/1975','Date of service':'11/18/2026','Provider / facility':'Riverside Health','Test':'Lipid panel (LOINC 24331-1)','Result':'LDL 162 mg/dL, high (LOINC 13457-7)'},marks:{}}],
@@ -604,7 +604,7 @@ ${fld('rg-ssn','Last 4 digits of SSN',{req:1,ph:'####',attrs:'inputmode="numeric
 
 V['p-home']={t:'Patient home',g:'Patient: home',r:()=>`${top({bell:1,out:1})}<main>
 <div class="welcome"><div style="flex:1"><div class="muted sm">Welcome back</div><h1>Hi, ${esc(S.user?.first||'Kayla')}</h1><div class="sm muted">Manage and share your health records.</div></div>${PCMARK}</div>
-${S.flash==='saved'?banner('ok','Record saved. ','It\'s stored with b.well and ready to share.'):''}
+${S.flash==='saved'?banner('ok','Record saved. ','It\'s in your health record and ready to share.'):''}
 <div class="cap">What would you like to do?</div>
 <div class="stack"><button class="tile" data-act="startShare"><span class="ic">${ic('share',22)}</span><div><b>Share with a clinic</b><span>Choose what to share, and for how long</span></div><span class="chev">${ic('chev')}</span></button>
 <button class="tile" data-act="startAdd"><span class="ic">${ic('fileplus',22)}</span><div><b>Add a record</b><span>Upload or take a photo of a record</span></div><span class="chev">${ic('chev')}</span></button></div>
@@ -639,9 +639,9 @@ V.notifications={t:'Notifications',g:'Patient: home',r:()=>`${top({out:1})}<main
 
 V['p-consent']={t:'Consent',g:'Patient: add a record',r:()=>{const m=S.consentMode||'add';return `${top({out:1})}<main>
 <h1>${m==='add'?'Before you add a record':'Before you share'}</h1>
-<p class="muted">${m==='add'?'OPAL needs your permission to process this document and save it to your b.well account.':'OPAL needs your permission to create a secure, time-limited link to the records you pick.'}</p>
-<ul class="list">${(m==='add'?['Your file is encrypted on your phone before upload.','We remove extra data like photo location.','The record is saved to b.well. Opal cannot read it.','You can delete it from b.well at any time.']:['Only the records you select are shared.','Access ends automatically when the time is up.','You can see when a clinic opens your records.','Opal never keeps a copy of what you share.']).map(t=>`<li>${ic('check',18)}${t}</li>`).join('')}</ul>
-<label class="chk ${tmp.agree?'on':''}"><input type="checkbox" id="agree" ${tmp.agree?'checked':''} data-act="agree"><span class="sm">I agree to let OPAL ${m==='add'?'process this record and save it to b.well':'share my selected records with a clinic'}.</span></label>
+<p class="muted">${m==='add'?'OPAL needs your permission to process this document and save it to your secure health record.':'OPAL needs your permission to create a secure, time-limited link to the records you pick.'}</p>
+<ul class="list">${(m==='add'?['Your file is encrypted on your phone before upload.','We remove extra data like photo location.','It\'s saved to your secure health record. Opal cannot read it.','You can delete it at any time.']:['Only the records you select are shared.','Access ends automatically when the time is up.','You can see when a clinic opens your records.','Opal never keeps a copy of what you share.']).map(t=>`<li>${ic('check',18)}${t}</li>`).join('')}</ul>
+<label class="chk ${tmp.agree?'on':''}"><input type="checkbox" id="agree" ${tmp.agree?'checked':''} data-act="agree"><span class="sm">I agree to let OPAL ${m==='add'?'process this record and save it to my health record':'share my selected records with a clinic'}.</span></label>
 ${errs.agree?`<div class="ferr">${ic('alert',14)}${errs.agree}</div>`:''}
 <div class="stack" style="margin-top:auto;padding-top:20px"><button class="btn" data-act="consent">I agree, continue</button><button class="btn ghost" data-go="p-home">Not now</button></div></main>`}};
 
@@ -681,21 +681,21 @@ V['p-review']={t:'Upload: review full report',g:'Patient: add a record',r:()=>{c
 <h1>Review your report</h1><p class="muted sm">Check that this matches your document. These details come straight from your file and can't be edited here. If something looks wrong, retake or re-upload it.</p>
 <div class="box" style="padding:4px 14px"><div class="kv">
 <div>Record type</div><div>${esc(x.type)}</div><div>Patient name</div><div>${esc(x.patient)}</div><div>Date of service</div><div>${esc(x.date)}</div><div>Provider / facility</div><div>${esc(x.facility)}</div><div>Clinician</div><div>${esc(x.clinician)}</div><div>Clinical detail</div><div>${esc(x.detail)}</div><div>Plan</div><div>${esc(x.plan)}</div><div>Source file</div><div>${esc(S.upload?.name)}</div></div></div>
-<button class="lnk" data-go="p-bwell" style="margin-top:10px;align-self:flex-start">What will be saved to b.well?</button>
+<button class="lnk" data-go="p-bwell" style="margin-top:10px;align-self:flex-start">What will be saved?</button>
 <div class="stack" style="margin-top:auto;padding-top:16px"><button class="btn" data-act="saveRecord">${ic('check',18,2.4)}Confirm and save</button><button class="btn ghost" data-go="p-add">${ic('camera',18)}Retake or re-upload</button></div></main>`}};
 
-V['p-bwell']={t:'What b.well saves',g:'Patient: add a record',r:()=>{const x=S.upload?.data||S.records[0]||{};return `${top({out:1})}<main>
-<h1>Saved to b.well</h1><p class="muted sm">This is exactly what goes into your b.well health record. Opal keeps nothing.</p>
-<div class="box"><div class="row" style="align-items:center;margin-bottom:8px"><b>${esc(x.type||x.title||'Visit summary')}</b><span class="pill" style="flex:none">b.well</span></div>
+V['p-bwell']={t:'What gets saved',g:'Patient: add a record',r:()=>{const x=S.upload?.data||S.records[0]||{};return `${top({out:1})}<main>
+<h1>What gets saved</h1><p class="muted sm">This is exactly what goes into your health record. Only you decide who sees it.</p>
+<div class="box"><div class="row" style="align-items:center;margin-bottom:8px"><b>${esc(x.type||x.title||'Visit summary')}</b><span class="pill" style="flex:none">Your record</span></div>
 <div class="kv"><div>Patient</div><div>${esc(x.patient)}</div><div>Date</div><div>${esc(x.date)}</div><div>Facility</div><div>${esc(x.facility)}</div><div>Summary</div><div>${esc(x.detail)}</div><div>Original file</div><div>Encrypted copy</div></div></div>
 <div class="note">${ic('lock',16)}Your photo's location and device details are removed before upload.</div>
 <div style="margin-top:auto;padding-top:16px"><button class="btn" data-act="back">Got it</button></div></main>`}};
 
 V['p-success']={t:'Record saved successfully',g:'Patient: add a record',r:()=>`${top({out:1})}<main class="center">
 <div style="margin:40px auto 10px;width:84px;height:84px;border-radius:50%;background:var(--mint);color:var(--g);display:grid;place-items:center">${ic('check',44,2.6)}</div>
-<h1>Record saved successfully</h1><p class="muted">Your ${esc((S.records[0]?.title||'record').toLowerCase())} from ${esc(S.records[0]?.facility||'')} is now stored with b.well.</p>
-<div class="box" style="text-align:left;margin:10px 0"><div class="kv"><div>Record</div><div>${esc(S.records[0]?.title)}</div><div>Date</div><div>${esc(S.records[0]?.date)}</div><div>Stored with</div><div>b.well</div></div></div>
-<button class="lnk" data-go="p-bwell">What was saved to b.well?</button>
+<h1>Record saved successfully</h1><p class="muted">Your ${esc((S.records[0]?.title||'record').toLowerCase())} from ${esc(S.records[0]?.facility||'')} is now in your health record.</p>
+<div class="box" style="text-align:left;margin:10px 0"><div class="kv"><div>Record</div><div>${esc(S.records[0]?.title)}</div><div>Date</div><div>${esc(S.records[0]?.date)}</div><div>Saved to</div><div>Your health record</div></div></div>
+<button class="lnk" data-go="p-bwell">What was saved?</button>
 <div class="stack" style="margin-top:auto;padding-top:20px"><button class="btn" data-act="startShare">Share it with a clinic</button><button class="btn ghost" data-go="p-home">Back to Home</button></div></main>`};
 
 V['p-none']={t:'Share: no records yet',g:'Patient: share with a clinic',r:()=>`${top({out:1})}<main>
@@ -712,7 +712,7 @@ V['p-records']={t:'Share 1: available records',g:'Patient: share with a clinic',
 <div class="cap" style="margin-top:18px">Or choose by</div>
 <div class="segb" role="group" aria-label="Choose records by">${[['encounter','Visit'],['facility','Facility'],['type','Category'],['records','Record']].map(([k,l])=>`<button type="button" data-act="shareBy" data-v="${k}" aria-pressed="${by===k}" class="${by===k?'on':''}">${l}</button>`).join('')}</div>
 <div class="srch" style="margin:12px 0 4px">${ic('search',18)}${fbox('q','f-q','Search records…',S.view.q,'Search records')}</div>
-${gs.map(([g,rs],i)=>{const n=rs.filter(r=>S.share.ids.includes(r.id)).length;return g?`<div class="sgrp"><label class="gsel ${n===rs.length?'on':''}"><input type="checkbox" data-act="pickGroup" data-v="${i}" ${n===rs.length?'checked':''} aria-label="Select all in ${esc(g)}"><div><b class="sm">${esc(g)}</b><span class="xs muted">${n?`${n} of ${rs.length} selected`:`${rs.length} ${rs.length===1?'record':'records'}`}</span></div></label><div class="stack">${rs.map(row).join('')}</div></div>`:`<div class="stack">${rs.map(row).join('')}</div>`}).join('')}
+${gs.map(([g,rs],i)=>{const n=rs.filter(r=>S.share.ids.includes(r.id)).length;return g?`<div class="sgrp"><div class="gselw"><label class="gsel ${n===rs.length?'on':''}"><input type="checkbox" data-act="pickGroup" data-v="${i}" ${n===rs.length?'checked':''} aria-label="Select all in ${esc(g)}"><div><b class="sm">${esc(g)}</b><span class="xs muted">${n?`${n} of ${rs.length} selected`:`${rs.length} ${rs.length===1?'record':'records'}`}</span></div></label><button class="gtog" data-act="fold" data-v="${esc('share:'+by+'|'+g)}" aria-expanded="${!(S.fold||{})['share:'+by+'|'+g]}" aria-label="Show or hide ${esc(g)}">${gcar()}</button></div>${(S.fold||{})['share:'+by+'|'+g]?'':`<div class="stack">${rs.map(row).join('')}</div>`}</div>`:`<div class="stack">${rs.map(row).join('')}</div>`}).join('')}
 ${list.length?'':noMatch}
 ${errs.recs?`<div class="ferr">${ic('alert',14)}${errs.recs}</div>`:''}
 <button class="lnk" data-act="startAdd" style="align-self:flex-start;margin-top:10px">+ Add another record</button>
@@ -897,10 +897,12 @@ function viewRecs(list){const v=S.view||(S.view=fresh().view),q=(v.q||'').toLowe
  const out=list.filter(r=>(!q||[r.title,r.facility,r.type,r.date,r.detail,r.clinician,encOf(r)].join(' ').toLowerCase().includes(q))&&has(r.title,c.title)&&has(r.type,c.type)&&has(r.facility,c.facility)&&has(r.date,c.date));
  const k=v.sort||'date-desc',cmp=(a,b)=>k==='date-asc'?recIso(a).localeCompare(recIso(b)):k==='date-desc'?recIso(b).localeCompare(recIso(a)):String(a[k]).localeCompare(String(b[k]))||recIso(b).localeCompare(recIso(a));
  return out.sort(cmp)}
+const fk=g=>(S.view.group||'')+'|'+g,isFold=g=>!!(S.fold||{})[fk(g)];
+const gcar=(g,lbl)=>`<span class="car" aria-hidden="true">${ic('chevd',18)}</span>`;
 function grouped(list,g){if(!g||g==='none')return [['',list]];const m=new Map();list.forEach(r=>{const k=gkey(r,g);if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return [...m]}
 const opts=(arr,cur)=>arr.map(([k,l])=>`<option value="${k}" ${k===cur?'selected':''}>${esc(l)}</option>`).join('');
 const fbox=(key,id,ph,val,lbl)=>`<input class="inp flt" id="${id}" data-flt="${key}" placeholder="${esc(ph)}" value="${esc(val||'')}" aria-label="${esc(lbl||ph)}" autocomplete="off">`;
-const recToolbar=()=>{const v=S.view;return `<div class="rtool"><div class="srch">${ic('search',18)}${fbox('q','f-q','Search records, facilities, visits…',v.q,'Search records')}</div><label class="sel">Group by<select data-vset="group" aria-label="Group records by">${opts(GROUPS,v.group)}</select></label><label class="sel">Sort<select data-vset="sort" aria-label="Sort records">${opts(SORTS,v.sort)}</select></label><button class="gearb" data-act="viewSettings" aria-label="Record view settings">${ic('gear',20)}</button></div>`};
+const recToolbar=()=>{const v=S.view;return `<div class="rtool"><div class="srch">${ic('search',18)}${fbox('q','f-q','Search records, facilities, visits…',v.q,'Search records')}</div><label class="sel">Group by<select data-vset="group" aria-label="Group records by">${opts(GROUPS,v.group)}</select></label><label class="sel">Sort<select data-vset="sort" aria-label="Sort records">${opts(SORTS,v.sort)}</select></label></div>`};
 const filtersOn=()=>{const v=S.view;return !!(v.q||Object.values(v.col||{}).some(x=>x))};
 const noMatch=`<div class="nomatch">${ic('search',20)}<div><b class="sm">No records match your filters.</b><div class="xs muted">Try a different word, or <button class="lnk" data-act="clearFilters">clear all filters</button>.</div></div></div>`;
 function recTableDesk(){const v=S.view,list=viewRecs(S.records),gs=grouped(list,v.group);
@@ -908,10 +910,10 @@ function recTableDesk(){const v=S.view,list=viewRecs(S.records),gs=grouped(list,
  const th=(k,l)=>`<button class="thb" data-act="sortBy" data-v="${k}" aria-label="Sort by ${l}">${l}<span>${k==='date'?arrow('date'):v.sort===k?' ↓':''}</span></button>`;
  return recToolbar()+`<div class="tscroll"><table class="t rt"><thead><tr><th>${th('title','Record')}</th><th>${th('type','Category')}</th><th>${th('facility','Facility')}</th><th>${th('date','Date')}</th><th>Status</th></tr>
 <tr class="fr"><th>${fbox('col.title','f-title','Filter',v.col.title,'Filter by record name')}</th><th>${fbox('col.type','f-type','Filter',v.col.type,'Filter by category')}</th><th>${fbox('col.facility','f-fac','Filter',v.col.facility,'Filter by facility')}</th><th>${fbox('col.date','f-date','MM/DD/YYYY',v.col.date,'Filter by date')}</th><th></th></tr></thead>
-${gs.map(([g,rs])=>`<tbody>${g?`<tr class="gh"><td colspan="5">${esc(g)}<span>${rs.length} ${rs.length===1?'record':'records'}</span></td></tr>`:''}${rs.map(r=>`<tr class="go" data-act="openRecord" data-v="${r.id}"><td><b>${esc(r.title)}</b></td><td>${esc(r.type)}</td><td>${esc(r.facility)}</td><td>${esc(r.date)}</td><td><span class="pill">${r.verified?'Verified':'Saved'}</span></td></tr>`).join('')}</tbody>`).join('')}</table></div>${list.length?'':noMatch}${filtersOn()?`<div class="xs muted" style="padding:10px 20px">Showing ${list.length} of ${S.records.length} · <button class="lnk" data-act="clearFilters">Clear filters</button></div>`:''}`}
+${gs.map(([g,rs])=>`<tbody>${g?`<tr class="gh"><td colspan="5"><button class="gbtn" data-act="fold" data-v="${esc(fk(g))}" aria-expanded="${!isFold(g)}"><b>${esc(g)}</b><span class="gn">${rs.length} ${rs.length===1?'record':'records'}</span>${gcar()}</button></td></tr>`:''}${(g&&isFold(g)?[]:rs).map(r=>`<tr class="go" data-act="openRecord" data-v="${r.id}"><td><b>${esc(r.title)}</b></td><td>${esc(r.type)}</td><td>${esc(r.facility)}</td><td>${esc(r.date)}</td><td><span class="pill">${r.verified?'Verified':'Saved'}</span></td></tr>`).join('')}</tbody>`).join('')}</table></div>${list.length?'':noMatch}${filtersOn()?`<div class="xs muted" style="padding:10px 20px">Showing ${list.length} of ${S.records.length} · <button class="lnk" data-act="clearFilters">Clear filters</button></div>`:''}`}
 function recListMobile(){const v=S.view,list=viewRecs(S.records),gs=grouped(list,v.group);
  return recToolbar()+`<details class="morefl" ${Object.values(v.col).some(x=>x)?'open':''}><summary>${ic('sliders',16)}Filter by column</summary><div class="mf">${fbox('col.title','f-title','Record name',v.col.title)}${fbox('col.type','f-type','Category',v.col.type)}${fbox('col.facility','f-fac','Facility',v.col.facility)}${fbox('col.date','f-date','Date (MM/DD/YYYY)',v.col.date)}</div></details>
-${gs.map(([g,rs])=>`${g?`<div class="gcap">${esc(g)}<span>${rs.length}</span></div>`:''}<div class="stack">${rs.map(r=>`<button class="tile" data-act="openRecord" data-v="${r.id}" style="padding:12px"><span style="color:var(--g);flex:none">${ic('file')}</span><div><b class="sm">${esc(r.title)}</b><span>${esc(r.facility)} · ${esc(r.date)}</span></div><span class="pill" style="flex:none;margin-left:auto">${r.verified?'Verified':'Saved'}</span><span class="chev" style="margin-left:6px">${ic('chev',18)}</span></button>`).join('')}</div>`).join('')}${list.length?'':noMatch}${filtersOn()?`<div class="xs muted" style="margin-top:10px">Showing ${list.length} of ${S.records.length} · <button class="lnk" data-act="clearFilters">Clear filters</button></div>`:''}`}
+${gs.map(([g,rs])=>`${g?`<button class="gcap gbtn" data-act="fold" data-v="${esc(fk(g))}" aria-expanded="${!isFold(g)}"><b>${esc(g)}</b><span class="gn">${rs.length}</span>${gcar()}</button>`:''}<div class="stack">${(g&&isFold(g)?[]:rs).map(r=>`<button class="tile" data-act="openRecord" data-v="${r.id}" style="padding:12px"><span style="color:var(--g);flex:none">${ic('file')}</span><div><b class="sm">${esc(r.title)}</b><span>${esc(r.facility)} · ${esc(r.date)}</span></div><span class="pill" style="flex:none;margin-left:auto">${r.verified?'Verified':'Saved'}</span><span class="chev" style="margin-left:6px">${ic('chev',18)}</span></button>`).join('')}</div>`).join('')}${list.length?'':noMatch}${filtersOn()?`<div class="xs muted" style="margin-top:10px">Showing ${list.length} of ${S.records.length} · <button class="lnk" data-act="clearFilters">Clear filters</button></div>`:''}`}
 V['p-record']={t:'Record details',g:'Patient: home',r:()=>{const r=S.records.find(x=>x.id===S.curRec)||S.records[0]||seedRecords()[0];return `${top({bell:1,out:1})}<main>${recHead(r)}${recBody(r)}
 <div class="note">${ic('lock',16)}Only clinics you share it with can see this record.</div>
 <div class="stack" style="margin-top:auto;padding-top:16px"><button class="btn" data-act="shareThis" data-v="${r.id}">${ic('share',18)}Share this record</button><button class="btn ghost" data-go="p-home">Back to Home</button></div></main>`}};
@@ -948,7 +950,7 @@ ${v.d?body:`<div class="acenter"><div class="acard">${body}</div></div>`}
  return `<div class="shell"><nav class="side" aria-label="Main"><div class="lockup" style="margin:0 10px 24px"><button class="logo" data-act="logo" aria-label="OPAL home" style="margin:0">${OMARK}<span class="owm">opal</span></button><span class="by">by ${PCMARK}</span></div>${nav}
 <div class="who"><span class="av">${esc(nm.replace('Dr. ','')[0]||'?')}</span><div style="flex:1"><b class="sm">${esc(nm)}</b><div class="xs muted">${prov?esc(S.hospital||'Riverside Health'):'Patient'}</div></div></div>
 <div class="row" style="padding:10px 10px 0;gap:16px;flex:none"><button class="lnk" data-act="help" style="flex:none">Need help?</button><button class="lnk" data-act="signout" style="flex:none">Sign out</button></div><div style="padding:16px 10px 0"><div class="xs muted" style="margin-bottom:6px">A project of</div>${PCLOGO}<div class="xs muted" style="margin:12px 0 6px">Powered by</div>${BWLOGO}</div></nav>
-<div class="dmain"><div class="dtop"><h2>${esc((t=>t[0].toUpperCase()+t.slice(1))(v.t.replace(/^Provider: /,'').replace(/^Share \d: /,'Share with a clinic: ').replace(/^Upload: /,'Add a record: ')))}</h2><span class="sp"></span>${prov?`<span class="pill">${ic('hosp',14)}${esc(S.hospital||'Riverside Health')}</span>`:`<button class="bell" data-act="viewSettings" aria-label="Record view settings" title="Record view settings">${ic('gear',22)}</button><button class="bell" data-go="notifications" aria-label="Notifications">${ic('bell',22)}${S.notes.some(n=>n.unread)?'<b></b>':''}</button>`}</div>
+<div class="dmain"><div class="dtop"><h2>${esc((t=>t[0].toUpperCase()+t.slice(1))(v.t.replace(/^Provider: /,'').replace(/^Share \d: /,'Share with a clinic: ').replace(/^Upload: /,'Add a record: ')))}</h2><span class="sp"></span>${prov?`<span class="pill">${ic('hosp',14)}${esc(S.hospital||'Riverside Health')}</span>`:`<button class="bell" data-go="notifications" aria-label="Notifications">${ic('bell',22)}${S.notes.some(n=>n.unread)?'<b></b>':''}</button>`}</div>
 <div class="dbody ${v.d?'wide':''}">${flow?`<div class="flow">${flow}</div>`:''}<div class="${v.d?'':'page'}">${body}</div></div></div></div>`}
 
 /* desktop-only screens and side panels */
@@ -959,7 +961,7 @@ V.landing.d=()=>`<main class="hero" style="position:relative">${PCMARK.replace('
 <ul class="trust"><li>${ic('lock',18)}Opal can't read your records</li><li>${ic('check',18)}You choose what to share, and for how long</li><li>${ic('shield',18)}Connected to the national health network</li></ul></main>`;
 
 V['p-home'].d=()=>`<main><div class="welcome"><div style="flex:1"><div class="muted">Welcome back</div><h1>Hi, ${esc(S.user?.first||'Kayla')}</h1></div>${PCMARK}</div>
-${S.flash==='saved'?banner('ok','Record saved. ','It\'s stored with b.well and ready to share.'):''}
+${S.flash==='saved'?banner('ok','Record saved. ','It\'s in your health record and ready to share.'):''}
 <div class="grid2" style="margin-bottom:24px"><button class="big" data-act="startShare"><span class="ic">${ic('share',24)}</span><b>Share with a clinic</b><span>Choose what to share, and for how long.</span></button><button class="big" data-act="startAdd"><span class="ic">${ic('fileplus',24)}</span><b>Add a record</b><span>Upload or take a photo of a record.</span></button></div>
 <div class="card" style="margin-bottom:24px"><header><h3>My records (${S.records.length})</h3><button class="lnk" data-act="shareAllNow">Share all records</button><button class="lnk" data-act="startAdd">+ Add a record</button></header>
 ${S.records.length?recTableDesk():`<p class="muted sm" style="padding:20px;margin:0">No records yet. Add one to start sharing.</p>`}</div>
@@ -982,7 +984,7 @@ ${S.verify.length?`<div class="md"><div class="stack">${S.verify.map(x=>`<button
 
 const stepsAside=(title,steps,cur)=>`<div class="steps" aria-label="${title} progress">${steps.map((l,i)=>`<div class="sx ${i<cur?'done':i===cur?'on':''}"><i>${i<cur?ic('check',13,3):i+1}</i><span>${l}</span></div>`).join('<span class="sl"></span>')}</div>`;
 SHARE.forEach((s,i)=>V[s].aside=()=>stepsAside('Share with a clinic',['Pick records','Choose information','Set time limit','Confirm','Get your code'],i));
-const ADDS=['Upload','Check details','Review','Saved to b.well'],addStep={'p-add':0,'p-analyzing':1,'p-found':1,'p-invalid':1,'p-review':2,'p-success':4,'p-bwell':3};
+const ADDS=['Upload','Check details','Review','Saved'],addStep={'p-add':0,'p-analyzing':1,'p-found':1,'p-invalid':1,'p-review':2,'p-success':4,'p-bwell':3};
 ADD.forEach(s=>V[s].aside=()=>stepsAside('Add a record',ADDS,addStep[s]));
 mq.addEventListener?.('change',()=>render());
 
@@ -1046,11 +1048,6 @@ reg2(){keepReg();errs={};let pw=document.getElementById('rg-pw').value,pw2=docum
 reg3(){keepReg();errs={};const s=val('rg-ssn');if(s&&!/^\d{4}$/.test(s)){errs['rg-ssn']='Enter exactly 4 digits.';return render()}
  if(s==='0000'){tmp={};S.reg={};stack=['landing','p-welcome'];return flash('reg-failed','p-register')}
  const r=Object.assign({'rg-email':'jordan'+Date.now()%10000+'@example.com','rg-phone':'5551234567','rg-first':'Jordan','rg-last':'Doe',_pw:'Demo2026!'},Object.fromEntries(Object.entries(S.reg).filter(([k,v])=>v)));const acc={id:r['rg-email'].toLowerCase(),phone:r['rg-phone'].replace(/\D/g,''),pw:r._pw,first:r['rg-first'],last:r['rg-last'],records:[]};S.accounts.push(acc);tmp={};S.reg={};signIn(acc);toast('Welcome to OPAL, '+acc.first)},
-viewSettings(){const v=S.view;modal(`<h2>Record view settings</h2><p class="muted sm">Choose how your records are grouped and sorted on Home and when sharing.</p>
-<div class="cap">Group records by</div><div class="stack">${GROUPS.map(([k,l])=>`<label class="chk ${v.group===k?'on':''}"><input type="radio" name="vg" ${v.group===k?'checked':''} data-act="setView" data-k="group" data-v="${k}"><span class="sm">${l}</span></label>`).join('')}</div>
-<div class="cap">Sort by</div><div class="stack">${SORTS.map(([k,l])=>`<label class="chk ${v.sort===k?'on':''}"><input type="radio" name="vs" ${v.sort===k?'checked':''} data-act="setView" data-k="sort" data-v="${k}"><span class="sm">${l}</span></label>`).join('')}</div>
-<div class="row" style="margin-top:16px"><button class="btn ghost" data-act="clearFilters">Reset filters</button><button class="btn" data-act="closeModal">Done</button></div>`)},
-setView(e,v){const k=e.target.closest('[data-k]').dataset.k;S.view[k]=v;render();A.viewSettings()},
 sortBy(e,v){const s=S.view;S.view.sort=v==='date'?(s.sort==='date-desc'?'date-asc':'date-desc'):v;render()},
 clearFilters(){S.view.q='';S.view.col={title:'',type:'',facility:'',date:''};closeModal();render()},
 shareBy(e,v){S.share.by=v;render()},
@@ -1060,6 +1057,7 @@ shareAllNow(){needAuth();S.share={ids:S.records.map(r=>r.id),cats:[],dur:null,by
 saveProfile(){const u=S.user||S.accounts[0],g=id=>val('pf-'+id),p={};['first','middle','last','pref','dob','sex','lang','line1','line2','city','state','zip','phone','email','ecname','ecphone'].forEach(k=>p[k]=g(k));p.nofixed=document.getElementById('pf-nofixed')?.checked;p.state=(p.state||'').toUpperCase();
  errs={};if(!p.first)errs['pf-first']='Enter your first name.';if(!p.last)errs['pf-last']='Enter your last name.';if(p.zip&&!/^\d{5}$/.test(p.zip))errs['pf-zip']='Enter a 5-digit ZIP code.';if(p.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email))errs['pf-email']='Enter a valid email address.';
  if(Object.keys(errs).length){u.profile={...(u.profile||{}),...p};return render()}u.profile=p;u.first=p.first;u.last=p.last;S.flash='profile-saved';render();scrollTo(0,0)},
+fold(e,v){S.fold=S.fold||{};S.fold[v]=!S.fold[v];save();render()},
 clearLookup(){modal(`<div class="row" style="align-items:center;margin-bottom:8px"><b style="font-size:20px;letter-spacing:.04em">CLEAR1</b><span class="pill warn" style="flex:none">Simulated</span></div>
 <p class="muted sm">Ask the patient to verify with CLEAR1 on the front-desk tablet or their phone.</p>
 <div class="box" style="margin:10px 0"><div class="row" style="align-items:center"><span style="color:var(--g);flex:none">${ic('user',36,1.4)}</span><div><b class="sm">Kayla Lee</b><div class="xs muted">DOB 06/14/1988</div></div></div>
@@ -1076,7 +1074,7 @@ consent(){tmp.agree=true;const m=S.consentMode;S.consent[m]=true;stack.pop();if(
 file(e){const f=e.target.files?.[0];if(f)handleFile(f.name,f.type,f.size)},
 sampleFile(e,v){v==='good'?handleFile('visit-summary-riverside.jpg','image/jpeg',240000):handleFile('blurry-photo.jpg','image/jpeg',240000)},
 saveRecord(){const x=S.upload.data;S.records.unshift({id:'r'+Date.now(),uploaded:true,title:x.type+': street medicine outreach',facility:x.facility,date:x.date,iso:'2026-10-14',type:'Visit summaries',patient:x.patient,clinician:x.clinician,detail:x.detail,info:{kind:'visit',cls:'AMB',start:'2026-10-14T11:00:00-05:00',end:'2026-10-14T11:20:00-05:00',reason:'Outreach visit: foot check and blood sugar check.',vitals:[['Glucose, point of care','2339-0',248,'mg/dL','mg/dL']],exam:'Feet: dry skin, no wounds or loss of sensation.',dx:[dx('E11.65','Type 2 diabetes mellitus with hyperglycemia'),dx('Z59.01','Sheltered homelessness')],procs:[['99213','Office or other outpatient visit, established patient, low MDM'],['82962','Glucose, blood by glucose monitoring device']],plan:[x.plan],meds:[]}});
- S.notes.unshift({t:x.type+' from '+x.facility+' was saved to b.well',d:'Just now',ic:'checkc',unread:true});S.verify.push({id:'v'+Date.now(),patient:x.patient,title:x.type,fields:{'Patient name':x.patient,'Date of birth':'—','Date of service':x.date,'Provider / facility':x.facility,'Diagnosis':x.detail,'Medications':'None listed'},marks:{}});
+ S.notes.unshift({t:x.type+' from '+x.facility+' was added to your health record',d:'Just now',ic:'checkc',unread:true});S.verify.push({id:'v'+Date.now(),patient:x.patient,title:x.type,fields:{'Patient name':x.patient,'Date of birth':'—','Date of service':x.date,'Provider / facility':x.facility,'Diagnosis':x.detail,'Medications':'None listed'},marks:{}});
  stack=['landing','p-home'];go('p-success',false)},
 openRec(e,v){if(e.target.matches('input'))return;tmp.open=tmp.open===v?null:v;render()},
 pickRec(e,v){e.stopPropagation();const a=S.share.ids;a.includes(v)?a.splice(a.indexOf(v),1):a.push(v);errs={};render()},
@@ -1140,7 +1138,7 @@ document.getElementById('jumpBtn').addEventListener('click',()=>{const groups={}
 A.resetAll=()=>{closeModal();S=fresh();tmp={};stack=[];go('landing',false);toast('Demo reset')};
 
 /* ---------- persistence (this viewer only) ---------- */
-const DATAV=4;
+const DATAV=5;
 function save(){const snap=JSON.parse(JSON.stringify({...S,reg:{...S.reg,_pw:undefined}}));try{sessionStorage.setItem('opal-mvp',JSON.stringify({v:DATAV,S:snap,stack}))}catch{}}
 window.claude?.hot?.snapshot?.(()=>({v:DATAV,S:JSON.parse(JSON.stringify({...S,reg:{...S.reg,_pw:undefined}})),stack}));
 function boot(d){let st=d&&d.S&&d.v===DATAV?d:null;if(!st){try{st=JSON.parse(sessionStorage.getItem('opal-mvp')||'null')}catch{}}
