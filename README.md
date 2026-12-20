@@ -8,6 +8,14 @@ Live prototype: **https://opal-mvp.netlify.app** (deploys automatically from `ma
 
 Also available as a Claude artifact: https://claude.ai/artifact/6NLW7mhxyABSDAztzEQa4L
 
+## Demo mode
+
+Nothing blocks a demo: leave any form blank and press the main button to continue with sample data (sign-in, registration, hospital login, share code, patient report). "Continue with a sample record" skips the upload, and every screen has a Back link. Use the **Phone / Desktop** switch (bottom right) to show either layout at any window size.
+
+## Look and feel
+
+PathCheck Foundation brand: indigo `#4051DB` (logo, primary), sky blue `#1E90FF`, navy text `#00052C`, Inter, on white. The PathCheck logo appears on every screen (`design/pathcheck-logo.svg`).
+
 ## Layouts
 
 One file, two layouts. Under 1024px wide it shows the phone screens from the Figma flow. At 1024px and wider it switches to a desktop layout: a sidebar app shell for patients and providers, split sign-in and registration screens, desktop dashboards for both homes, a side-by-side verify queue, and step/summary panels beside the share, add-a-record and patient-report flows. Resize the window to switch.
