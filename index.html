@@ -300,14 +300,14 @@ V.landing={t:'Landing: who am I',g:'Start',r:()=>`${top()}<main>
 <div class="demo">Prototype built from the "Mobile Version" flow in the OPAL MVP board. All data is sample data and stays in this browser tab.</div></main>`};
 
 V['p-welcome']={t:'Patient welcome',g:'Patient: sign in & register',r:()=>`${top({back:1})}<main>
-<div class="badge">${ic('shield',26)}</div><h1>Your health records, <span class="hl">in one safe place</span></h1>
+<h1>Your health records, <span class="hl">in one safe place</span></h1>
 <p class="muted">Get your records, add paper records, and share them with a clinic, all from your phone.</p>
 <ul class="list"><li>${ic('lock',18)}Opal cannot read your records. They are locked on your phone first.</li><li>${ic('check',18)}You choose what to share, and for how long.</li><li>${ic('lock',18)}Your records stay with b.well, not with Opal.</li></ul>
 <div class="stack" style="margin-top:auto;border-top:1px solid var(--line);padding-top:16px"><button class="btn" data-go="p-signin">Sign in</button><button class="btn ghost" data-go="p-register">Make a new account</button></div></main>`};
 
 V['p-signin']={t:'Sign in (CLEAR1 or manual)',g:'Patient: sign in & register',r:()=>`${top({back:1})}<main>
 ${S.flash==='clear-signin'?banner('err','Sign in with CLEAR1 didn\'t work. ','Please try again, or sign in manually.'):''}
-<div class="badge">${ic('shield',26)}</div><h1>Welcome back</h1><p class="muted">Sign in securely with CLEAR1 for a faster, more seamless experience.</p>
+<h1>Welcome back</h1><p class="muted">Sign in securely with CLEAR1 for a faster, more seamless experience.</p>
 <div class="stack"><button class="btn" data-act="clear" data-v="signin">${ic('ext',22)}<span class="div"></span>Continue with CLEAR1</button>
 <div class="or" style="margin:4px 0">or</div>
 <button class="btn ghost" data-go="p-manual-signin"><span style="color:var(--g)">${ic('user',22)}</span>Manual Sign In</button></div>
@@ -384,7 +384,7 @@ V.notifications={t:'Notifications',g:'Patient: home',r:()=>`${top({out:1})}<main
 <div class="stack" style="margin-top:auto;padding-top:20px"><button class="btn" data-go="p-home">Back to Home</button></div></main>`};
 
 V['p-consent']={t:'Consent',g:'Patient: add a record',r:()=>{const m=S.consentMode||'add';return `${top({out:1})}<main>
-<div class="badge">${ic('shield',26)}</div><h1>${m==='add'?'Before you add a record':'Before you share'}</h1>
+<h1>${m==='add'?'Before you add a record':'Before you share'}</h1>
 <p class="muted">${m==='add'?'OPAL needs your permission to process this document and save it to your b.well account.':'OPAL needs your permission to create a secure, time-limited link to the records you pick.'}</p>
 <ul class="list">${(m==='add'?['Your file is encrypted on your phone before upload.','We remove extra data like photo location.','The record is saved to b.well. Opal cannot read it.','You can delete it from b.well at any time.']:['Only the records you select are shared.','Access ends automatically when the time is up.','You can see when a clinic opens your records.','Opal never keeps a copy of what you share.']).map(t=>`<li>${ic('check',18)}${t}</li>`).join('')}</ul>
 <label class="chk ${tmp.agree?'on':''}"><input type="checkbox" id="agree" ${tmp.agree?'checked':''} data-act="agree"><span class="sm">I agree to let OPAL ${m==='add'?'process this record and save it to b.well':'share my selected records with a clinic'}.</span></label>
