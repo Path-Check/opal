@@ -282,6 +282,7 @@ h1,h2,.ad-kpi b{font-family:'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:
 .ad-or{display:flex;align-items:center;gap:12px;color:var(--muted);margin:18px 0;font-size:13px}.ad-or:before,.ad-or:after{content:'';flex:1;height:1px;background:var(--line)}
 .afoot{padding:10px 48px 28px;display:flex;gap:8px;align-items:center;justify-content:center;color:var(--muted);font-size:13px;flex-wrap:wrap}.afoot a{color:var(--g)}
 .auth>.acenter,.auth>.afoot,.auth>.abar{position:relative;z-index:1}
+@media(max-width:899px){.shell,.shell:not(.nos){grid-template-columns:0 minmax(0,1fr)}.shell>.dmain{grid-column:2}body.desk .shell .side{position:fixed;left:0;top:0;bottom:0;height:100%;z-index:50;box-shadow:6px 0 24px rgb(0 5 44/.14);width:min(300px,84vw);min-width:0}.shell.nos .dlogowrap{max-width:230px}}
 @media(max-width:1100px){body .afoot{padding-left:24px!important;padding-right:24px!important}}@media(max-width:620px){body .afoot{padding:14px 16px 28px!important;gap:6px 8px}.auth .acenter{padding:20px 14px}}
 @media(max-width:620px){.hide-m{display:none}.lockup.alk{gap:8px}.lockup.alk .omark{width:30px;height:30px}.lockup.alk .owm{font-size:22px}.lockup.alk .tagl{font-size:8.3px}.lockup.alk .by{font-size:12.5px;gap:4px;padding-left:8px;white-space:nowrap}.lockup.alk .by .pcmark{height:15px}.abar{padding:14px 16px}.acard{padding:26px 22px}.lockup .by{font-size:14px}}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -670,7 +671,7 @@ function drawerView(){const D=st.drawer;if(!D)return '';let h='';
 
 /* ---------- modal (confirmations and links) ---------- */
 function modalView(){const M=st.modal;if(!M)return '';let h='';
- if(M.type==='link'){const url=location.origin+'/#reset:'+M.token,subj=M.welcome?'Your Opal clinician account':'Reset your Opal password';
+ if(M.type==='link'){const url=location.origin+'/#reset:'+(st.sample?'demo-'+(M.kind==='clinician'?'c':'p')+(M.welcome?'1':'0')+'-'+encodeURIComponent(M.name||'there'):M.token),subj=M.welcome?'Your Opal clinician account':'Reset your Opal password';
   const body=`Hi ${M.name||''},\n\n${M.welcome?'Your Opal clinician account is ready. Use this link to set your password':'Use this link to set a new password for Opal'}. It works once and expires in ${M.welcome?'3 days':'24 hours'}:\n\n${url}\n\nIf you didn't ask for this, you can ignore this email.\n\nPathCheck Foundation`;
   h=`<h2>${M.welcome?'Account created':'Password link ready'}</h2><p class="muted sm">${M.welcome?'Send this link so they can set their password.':'Send this link to the account holder.'} It works once and expires in ${M.welcome?'3 days':'24 hours'}. Opal can't send email yet, so send it yourself.</p>
   <div class="linkbox"><input readonly value="${esc(url)}" id="lnk" aria-label="Link"><button class="ad-btn" data-copy="1">Copy</button></div>
@@ -712,7 +713,7 @@ const toast=t=>{const e=document.createElement('div');e.className='ad-toast';e.t
 async function edit(body,msg){const j=await api('POST','/admin/edit',body);if(!j.ok){st.err=j.err;return render()}toast(msg);await load()}
 function csv(name,head,list){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const t=[head.map(q).join(','),...list.map(r=>r.map(q).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name;a.click()}
 function wire(){const on=(s,ev,f)=>{const e=$(s);if(e)e[ev]=f};const all=(s,f)=>document.querySelectorAll(s).forEach(f);
- all('[data-side]',b=>b.onclick=()=>{st.autoSide=false;st.sideHidden=!st.sideHidden;render()});
+ all('[data-side]',b=>b.onclick=()=>{st.autoSide=false;st.sideHidden=!st.sideHidden;const sh=document.querySelector('.shell'),sd=document.querySelector('.shell .side'),tg=document.querySelector('.sidetog');if(!sh)return render();sh.classList.toggle('nos',st.sideHidden);if(sd){if(st.sideHidden){sd.setAttribute('aria-hidden','true');sd.setAttribute('inert','')}else{sd.removeAttribute('aria-hidden');sd.removeAttribute('inert')}}if(tg){tg.setAttribute('aria-expanded',String(!st.sideHidden));tg.setAttribute('aria-label',st.sideHidden?'Show menu':'Hide menu')}});
  document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{st.sub=b.dataset.sub;render()});
  all('[data-q]',i=>{i.oninput=()=>{const t=tbs(i.dataset.q);t.q=i.value;t.page=0;const pos=i.selectionStart;render();const n=document.querySelector(`[data-q="${i.dataset.q}"]`);if(n){n.focus();n.setSelectionRange(pos,pos)}}});
  all('[data-f]',x=>x.onchange=()=>{const [id,k]=x.dataset.f.split('|');const t=tbs(id);t.f[k]=x.value;t.page=0;render()});
@@ -746,7 +747,7 @@ function wire(){const on=(s,ev,f)=>{const e=$(s);if(e)e[ev]=f};const all=(s,f)=>
  on('[data-mclose]','onclick',()=>{const M=st.modal;st.modal=null;if(M?.res)M.res(null);render()});
  on('[data-mok]','onclick',()=>{const M=st.modal;const reason=$('#mreason')?.value.trim()||'';st.modal=null;render();M.res({reason})});
  on('[data-copy]','onclick',async()=>{const i=$('#lnk');try{await navigator.clipboard.writeText(i.value);toast('Link copied')}catch{i.select();toast('Press Cmd+C to copy')}});
- on('#so','onclick',()=>signout());document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;st.sel.clear();st.drawer=null;st.tab==='log'?load():render()});
+ on('#so','onclick',()=>signout());document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;st.sel.clear();st.drawer=null;if(innerWidth<900){st.sideHidden=true;st.autoSide=true}st.tab==='log'?load():render()});
  on('#fr','onchange',e=>{const n=+e.target.value;if(n){st.f.to=today();st.f.from=addD(st.f.to,-(n-1));load()}});
  on('#ff','onchange',e=>{st.f.from=e.target.value;load()});on('#ft','onchange',e=>{st.f.to=e.target.value;load()});
  [['#fro','role'],['#fs','surface'],['#fo','org'],['#fe','event']].forEach(([s,k])=>on(s,'onchange',e=>{st.f[k]=e.target.value;st.page=0;render()}));

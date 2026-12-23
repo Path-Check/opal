@@ -93,7 +93,7 @@ export async function editDir(store, b, who) {
     case 'reset': {
       const a = find(b.id); const t = token();
       await store.setJSON(`reset/${t}`, { kind: b.kind, id: a.id, exp: now + 24 * 3.6e6, by: who });
-      out = { token: t, email: a.email, phone: a.phone, name: a.first }; detail = { kind: b.kind, name: `${a.first} ${a.last}` }; break;
+      out = { token: t, email: a.email, phone: a.phone, name: a.first, kind: b.kind }; detail = { kind: b.kind, name: `${a.first} ${a.last}` }; break;
     }
     case 'addToSite': case 'removeFromSite': {
       if (!d.sites.some((s) => s.id === b.site)) throw new Error('Choose a site.');
@@ -109,7 +109,7 @@ export async function editDir(store, b, who) {
       const c = { id: rid('c'), first, last: rest.join(' ') || '-', email: r.email, phone: r.phone, role: ROLES.includes(r.role) ? r.role : 'Other', npi: r.npi, sites, status: 'active', created: now, lastActive: null, addedBy: who, fromRequest: r.org };
       d.clinicians.push(c); d.requests = d.requests.filter((y) => y.id !== r.id);
       const t = token(); await store.setJSON(`reset/${t}`, { kind: 'clinician', id: c.id, exp: now + 72 * 3.6e6, by: who, welcome: true });
-      out = { id: c.id, token: t, email: c.email, name: first }; detail = { kind: 'request', name: r.name, sites: sites.length }; break;
+      out = { id: c.id, token: t, email: c.email, name: first, kind: 'clinician' }; detail = { kind: 'request', name: r.name, sites: sites.length }; break;
     }
     case 'decline': {
       const r = d.requests.find((y) => y.id === b.id); if (!r) throw new Error('That request is gone.');
