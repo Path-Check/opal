@@ -361,6 +361,7 @@ tr.click:hover td{background:var(--mint)}
 .ad-filtercard .ad-filters{background:none;border:0;padding:0;margin:0}
 .ad-grid:has(>.ad-kpi){grid-template-columns:repeat(3,minmax(0,1fr))}
 .ad-kpi b+span{font-size:12px!important}
+@media(max-width:899px){.dtop{padding:0 16px}.dbody{padding:20px 14px 60px}.ad-grid:has(>.ad-kpi){grid-template-columns:1fr 1fr}.dtop .pill{display:none}}
 </style></head>
 <body class="desk">
 <div id="app"></div>
@@ -682,7 +683,7 @@ const readDrawer=()=>{const o={};document.querySelectorAll('[data-df]').forEach(
 /* ---------- shell ---------- */
 const LEGAL=()=>`<span class="legal-links row"><span class="ll">${[['x-privacy','Privacy Policy'],['x-terms','Terms of Use'],['x-accessibility','Accessibility'],['x-nondiscrimination','Language help'],['x-trademarks','Trademarks'],['x-contact','Contact'],['x-faq','FAQ']].map(([h,l])=>`<a class="lnk" href="/#${h}">${l}</a>`).join('')}<a class="lnk" href="/admin">Admin Login</a></span><span><b>In an emergency, call 911.</b> Opal doesn\u2019t give medical advice.</span><span>\u00a9 ${new Date().getFullYear()} PathCheck Foundation. All Rights Reserved. PathCheck Foundation is a 501(c)(3) nonprofit organization.</span></span>`;
 const NAV=[['patients','Patients','user'],['clinicians','Clinicians','users'],['sites','Sites','hosp'],['requests','Access requests','fileplus'],['usage','Usage','spark'],['settings','Usage settings','sliders'],['log','Activity log','clock']];
-function render(){if(!st.tok)return loginView();const d=st.data,orgs=[...new Set((d?.events||[]).map(e=>e.org).filter(Boolean))].sort();
+function render(){if(!st.tok)return loginView();if(st.sideHidden===undefined||st.autoSide){st.autoSide=true;st.sideHidden=innerWidth<900}const d=st.data,orgs=[...new Set((d?.events||[]).map(e=>e.org).filter(Boolean))].sort();
  const nreq=st.dir?.requests?.length||0,usage=['usage','settings'].includes(st.tab),cur=NAV.find(n=>n[0]===st.tab)||NAV[0];
  const navb=([k,l,i])=>`<button class="nav ${st.tab===k?'on':''}" data-tab="${k}">${ic(i,20)}${l}${k==='requests'&&nreq?`<span class="ct">${nreq}</span>`:''}</button>`;
  const filters=!usage?'':`<div class="ad-filters"><label class="ad-f">Range<select id="fr"><option value="">Custom</option>${[7,30,90,365].map(n=>`<option value="${n}" ${span(st.f.from,st.f.to)===n&&st.f.to===today()?'selected':''}>Last ${n} days</option>`).join('')}</select></label>
@@ -709,7 +710,7 @@ const toast=t=>{const e=document.createElement('div');e.className='ad-toast';e.t
 async function edit(body,msg){const j=await api('POST','/admin/edit',body);if(!j.ok){st.err=j.err;return render()}toast(msg);await load()}
 function csv(name,head,list){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const t=[head.map(q).join(','),...list.map(r=>r.map(q).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name;a.click()}
 function wire(){const on=(s,ev,f)=>{const e=$(s);if(e)e[ev]=f};const all=(s,f)=>document.querySelectorAll(s).forEach(f);
- all('[data-side]',b=>b.onclick=()=>{st.sideHidden=!st.sideHidden;render()});
+ all('[data-side]',b=>b.onclick=()=>{st.autoSide=false;st.sideHidden=!st.sideHidden;render()});
  document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{st.sub=b.dataset.sub;render()});
  all('[data-q]',i=>{i.oninput=()=>{const t=tbs(i.dataset.q);t.q=i.value;t.page=0;const pos=i.selectionStart;render();const n=document.querySelector(`[data-q="${i.dataset.q}"]`);if(n){n.focus();n.setSelectionRange(pos,pos)}}});
  all('[data-f]',x=>x.onchange=()=>{const [id,k]=x.dataset.f.split('|');const t=tbs(id);t.f[k]=x.value;t.page=0;render()});
