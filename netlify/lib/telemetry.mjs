@@ -54,50 +54,134 @@ export function clean(raw, now = Date.now()) {
 
 const day = (t) => new Date(t).toISOString().slice(0, 10);
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-const KEEP_DAYS = 400;
+const DEFAULT_CFG = { disabled: [], excludes: [], notes: [], aliases: {}, labels: {}, keepDays: 400 };
+
+// ---- PathCheck admin sign-in: a signed token, good for 12 hours ----
+const enc = new TextEncoder();
+const b64u = (x) => { const u = typeof x === 'string' ? enc.encode(x) : new Uint8Array(x); let s = ''; for (const c of u) s += String.fromCharCode(c); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = (s) => { const b = atob(s.replace(/-/g, '+').replace(/_/g, '/')); return new TextDecoder().decode(Uint8Array.from(b, (c) => c.charCodeAt(0))); };
+async function sign(secret, data) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return b64u(await crypto.subtle.sign('HMAC', k, enc.encode(data)));
+}
+async function makeToken(secret, name) {
+  const body = b64u(JSON.stringify({ n: name, exp: Date.now() + 12 * 3.6e6 }));
+  return body + '.' + (await sign(secret, body));
+}
+async function readToken(secret, tok) {
+  if (!tok || !tok.includes('.')) return null;
+  const [body, sig] = tok.split('.');
+  if ((await sign(secret, body)) !== sig) return null;
+  try { const o = JSON.parse(unb64u(body)); return o.exp > Date.now() ? o : null; } catch { return null; }
+}
+const sameKey = (a, b) => { if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false; let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0; };
+
+async function getCfg(store) { return { ...DEFAULT_CFG, ...((await store.get('cfg', { type: 'json' })) || {}) }; }
+async function audit(store, who, action, detail) {
+  const t = Date.now();
+  await store.setJSON(`audit/${t}-${Math.random().toString(36).slice(2, 6)}`, { t, who, action, detail });
+}
+const excluded = (ev, d, cfg) => cfg.excludes.some((x) =>
+  (x.type === 'tid' && ev.tid === x.value) || (x.type === 'org' && ev.org === x.value) || (x.type === 'event' && ev.e === x.value) ||
+  (x.type === 'range' && d >= x.from && d <= x.to));
+
+async function readEvents(store, cfg, from, to, raw) {
+  const { blobs } = await store.list({ prefix: 'ev/' });
+  const cut = day(Date.now() - cfg.keepDays * 864e5);
+  const out = [];
+  for (const b of blobs) {
+    const d = b.key.slice(3, 13);
+    if (d < cut) { await store.delete(b.key); continue; } // retention
+    if (d < from || d > to) continue;
+    const evs = (await store.get(b.key, { type: 'json' })) || [];
+    evs.forEach((ev, i) => {
+      const x = excluded(ev, d, cfg);
+      if (x && !raw) return;
+      const org = ev.org ? cfg.aliases[ev.org] || ev.org : undefined;
+      out.push({ id: `${b.key}#${i}`, d, ...ev, ...(org ? { org } : {}), ...(x ? { excluded: true } : {}) });
+    });
+    if (out.length > 200000) break;
+  }
+  return out;
+}
 
 export async function handle(req, store, env = {}) {
   const url = new URL(req.url);
   const path = url.pathname.replace(/^\/api\/t\/?/, '');
+  // ---- collection (from the app) ----
   if (req.method === 'POST' && path === '') {
     const body = await req.text();
     if (body.length > 16000) return json({ ok: false, err: 'too big' }, 413);
     let list;
     try { list = JSON.parse(body); } catch { return json({ ok: false }, 400); }
     if (!Array.isArray(list)) list = [list];
+    const cfg = await getCfg(store);
     const now = Date.now();
-    const evs = list.slice(0, 50).map((r) => clean(r, now)).filter(Boolean);
+    const evs = list.slice(0, 50).map((r) => clean(r, now)).filter((e) => e && !cfg.disabled.includes(e.e));
     if (evs.length) await store.setJSON(`ev/${day(now)}/${now}-${Math.random().toString(36).slice(2, 8)}`, evs);
     return json({ ok: true, kept: evs.length });
   }
-  if (req.method === 'GET' && path === 'summary') {
-    if (!env.TELEMETRY_KEY) return json({ ok: false, err: 'Set TELEMETRY_KEY in Netlify to turn on the dashboard.' }, 503);
-    if (req.headers.get('x-key') !== env.TELEMETRY_KEY) return json({ ok: false, err: 'Wrong key' }, 403);
-    const days = Math.min(400, Math.max(1, +url.searchParams.get('days') || 30));
-    const since = day(Date.now() - (days - 1) * 864e5);
-    const cut = day(Date.now() - KEEP_DAYS * 864e5);
-    const { blobs } = await store.list({ prefix: 'ev/' });
-    const byDay = {}, totals = {}, users = {}, props = {}, orgs = {}, screens = {};
-    for (const b of blobs) {
-      const d = b.key.slice(3, 13);
-      if (d < cut) { await store.delete(b.key); continue; } // retention
-      if (d < since) continue;
-      const evs = (await store.get(b.key, { type: 'json' })) || [];
-      for (const ev of evs) {
-        totals[ev.e] = (totals[ev.e] || 0) + 1;
-        (byDay[d] = byDay[d] || {})[ev.e] = (byDay[d][ev.e] || 0) + 1;
-        (users[d] = users[d] || {})[ev.role] = users[d][ev.role] || new Set();
-        users[d][ev.role].add(ev.tid);
-        for (const [k, v] of Object.entries(ev.p || {})) {
-          if (ev.e === 'screen') { screens[v] = (screens[v] || 0) + 1; continue; }
-          const key = `${ev.e}.${k}`;
-          (props[key] = props[key] || {})[v] = (props[key][v] || 0) + 1;
-        }
-        if (ev.org) orgs[ev.org] = (orgs[ev.org] || 0) + 1;
+  // ---- PathCheck admin ----
+  if (!path.startsWith('admin')) return json({ ok: false, err: 'not found' }, 404);
+  const secret = env.TELEMETRY_KEY;
+  if (!secret) return json({ ok: false, err: 'Admin access is off. Set TELEMETRY_KEY in Netlify to turn it on.' }, 503);
+  const sub = path.replace(/^admin\/?/, '');
+  if (req.method === 'POST' && sub === 'login') {
+    const b = await req.json().catch(() => ({}));
+    const name = String(b.name || '').trim().slice(0, 60);
+    if (!name) return json({ ok: false, err: 'Enter your name.' }, 400);
+    if (!sameKey(String(b.key || ''), secret)) { await audit(store, name, 'sign-in failed', {}); return json({ ok: false, err: 'Wrong admin password.' }, 403); }
+    await audit(store, name, 'signed in', {});
+    return json({ ok: true, token: await makeToken(secret, name), name });
+  }
+  const who = await readToken(secret, (req.headers.get('authorization') || '').replace(/^Bearer /, ''));
+  if (!who) return json({ ok: false, err: 'Please sign in again.' }, 401);
+  const cfg = await getCfg(store);
+  if (req.method === 'GET' && sub === 'events') {
+    const to = url.searchParams.get('to') || day(Date.now());
+    const from = url.searchParams.get('from') || day(Date.now() - 29 * 864e5);
+    const evs = await readEvents(store, cfg, from, to, url.searchParams.get('raw') === '1');
+    return json({ ok: true, from, to, events: evs, cfg, catalog: Object.fromEntries(Object.entries(EVENTS).map(([k, v]) => [k, Object.keys(v)])) });
+  }
+  if (req.method === 'GET' && sub === 'audit') {
+    const { blobs } = await store.list({ prefix: 'audit/' });
+    const keys = blobs.map((b) => b.key).sort().reverse().slice(0, 300);
+    const items = [];
+    for (const k of keys) items.push(await store.get(k, { type: 'json' }));
+    return json({ ok: true, items });
+  }
+  if (req.method === 'POST' && sub === 'edit') {
+    const b = await req.json().catch(() => ({}));
+    const a = b.action;
+    if (a === 'delete') {
+      const ids = (b.ids || []).slice(0, 5000), byKey = {};
+      for (const id of ids) { const [k, i] = String(id).split('#'); if (k.startsWith('ev/')) (byKey[k] = byKey[k] || new Set()).add(+i); }
+      let n = 0;
+      for (const [k, set] of Object.entries(byKey)) {
+        const evs = (await store.get(k, { type: 'json' })) || [];
+        const keep = evs.filter((_, i) => !set.has(i)); n += evs.length - keep.length;
+        if (keep.length) await store.setJSON(k, keep); else await store.delete(k);
       }
+      await audit(store, who.n, 'deleted events', { count: n, reason: String(b.reason || '').slice(0, 200) });
+      return json({ ok: true, deleted: n });
     }
-    const active = Object.fromEntries(Object.entries(users).map(([d, r]) => [d, Object.fromEntries(Object.entries(r).map(([k, s]) => [k, s.size]))]));
-    return json({ ok: true, days, since, totals, byDay, active, props, orgs, screens });
+    const next = { ...cfg };
+    if (a === 'exclude') {
+      const x = { id: Math.random().toString(36).slice(2, 10), type: b.type, value: b.value, from: b.from, to: b.to, note: String(b.note || '').slice(0, 200), by: who.n, t: Date.now() };
+      if (!['tid', 'org', 'event', 'range'].includes(x.type)) return json({ ok: false, err: 'bad rule' }, 400);
+      next.excludes = [...cfg.excludes, x];
+    } else if (a === 'unexclude') next.excludes = cfg.excludes.filter((x) => x.id !== b.id);
+    else if (a === 'note') next.notes = [...cfg.notes, { id: Math.random().toString(36).slice(2, 10), d: String(b.d || '').slice(0, 10), text: String(b.text || '').slice(0, 300), by: who.n, t: Date.now() }];
+    else if (a === 'unnote') next.notes = cfg.notes.filter((x) => x.id !== b.id);
+    else if (a === 'alias') { next.aliases = { ...cfg.aliases }; if (b.to) next.aliases[String(b.from).slice(0, 60)] = String(b.to).slice(0, 60); else delete next.aliases[b.from]; }
+    else if (a === 'label') { next.labels = { ...cfg.labels }; if (b.label) next.labels[b.event] = String(b.label).slice(0, 60); else delete next.labels[b.event]; }
+    else if (a === 'collect') { const off = new Set(cfg.disabled); if (b.on) off.delete(b.event); else if (EVENTS[b.event]) off.add(b.event); next.disabled = [...off]; }
+    else if (a === 'keep') { const n = Math.round(+b.days); if (!(n >= 30 && n <= 730)) return json({ ok: false, err: 'Keep between 30 and 730 days.' }, 400); next.keepDays = n; }
+    else return json({ ok: false, err: 'unknown action' }, 400);
+    await store.setJSON('cfg', next);
+    const { action, ...detail } = b;
+    await audit(store, who.n, a, detail);
+    return json({ ok: true, cfg: next });
   }
   return json({ ok: false, err: 'not found' }, 404);
 }

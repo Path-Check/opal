@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="only light">
+<title>Opal · PathCheck admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#3242c9;--g2:#5b6cf0;--mint:#eef0fd;--ink:#14183a;--muted:#5b6283;--line:#e3e5ef;--bg:#f5f6fb;--red:#c0392b;--amber:#b7791f}
+*{box-sizing:border-box}html,body{margin:0}body{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{padding:8px 14px;border-radius:999px;border:1px solid #c3c8ec;background:#dde1f7;color:var(--g);font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}.btn.danger{background:#fff;border-color:#e7b4ae;color:var(--red)}.btn.sm{padding:5px 10px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:default}
+input,select,textarea{padding:7px 10px;border:1px solid #c9cde6;border-radius:9px;background:#fff}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}.xs{font-size:12px}.sm{font-size:13px}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.bar1{display:flex;align-items:center;gap:12px;padding:12px 22px}
+.logo{display:flex;align-items:center;gap:8px;font:700 22px/1 Quicksand,Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.logo .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#5b6cf0,#3242c9)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;background:var(--mint);color:var(--g)}
+.pill.warn{background:#fff4dd;color:var(--amber)}.pill.dark{background:#14183a;color:#fff}
+.tabs{display:flex;gap:4px;padding:0 18px;overflow-x:auto}
+.tab{padding:10px 12px;border:0;background:none;border-bottom:2px solid transparent;font-weight:600;color:var(--muted);cursor:pointer}.tab.on{color:var(--g);border-color:var(--g)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:12px 22px;background:#fafbff;border-top:1px solid var(--line)}
+main{max-width:1180px;margin:0 auto;padding:18px 22px 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px}.kpi b{display:block;font-size:26px;letter-spacing:-.02em;margin-top:2px}
+.up{color:#1e7d4f}.down{color:var(--red)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}th{color:var(--muted);font-weight:600;font-size:12px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tr.ex td{color:#9aa0b8;text-decoration:line-through}
+.hbar{height:9px;border-radius:5px;background:var(--g2);display:inline-block;vertical-align:middle}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.err{background:#fff1f1;border:1px solid #f3c4c4;color:#8a1f1f;padding:10px 12px;border-radius:10px;margin-bottom:12px}
+.ok{background:#eefaf3;border:1px solid #bfe6cf;color:#1e6b44;padding:10px 12px;border-radius:10px;margin-bottom:12px}
+.login{max-width:420px;margin:9vh auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+.login h1{font-size:22px;margin:14px 0 4px}
+.stack{display:flex;flex-direction:column;gap:12px}
+svg text{font:11px Inter,sans-serif;fill:#5b6283}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14183a;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;z-index:20}
+.switch{position:relative;display:inline-block;width:38px;height:22px;flex:none;vertical-align:middle}.switch input{opacity:0;width:0;height:0}.switch span{position:absolute;inset:0;background:#c9cde6;border-radius:999px;transition:.15s}.switch span:before{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s}.switch input:checked+span{background:var(--g)}.switch input:checked+span:before{transform:translateX(16px)}
+.banner{background:#fff4dd;border-bottom:1px solid #f1dcae;color:#7a5410;padding:7px 22px;font-size:12px}
+</style></head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { handle, EVENTS } from '/netlify/lib/telemetry.mjs';
+
+const NAMES={screen:'Screen views',signup_done:'Sign-ups',clear_verify:'CLEAR1 checks',clinic_match:'Clinic patient lookups',record_added:'Records added',share_created:'Shares created',share_ended:'Shares ended early',share_opened:'Shares opened by clinics',clinic_verify:'Clinic verifications',photo_reviewed:'Photos marked reviewed',photo_part_toggled:'Photo parts hidden or shown',confirm_requested:'Asks to confirm a record',request_sent:'Records requests sent',request_fulfilled:'Requests fulfilled by clinics',request_none:'Clinics with no records',access_requested:'Clinician access requests',help_opened:'Help opened',faq_opened:'FAQ opened',export:'Records downloaded',error:'Errors'};
+const ROLE={patient:'Patient',helper:'Helper',provider:'Clinician',none:'Signed out'};
+const VAL={ok:'Passed',fail:'Failed',none:'No match',verified:'Verified',fixed:'Verified with a fix',cant:"Can't verify",yes:'Parts hidden',no:'Nothing hidden','24h':'24 hours','7d':'7 days','30d':'30 days',once:'One view only',photo:'Photo',scan:'Scanned PDF',pdf:'Typed PDF',clinic:'Sent by a clinic',network:'Health network',phone:'Phone',desktop:'Desktop',js:'App error',api:'Server error'};
+const vl=v=>VAL[v]||v;
+const FUNNEL=['signup_done','record_added','share_created','share_opened'];
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const addD=(d,n)=>iso(new Date(d+'T00:00:00Z').getTime()+n*864e5);
+const span=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)+1;
+const weekOf=d=>{const t=new Date(d+'T00:00:00Z');const wd=(t.getUTCDay()+6)%7;return iso(t.getTime()-wd*864e5)};
+
+/* ---------- state ---------- */
+const st={tok:null,name:'',sample:false,tab:'overview',data:null,prev:[],err:'',msg:'',sel:new Set(),page:0,
+ f:{to:today(),from:addD(today(),-29),role:'',surface:'',org:'',event:'',raw:false,report:false},
+ ex:{group:'day',metric:'events',prop:''},trend:'share_created'};
+try{const s=JSON.parse(sessionStorage.getItem('opal-admin')||'null');if(s){st.tok=s.tok;st.name=s.name}}catch{}
+
+/* ---------- API: the live endpoint, or the same code running on sample data ---------- */
+let mem=null;
+function memStore(){const m=new Map();return{m,async setJSON(k,v){m.set(k,JSON.stringify(v))},async get(k){return m.has(k)?JSON.parse(m.get(k)):null},async list({prefix}){return{blobs:[...m.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))}},async delete(k){m.delete(k)}}}
+function seed(store){const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const pick=a=>a[Math.floor(Math.random()*a.length)];const tid=()=>Array.from({length:16},()=>'abcdefghijklmnopqrstuvwxyz0123456789'[rnd(0,35)]).join('');
+ const pats=Array.from({length:60},tid),docs=Array.from({length:14},tid),orgs=['Riverside Health','Rochester Free Clinic','Rochester Street Medicine','Riverside'];const now=Date.now();
+ for(let d=89;d>=0;d--){const day=iso(now-d*864e5),grow=1+(89-d)/45,evs=[];const h=()=>new Date(day+'T'+String(rnd(8,21)).padStart(2,'0')+':00:00Z').toISOString();
+  const ev=(e,p,role,t,org)=>evs.push({e,p,role,surface:Math.random()<.78?'phone':'desktop',tid:t,h:h(),...(org?{org}:{})});
+  for(let i=0;i<rnd(2,5)*grow;i++){const t=pick(pats);ev('screen',{s:pick(['p-home','p-records','p-record','p-summary','p-duration'])},'patient',t)}
+  if(Math.random()<.5*grow)ev('signup_done',{},'patient',pick(pats));
+  for(let i=0;i<rnd(0,2)*grow;i++)ev('clear_verify',{result:Math.random()<.86?'ok':'fail'},'patient',pick(pats));
+  for(let i=0;i<rnd(0,3)*grow;i++)ev('record_added',{src:pick(['photo','photo','photo','pdf','scan'])},'patient',pick(pats));
+  for(let i=0;i<rnd(0,2)*grow;i++)ev('share_created',{n:pick(['1','1','2-5','6+']),dur:pick(['24h','7d','7d','30d','once']),by:'encounter',hidden:Math.random()<.35?'yes':'no'},'patient',pick(pats));
+  for(let i=0;i<rnd(0,2)*grow;i++){const o=pick(orgs);ev('share_opened',{},'provider',pick(docs),o);if(Math.random()<.4)ev('clinic_verify',{result:pick(['verified','verified','fixed','cant'])},'provider',pick(docs),o);if(Math.random()<.5)ev('clinic_match',{result:Math.random()<.9?'ok':'none'},'provider',pick(docs),o)}
+  if(Math.random()<.3)ev('request_sent',{},'patient',pick(pats));if(Math.random()<.2)ev('request_fulfilled',{},'none',tid());
+  if(Math.random()<.25)ev('help_opened',{},'patient',pick(pats));if(Math.random()<.3)ev('faq_opened',{},pick(['patient','none']),pick(pats));if(Math.random()<.12)ev('error',{where:'js'},pick(['patient','provider']),pick(pats));
+  if(d===40)for(let i=0;i<25;i++)ev('record_added',{src:'photo'},'patient','testphone0000000');
+  store.m.set(`ev/${day}/${new Date(day).getTime()}-seed`,JSON.stringify(evs))}}
+async function api(method,path,body){
+ if(st.sample){if(!mem){mem=memStore();seed(mem)}const r=await handle(new Request('https://sample/api/t'+path,{method,body:body?JSON.stringify(body):undefined,headers:st.tok?{authorization:'Bearer '+st.tok}:{}}),mem,{TELEMETRY_KEY:'sample'});return r.json()}
+ const r=await fetch('/api/t'+path,{method,body:body?JSON.stringify(body):undefined,headers:{'content-type':'application/json',...(st.tok?{authorization:'Bearer '+st.tok}:{})},cache:'no-store'});
+ const j=await r.json().catch(()=>({ok:false,err:'Error '+r.status}));if(r.status===401){signout(j.err);throw new Error(j.err)}return j}
+
+/* ---------- sign-in ---------- */
+function loginView(){app.innerHTML=`<div class="login"><div class="logo"><span class="dot"></span>opal <span class="pill dark" style="font:600 11px Inter">PathCheck admin</span></div>
+ <h1>Sign in</h1><p class="muted sm" style="margin:0 0 16px">For PathCheck staff only. Patients and clinicians can't reach this page from the app.</p>
+ ${st.err?`<div class="err">${esc(st.err)}</div>`:''}
+ <form class="stack" id="lf"><label class="f">Your name (shown in the activity log)<input id="ln" required autocomplete="name" value="${esc(st.name)}"></label>
+ <label class="f">Admin password<input id="lk" type="password" required autocomplete="current-password"></label>
+ <button class="btn pri" type="submit">Sign in</button></form>
+ <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px"><button class="btn" id="smp" type="button" style="width:100%">Preview with sample data</button><p class="muted xs" style="margin:6px 0 0">Runs the dashboard on made-up data in this browser only. Nothing is saved.</p></div></div>`;
+ $('#lf').onsubmit=async e=>{e.preventDefault();st.err='';st.sample=false;try{const j=await api('POST','/admin/login',{name:$('#ln').value,key:$('#lk').value});if(!j.ok){st.err=j.err;return loginView()}st.tok=j.token;st.name=j.name;sessionStorage.setItem('opal-admin',JSON.stringify({tok:st.tok,name:st.name}));load()}catch(x){st.err=x.message||'Could not reach the server.';loginView()}};
+ $('#smp').onclick=async()=>{st.sample=true;mem=null;const j=await api('POST','/admin/login',{name:'Sample admin',key:'sample'});st.tok=j.token;st.name='Sample admin';load()}}
+function signout(msg){st.tok=null;st.data=null;st.sample=false;mem=null;sessionStorage.removeItem('opal-admin');st.err=msg||'';loginView()}
+
+/* ---------- data ---------- */
+async function load(){st.err='';try{const n=span(st.f.from,st.f.to);const pfrom=addD(st.f.from,-n);
+ const j=await api('GET',`/admin/events?from=${pfrom}&to=${st.f.to}${st.f.raw?'&raw=1':''}`);if(!j.ok)throw new Error(j.err);
+ st.data={...j,events:j.events.filter(e=>e.d>=st.f.from)};st.prev=j.events.filter(e=>e.d<st.f.from);
+ if(st.tab==='log'){const a=await api('GET','/admin/audit');st.audit=a.items||[]}}catch(x){st.err=x.message}render()}
+const label=e=>(st.data?.cfg?.labels||{})[e]||NAMES[e]||e;
+const pass=(e,f=st.f)=>(!f.role||e.role===f.role)&&(!f.surface||e.surface===f.surface)&&(!f.org||e.org===f.org)&&(!f.event||e.e===f.event);
+const rows=()=>(st.data?.events||[]).filter(e=>pass(e));
+const prevRows=()=>st.prev.filter(e=>pass(e)&&!e.excluded);
+const fmt=n=>st.f.report&&n>0&&n<11?'<11':(n||0).toLocaleString();
+const count=(list,e)=>list.filter(x=>x.e===e&&!x.excluded).length;
+const people=(list,roles)=>new Set(list.filter(x=>!x.excluded&&roles.includes(x.role)).map(x=>x.tid)).size;
+const delta=(a,b,bad)=>{if(!b)return a?'<span class="xs up">new</span>':'';const p=Math.round((a-b)/b*100);return `<span class="xs ${(p>=0)!==!!bad?'up':'down'}">${p>=0?'▲':'▼'} ${Math.abs(p)}% vs previous</span>`};
+
+/* ---------- charts (plain SVG) ---------- */
+function lineChart(series,notes=[],h=200){const W=1000,P=34,days=Object.keys(series);if(!days.length)return '<p class="muted">No data in this range.</p>';
+ const max=Math.max(1,...Object.values(series)),x=i=>P+i*(W-P*2)/Math.max(1,days.length-1),y=v=>h-24-(v/max)*(h-44);
+ const pts=days.map((d,i)=>`${x(i).toFixed(1)},${y(series[d]).toFixed(1)}`).join(' ');
+ const ticks=[0,.5,1].map(t=>Math.round(max*t));const every=Math.ceil(days.length/8);
+ return `<svg viewBox="0 0 ${W} ${h}" width="100%" role="img" aria-label="Trend chart">${ticks.map(t=>`<line x1="${P}" x2="${W-P}" y1="${y(t)}" y2="${y(t)}" stroke="#eceef6"/><text x="${P-6}" y="${y(t)+4}" text-anchor="end">${st.f.report&&t>0&&t<11?'':t}</text>`).join('')}
+ ${notes.filter(n=>series[n.d]!==undefined).map(n=>{const i=days.indexOf(n.d);return `<line x1="${x(i)}" x2="${x(i)}" y1="12" y2="${h-24}" stroke="#f0b44c" stroke-dasharray="4 3"/><circle cx="${x(i)}" cy="12" r="5" fill="#f0b44c"><title>${esc(n.d+': '+n.text)}</title></circle>`}).join('')}
+ <polyline points="${pts}" fill="none" stroke="#3242c9" stroke-width="2.4" stroke-linejoin="round"/>${days.map((d,i)=>i%every===0?`<text x="${x(i)}" y="${h-6}" text-anchor="middle">${d.slice(5)}</text>`:'').join('')}</svg>`}
+const hbars=(pairs,total)=>{const max=Math.max(1,...pairs.map(p=>p[1]));return pairs.length?`<table>${pairs.map(([k,v])=>`<tr><td style="width:42%">${esc(k)}</td><td><span class="hbar" style="width:${Math.max(2,Math.round(v/max*100))}%"></span></td><td class="n" style="width:70px">${fmt(v)}</td>${total?`<td class="n xs muted" style="width:52px">${Math.round(v/total*100)}%</td>`:''}</tr>`).join('')}</table>`:'<p class="muted sm">None yet.</p>'};
+const propPairs=(list,ev,k)=>{const o={};list.filter(x=>x.e===ev&&!x.excluded&&x.p?.[k]!==undefined).forEach(x=>o[vl(x.p[k])]=(o[vl(x.p[k])]||0)+1);return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+
+/* ---------- views ---------- */
+function overview(){const R=rows(),P=prevRows(),days=[];for(let d=st.f.from;d<=st.f.to;d=addD(d,1))days.push(d);
+ const per=e=>Object.fromEntries(days.map(d=>[d,0])),series=per();
+ if(st.trend==='people')days.forEach(d=>series[d]=people(R.filter(x=>x.d===d),['patient','helper']));else R.filter(x=>x.e===st.trend&&!x.excluded).forEach(x=>series[x.d]++);
+ const k=[['People using Opal',people(R,['patient','helper']),people(P,['patient','helper'])],['Clinicians',people(R,['provider']),people(P,['provider'])],['Records added',count(R,'record_added'),count(P,'record_added')],['Shares created',count(R,'share_created'),count(P,'share_created')],['Shares opened by clinics',count(R,'share_opened'),count(P,'share_opened')],['Errors',count(R,'error'),count(P,'error')]];
+ const fmax=Math.max(1,...FUNNEL.map(e=>count(R,e)));
+ const clear=propPairs(R,'clear_verify','result'),cv=propPairs(R,'clinic_verify','result');
+ return `<div class="grid">${k.map(([l,a,b])=>`<div class="kpi"><span class="muted xs">${l}</span><b>${fmt(a)}</b>${delta(a,b,l==='Errors')}</div>`).join('')}</div>
+ <div class="card"><h2>Trend<span class="sp"></span><select id="trend" aria-label="Metric">${['people',...Object.keys(NAMES).filter(e=>e!=='screen')].map(e=>`<option value="${e}" ${st.trend===e?'selected':''}>${e==='people'?'People using Opal (daily)':esc(label(e))}</option>`).join('')}</select></h2>${lineChart(series,st.data.cfg.notes||[])}
+ <p class="muted xs" style="margin:6px 0 0">Orange markers are notes from the Notes tab. “People” are random codes that reset every 30 days.</p></div>
+ <div class="card"><h2>From sign-up to a clinic opening a share</h2><table>${FUNNEL.map((e,i)=>{const n=count(R,e),p=i?count(R,FUNNEL[i-1]):0;return `<tr><td style="width:230px">${esc(label(e))}</td><td><span class="hbar" style="width:${Math.max(2,Math.round(n/fmax*100))}%"></span></td><td class="n" style="width:70px">${fmt(n)}</td></tr>`}).join('')}</table><p class="muted xs" style="margin:6px 0 0">Event totals, not the same people moving through each step.</p></div>
+ <div class="cols"><div class="card"><h2>CLEAR1 checks</h2>${hbars(clear,clear.reduce((a,b)=>a+b[1],0))}</div><div class="card"><h2>Clinic verifications</h2>${hbars(cv,cv.reduce((a,b)=>a+b[1],0))}</div>
+ <div class="card"><h2>Records added, by source</h2>${hbars(propPairs(R,'record_added','src'))}</div><div class="card"><h2>Shares, by length</h2>${hbars(propPairs(R,'share_created','dur'))}</div>
+ <div class="card"><h2>Shares with parts hidden</h2>${hbars(propPairs(R,'share_created','hidden'))}</div><div class="card"><h2>Phone vs desktop</h2>${hbars(Object.entries(R.filter(x=>!x.excluded).reduce((o,x)=>(o[vl(x.surface)]=(o[vl(x.surface)]||0)+1,o),{})))}</div></div>`}
+
+function explore(){const R=rows().filter(x=>!x.excluded),g=st.ex.group,props=Object.entries(st.data.catalog).flatMap(([e,ks])=>ks.map(k=>e+'.'+k));
+ const keyOf=x=>g==='day'?x.d:g==='week'?weekOf(x.d):g==='hour'?x.h.slice(11,13)+':00':g==='weekday'?['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][(new Date(x.d+'T00:00:00Z').getUTCDay()+6)%7]:g==='event'?label(x.e):g==='role'?ROLE[x.role]:g==='surface'?vl(x.surface):g==='org'?(x.org||'(not a clinician)'):g==='prop'?(()=>{const [e,k]=st.ex.prop.split('.');return x.e===e?vl(x.p?.[k]??'(blank)'):null})():'';
+ const groups={};R.forEach(x=>{const k=keyOf(x);if(k==null)return;(groups[k]=groups[k]||[]).push(x)});
+ const val=l=>st.ex.metric==='people'?new Set(l.map(x=>x.tid)).size:l.length;
+ let pairs=Object.entries(groups).map(([k,l])=>[k,val(l)]);pairs.sort((a,b)=>['day','week','hour'].includes(g)?a[0]<b[0]?-1:1:g==='weekday'?0:b[1]-a[1]);
+ if(g==='weekday'){const o=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];pairs.sort((a,b)=>o.indexOf(a[0])-o.indexOf(b[0]))}
+ st.exPairs=pairs;const total=pairs.reduce((a,b)=>a+b[1],0);
+ return `<div class="card"><div class="row" style="margin-bottom:12px"><label class="f">Group by<select id="exg">${[['day','Day'],['week','Week'],['weekday','Day of week'],['hour','Hour of day'],['event','Event'],['role','Who (patient, clinician…)'],['surface','Phone or desktop'],['org','Clinic'],['prop','Event detail']].map(([v,l])=>`<option value="${v}" ${g===v?'selected':''}>${l}</option>`).join('')}</select></label>
+ ${g==='prop'?`<label class="f">Detail<select id="exp">${props.map(p=>{const [e,k]=p.split('.');return `<option value="${p}" ${st.ex.prop===p?'selected':''}>${esc(label(e))}: ${k}</option>`}).join('')}</select></label>`:''}
+ <label class="f">Count<select id="exm"><option value="events" ${st.ex.metric==='events'?'selected':''}>Events</option><option value="people" ${st.ex.metric==='people'?'selected':''}>Unique people</option></select></label><span class="sp"></span><button class="btn" id="excsv">Download CSV</button></div>
+ ${['day','week'].includes(g)?lineChart(Object.fromEntries(pairs),st.data.cfg.notes||[],180):''}
+ ${hbars(pairs,total)}<p class="muted xs" style="margin:8px 0 0">${fmt(total)} in total · uses the filters at the top · excluded data left out</p></div>`}
+
+function eventsView(){const R=rows().sort((a,b)=>a.h<b.h?1:-1),per=100,pages=Math.max(1,Math.ceil(R.length/per));st.page=Math.min(st.page,pages-1);const pg=R.slice(st.page*per,(st.page+1)*per);
+ return `<div class="card"><div class="row" style="margin-bottom:10px"><b>${R.length.toLocaleString()} events</b><span class="muted xs">${st.f.raw?'Including excluded data (struck through)':'Excluded data hidden. Turn on “Show excluded” to see it.'}</span><span class="sp"></span>
+ <button class="btn sm" id="selpage">Select page</button><button class="btn sm" id="selnone" ${st.sel.size?'':'disabled'}>Clear (${st.sel.size})</button>
+ <button class="btn sm danger" id="delsel" ${st.sel.size?'':'disabled'}>Delete selected</button></div>
+ <table><tr><th></th><th>Time (hour)</th><th>Event</th><th>Details</th><th>Who</th><th>Device</th><th>Clinic</th><th>Code</th><th></th></tr>
+ ${pg.map(x=>`<tr class="${x.excluded?'ex':''}"><td><input type="checkbox" data-sel="${esc(x.id)}" ${st.sel.has(x.id)?'checked':''} aria-label="Select"></td><td class="xs">${esc(x.h.slice(0,13).replace('T',' '))}:00</td><td>${esc(label(x.e))}</td><td class="xs muted">${esc(Object.entries(x.p||{}).map(([k,v])=>k==='s'?'screen: '+v:vl(v)).join(', '))}</td><td>${ROLE[x.role]||''}</td><td class="xs">${esc(x.surface)}</td><td class="xs">${esc(x.org||'')}</td><td class="xs muted" title="Random code, resets every 30 days">${esc(x.tid.slice(0,6))}…</td><td><button class="btn sm" data-extid="${esc(x.tid)}" title="Leave out every event from this code, e.g. a test phone">Exclude code</button></td></tr>`).join('')||'<tr><td colspan="9" class="muted">No events match.</td></tr>'}</table>
+ <div class="row" style="margin-top:10px"><button class="btn sm" id="pprev" ${st.page?'':'disabled'}>Previous</button><span class="xs muted">Page ${st.page+1} of ${pages}</span><button class="btn sm" id="pnext" ${st.page<pages-1?'':'disabled'}>Next</button></div></div>`}
+
+function notesView(){const N=[...(st.data.cfg.notes||[])].sort((a,b)=>a.d<b.d?1:-1);
+ return `<div class="card"><h2>Add a note</h2><p class="muted sm" style="margin:-4px 0 10px">Mark launches, outreach events or outages. Notes show as orange markers on the charts.</p>
+ <div class="row"><label class="f">Date<input type="date" id="nd" value="${st.f.to}"></label><label class="f" style="flex:1;min-width:240px">Note<input id="nt" maxlength="300" placeholder="e.g. Riverside Health went live"></label><button class="btn pri" id="nadd" style="align-self:flex-end">Add note</button></div></div>
+ <div class="card"><h2>Notes</h2><table>${N.map(n=>`<tr><td style="width:110px">${esc(n.d)}</td><td>${esc(n.text)}</td><td class="xs muted">${esc(n.by)}</td><td class="n"><button class="btn sm danger" data-unnote="${n.id}">Remove</button></td></tr>`).join('')||'<tr><td class="muted">No notes yet.</td></tr>'}</table></div>`}
+
+function settingsView(){const c=st.data.cfg,orgs=[...new Set((st.data.events||[]).map(e=>e.org).filter(Boolean))].sort();
+ return `<div class="card"><h2>What Opal collects</h2><p class="muted sm" style="margin:-4px 0 10px">Turning an event off stops the app's counts for it from being saved, starting now. Rename how an event shows on this dashboard.</p>
+ <table><tr><th>Collect</th><th>Event</th><th>Show as</th><th>Details it carries</th></tr>${Object.keys(st.data.catalog).map(e=>`<tr><td><label class="switch"><input type="checkbox" data-collect="${e}" ${c.disabled.includes(e)?'':'checked'} aria-label="Collect ${esc(NAMES[e]||e)}"><span></span></label></td><td class="xs muted">${e}</td>
+ <td><input data-label="${e}" value="${esc(c.labels[e]||'')}" placeholder="${esc(NAMES[e]||e)}" style="width:100%"></td><td class="xs muted">${esc(st.data.catalog[e].map(k=>({s:'screen name',src:'source',n:'number of records',dur:'length',by:'how chosen',hidden:'parts hidden',result:'result',where:'where'}[k]||k)).join(', ')||'none')}</td></tr>`).join('')}</table></div>
+ <div class="card"><h2>Clinic names</h2><p class="muted sm" style="margin:-4px 0 10px">Merge spellings so a clinic counts as one, e.g. “Riverside” → “Riverside Health”.</p>
+ <table>${Object.entries(c.aliases).map(([a,b])=>`<tr><td>${esc(a)}</td><td>→</td><td>${esc(b)}</td><td class="n"><button class="btn sm danger" data-unalias="${esc(a)}">Remove</button></td></tr>`).join('')}</table>
+ <div class="row" style="margin-top:10px"><label class="f">Name as sent<input id="af" list="orgl"><datalist id="orgl">${orgs.map(o=>`<option value="${esc(o)}">`).join('')}</datalist></label><label class="f">Count it as<input id="at"></label><button class="btn" id="aadd" style="align-self:flex-end">Merge</button></div></div>
+ <div class="card"><h2>Left out of the numbers</h2><p class="muted sm" style="margin:-4px 0 10px">Hide test devices, demo days or a clinic's training session without deleting anything. Remove a rule to bring the data back.</p>
+ <table>${c.excludes.map(x=>`<tr><td>${x.type==='range'?`Dates ${esc(x.from)} to ${esc(x.to)}`:x.type==='tid'?`Code ${esc(String(x.value).slice(0,6))}…`:x.type==='org'?`Clinic: ${esc(x.value)}`:`Event: ${esc(label(x.value))}`}</td><td class="xs muted">${esc(x.note)}</td><td class="xs muted">${esc(x.by)}</td><td class="n"><button class="btn sm" data-unex="${x.id}">Bring back</button></td></tr>`).join('')||'<tr><td class="muted">Nothing left out.</td></tr>'}</table>
+ <div class="row" style="margin-top:10px"><label class="f">Leave out<select id="xt"><option value="range">A date range</option><option value="org">A clinic</option><option value="event">An event type</option></select></label>
+ <span id="xv" class="row"></span><label class="f" style="flex:1;min-width:180px">Why<input id="xn" placeholder="e.g. staff training day"></label><button class="btn" id="xadd" style="align-self:flex-end">Leave out</button></div></div>
+ <div class="card"><h2>Keep data for</h2><div class="row"><input type="number" id="kd" min="30" max="730" value="${c.keepDays}" style="width:100px"><span class="muted sm">days, then it's deleted automatically (30 to 730)</span><button class="btn" id="ksave">Save</button></div></div>`}
+
+function logView(){return `<div class="card"><h2>Activity log</h2><p class="muted sm" style="margin:-4px 0 10px">Every sign-in and change on this dashboard, newest first.</p><table><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr>${(st.audit||[]).map(a=>`<tr><td class="xs">${esc(new Date(a.t).toLocaleString())}</td><td>${esc(a.who)}</td><td>${esc(a.action)}</td><td class="xs muted">${esc(Object.entries(a.detail||{}).map(([k,v])=>k+': '+(typeof v==='object'?JSON.stringify(v):v)).join(', '))}</td></tr>`).join('')||'<tr><td class="muted" colspan="4">Nothing yet.</td></tr>'}</table></div>`}
+
+/* ---------- shell ---------- */
+function render(){if(!st.tok)return loginView();const d=st.data,orgs=[...new Set((d?.events||[]).map(e=>e.org).filter(Boolean))].sort();
+ const T=[['overview','Overview'],['explore','Explore'],['events','Events'],['notes','Notes'],['settings','Settings'],['log','Activity log']];
+ app.innerHTML=`<div class="top">${st.sample?'<div class="banner">Sample data preview. Made-up numbers, nothing is saved. Sign out to leave.</div>':''}
+ <div class="bar1"><div class="logo"><span class="dot"></span>opal</div><span class="pill dark">PathCheck admin</span><span class="sp"></span><span class="xs muted">Signed in as <b>${esc(st.name)}</b></span><button class="btn sm" id="so">Sign out</button></div>
+ <div class="tabs">${T.map(([k,l])=>`<button class="tab ${st.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
+ <div class="filters"><label class="f">Range<select id="fr"><option value="">Custom</option>${[7,30,90,365].map(n=>`<option value="${n}" ${span(st.f.from,st.f.to)===n&&st.f.to===today()?'selected':''}>Last ${n} days</option>`).join('')}</select></label>
+ <label class="f">From<input type="date" id="ff" value="${st.f.from}"></label><label class="f">To<input type="date" id="ft" value="${st.f.to}"></label>
+ <label class="f">Who<select id="fro"><option value="">Everyone</option>${Object.entries(ROLE).map(([k,v])=>`<option value="${k}" ${st.f.role===k?'selected':''}>${v}</option>`).join('')}</select></label>
+ <label class="f">Device<select id="fs"><option value="">All</option><option value="phone" ${st.f.surface==='phone'?'selected':''}>Phone</option><option value="desktop" ${st.f.surface==='desktop'?'selected':''}>Desktop</option></select></label>
+ <label class="f">Clinic<select id="fo"><option value="">All</option>${orgs.map(o=>`<option ${st.f.org===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>
+ <label class="f">Event<select id="fe"><option value="">All</option>${Object.keys(NAMES).map(e=>`<option value="${e}" ${st.f.event===e?'selected':''}>${esc(label(e))}</option>`).join('')}</select></label>
+ <label class="row xs" style="gap:6px;align-self:center"><input type="checkbox" id="fx" ${st.f.raw?'checked':''}> Show excluded</label>
+ <label class="row xs" style="gap:6px;align-self:center"><input type="checkbox" id="frp" ${st.f.report?'checked':''}> Report mode (hide under 11)</label>
+ <span class="sp"></span><button class="btn sm" id="fclr">Clear filters</button><button class="btn sm" id="fcsv">Download events CSV</button></div></div>
+ <main>${st.err?`<div class="err">${esc(st.err)}</div>`:''}${st.msg?`<div class="ok">${esc(st.msg)}</div>`:''}${!d?'<p class="muted">Loading…</p>':st.tab==='overview'?overview():st.tab==='explore'?explore():st.tab==='events'?eventsView():st.tab==='notes'?notesView():st.tab==='settings'?settingsView():logView()}</main>`;
+ st.msg='';wire()}
+
+const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)};
+async function edit(body,msg){const j=await api('POST','/admin/edit',body);if(!j.ok){st.err=j.err;return render()}toast(msg);await load()}
+function csv(name,head,list){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const t=[head.map(q).join(','),...list.map(r=>r.map(q).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name;a.click()}
+function wire(){const on=(s,ev,f)=>{const e=$(s);if(e)e[ev]=f};
+ on('#so','onclick',()=>signout());document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;st.sel.clear();st.tab==='log'?load():render()});
+ on('#fr','onchange',e=>{const n=+e.target.value;if(n){st.f.to=today();st.f.from=addD(st.f.to,-(n-1));load()}});
+ on('#ff','onchange',e=>{st.f.from=e.target.value;load()});on('#ft','onchange',e=>{st.f.to=e.target.value;load()});
+ [['#fro','role'],['#fs','surface'],['#fo','org'],['#fe','event']].forEach(([s,k])=>on(s,'onchange',e=>{st.f[k]=e.target.value;st.page=0;render()}));
+ on('#fx','onchange',e=>{st.f.raw=e.target.checked;load()});on('#frp','onchange',e=>{st.f.report=e.target.checked;render()});
+ on('#fclr','onclick',()=>{Object.assign(st.f,{role:'',surface:'',org:'',event:''});render()});
+ on('#fcsv','onclick',()=>csv(`opal-events-${st.f.from}-to-${st.f.to}.csv`,['day','hour','event','details','who','device','clinic','code','excluded'],rows().map(x=>[x.d,x.h.slice(11,13),x.e,Object.entries(x.p||{}).map(([k,v])=>k+'='+v).join(';'),x.role,x.surface,x.org||'',x.tid,x.excluded?'yes':''])));
+ on('#trend','onchange',e=>{st.trend=e.target.value;render()});
+ on('#exg','onchange',e=>{st.ex.group=e.target.value;if(e.target.value==='prop'&&!st.ex.prop)st.ex.prop='record_added.src';render()});on('#exp','onchange',e=>{st.ex.prop=e.target.value;render()});on('#exm','onchange',e=>{st.ex.metric=e.target.value;render()});
+ on('#excsv','onclick',()=>csv(`opal-explore-${st.ex.group}.csv`,[st.ex.group,st.ex.metric],st.exPairs.map(([k,v])=>[k,st.f.report&&v>0&&v<11?'<11':v])));
+ document.querySelectorAll('[data-sel]').forEach(c=>c.onchange=()=>{c.checked?st.sel.add(c.dataset.sel):st.sel.delete(c.dataset.sel);render()});
+ on('#selpage','onclick',()=>{document.querySelectorAll('[data-sel]').forEach(c=>st.sel.add(c.dataset.sel));render()});on('#selnone','onclick',()=>{st.sel.clear();render()});
+ on('#delsel','onclick',async()=>{const reason=prompt(`Delete ${st.sel.size} event(s) for good? This can't be undone. Type a reason to confirm (it goes in the activity log):`);if(!reason)return;const ids=[...st.sel];st.sel.clear();await edit({action:'delete',ids,reason},`Deleted ${ids.length} event(s)`)});
+ on('#pprev','onclick',()=>{st.page--;render()});on('#pnext','onclick',()=>{st.page++;render()});
+ document.querySelectorAll('[data-extid]').forEach(b=>b.onclick=()=>{const note=prompt('Leave out every event from this code (for example a test phone)? Add a reason:','Test device');if(note!==null)edit({action:'exclude',type:'tid',value:b.dataset.extid,note},'Code left out of the numbers')});
+ on('#nadd','onclick',()=>{const t=$('#nt').value.trim();if(t)edit({action:'note',d:$('#nd').value,text:t},'Note added')});
+ document.querySelectorAll('[data-unnote]').forEach(b=>b.onclick=()=>edit({action:'unnote',id:b.dataset.unnote},'Note removed'));
+ document.querySelectorAll('[data-collect]').forEach(c=>c.onchange=()=>{if(!c.checked&&!confirm(`Stop collecting “${label(c.dataset.collect)}”? New counts for it won't be saved until you turn it back on.`)){c.checked=true;return}edit({action:'collect',event:c.dataset.collect,on:c.checked},c.checked?'Collecting again':'Stopped collecting')});
+ document.querySelectorAll('[data-label]').forEach(i=>i.onchange=()=>edit({action:'label',event:i.dataset.label,label:i.value.trim()},'Name saved'));
+ on('#aadd','onclick',()=>{const f=$('#af').value.trim(),t=$('#at').value.trim();if(f&&t)edit({action:'alias',from:f,to:t},'Clinic names merged')});
+ document.querySelectorAll('[data-unalias]').forEach(b=>b.onclick=()=>edit({action:'alias',from:b.dataset.unalias,to:''},'Merge removed'));
+ document.querySelectorAll('[data-unex]').forEach(b=>b.onclick=()=>edit({action:'unexclude',id:b.dataset.unex},'Data brought back'));
+ const xv=()=>{const t=$('#xt')?.value,el=$('#xv');if(!el)return;const orgs=[...new Set((st.data.events||[]).map(e=>e.org).filter(Boolean))];el.innerHTML=t==='range'?`<label class="f">From<input type="date" id="x1" value="${st.f.from}"></label><label class="f">To<input type="date" id="x2" value="${st.f.from}"></label>`:t==='org'?`<label class="f">Clinic<select id="x1">${orgs.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>`:`<label class="f">Event<select id="x1">${Object.keys(NAMES).map(e=>`<option value="${e}">${esc(label(e))}</option>`).join('')}</select></label>`};
+ on('#xt','onchange',xv);xv();
+ on('#xadd','onclick',()=>{const t=$('#xt').value,n=$('#xn').value.trim();const b=t==='range'?{type:'range',from:$('#x1').value,to:$('#x2').value}:{type:t,value:$('#x1').value};if((t==='range'&&b.from&&b.to)||b.value)edit({action:'exclude',...b,note:n},'Left out of the numbers')});
+ on('#ksave','onclick',()=>edit({action:'keep',days:+$('#kd').value},'Saved'));}
+
+st.tok?load():loginView();
+</script>
+</body></html>
