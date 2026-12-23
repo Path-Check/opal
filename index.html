@@ -1804,7 +1804,7 @@ function boot(d){if(resetBoot())return;if(remoteBoot())return;let st=d&&d.S&&d.v
 addEventListener('hashchange',()=>{if(REMOTE||/^#(scan|up):/.test(location.hash))return;const h=location.hash.slice(1);if(V[h]&&h!==S.screen)A.jump(null,h)});
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 liveCheck().then(ok=>{if(ok&&!REMOTE)watchReqs()});
-window.__opal={get REMOTE(){return REMOTE},set REMOTE(v){REMOTE=v},toFHIR,toHL7,toFHIRAll,allRecs,personFor,get S(){return S},set S(v){S=v},set errs(v){errs=v},set tmp(v){tmp=v},render,go,A,fresh,handleFile,modal};
+window.__opal={get REMOTE(){return REMOTE},set REMOTE(v){REMOTE=v},get RS(){return RS},set RS(v){RS=v},toFHIR,toHL7,toFHIRAll,allRecs,personFor,get S(){return S},set S(v){S=v},set errs(v){errs=v},set tmp(v){tmp=v},render,go,A,fresh,handleFile,modal};
 }
 </script>
 </body>
