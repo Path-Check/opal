@@ -10,7 +10,7 @@ body{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(-
 h1,h2,.kpi b{font-family:'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.02em}
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
 /* brand lockup, same as the app */
-.lockup{display:flex;align-items:center;gap:13px}.lockup .logo{display:flex;align-items:center;gap:8px}
+.lockup{display:flex;align-items:center;gap:13px}.lockup .logo{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;border-radius:8px}.lockup .logo:hover{opacity:.8}
 .omark{width:34px;height:34px;flex:none}.lstack{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 .owm{font:700 25px/1 Quicksand,'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.02em;color:var(--ink);margin-top:-2px}
 .tagl{font:500 11px/1.1 Inter,sans-serif;color:var(--muted);letter-spacing:.01em;white-space:nowrap;opacity:.9}
@@ -59,6 +59,29 @@ svg text{font:11px Inter,sans-serif;fill:#5b6283}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14183a;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;z-index:20}
 .switch{position:relative;display:inline-block;width:38px;height:22px;flex:none;vertical-align:middle}.switch input{opacity:0;width:0;height:0}.switch span{position:absolute;inset:0;background:#c9cde6;border-radius:999px;transition:.15s}.switch span:before{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s}.switch input:checked+span{background:var(--g)}.switch input:checked+span:before{transform:translateX(16px)}
 .banner{background:#fff4dd;border-bottom:1px solid #f1dcae;color:#7a5410;padding:7px 22px;font-size:12px}
+
+.subtabs{display:flex;gap:6px;margin:0 0 14px}.subtabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;color:var(--muted);cursor:pointer}.subtabs button.on{background:var(--g);border-color:var(--g);color:#fff}
+.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:700;margin-left:5px}
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}
+.srch{position:relative;flex:1;min-width:220px}.srch input{width:100%;padding-left:34px;min-height:40px}.srch svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted)}
+th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover{color:var(--g)}th .ar{font-size:10px;margin-left:3px}
+tr.click{cursor:pointer}tr.click:hover td{background:#f7f8fe}
+.st{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.st.active{background:#e8f6ee;color:#1e6b44}.st.invited{background:#fff4e0;color:var(--amber)}.st.disabled{background:#f0f1f5;color:#6b7089}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--mint);color:var(--g);font-size:12px;font-weight:600;margin:1px 3px 1px 0;white-space:nowrap}
+.grp td{background:#f4f5fc;font-weight:700;font-size:12px;color:var(--muted);text-transform:none}
+.bulkbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;margin-bottom:10px;border-radius:12px;background:#eef0fd;color:var(--g);font-size:13px;font-weight:600}
+.scrim{position:fixed;inset:0;background:rgb(0 5 44/.35);z-index:30;display:flex;justify-content:flex-end}
+.drawer{width:min(480px,100vw);height:100%;background:#fff;overflow-y:auto;padding:22px 24px 28px;box-shadow:-8px 0 30px rgb(0 5 44/.18);animation:dr .2s ease-out}@keyframes dr{from{transform:translateX(40px);opacity:.5}to{transform:none;opacity:1}}
+.drawer h2{font-size:20px;margin:0}.dsec{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.dsec h3{font-size:13px;margin:0 0 10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fgrid .full{grid-column:1/-1}.fgrid input,.fgrid select{width:100%}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:13px}.kv dt{color:var(--muted)}.kv dd{margin:0}
+.sitepick{display:grid;gap:6px;max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.sitepick label{display:flex;gap:8px;align-items:center;font-size:13px}
+.mscrim{position:fixed;inset:0;background:rgb(0 5 44/.4);z-index:40;display:grid;place-items:center;padding:16px}
+.mbox{width:min(520px,100%);background:#fff;border-radius:20px;padding:24px;box-shadow:0 20px 48px rgb(0 5 44/.2)}.mbox h2{margin:0 0 8px;font-size:20px}
+.linkbox{display:flex;gap:8px;margin:12px 0}.linkbox input{flex:1;font:12px ui-monospace,Menlo,monospace}
+.note{background:var(--mint);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--ink)}
+.btn.dz{background:#fff;border-color:#e7b4ae;color:var(--red)}.btn.dz:hover{background:#fdeceb}
 </style></head>
 <body>
 <div id="app"></div>
@@ -67,8 +90,8 @@ import { handle, EVENTS } from '/netlify/lib/telemetry.mjs';
 
 const OMARK='<svg class="omark" aria-hidden="true" width="32" height="32" viewBox="0 0 64 64"><defs><linearGradient id="og" x1="0.12" y1="0.05" x2="0.88" y2="0.95"><stop offset="0" stop-color="#3aa6ff"/><stop offset=".55" stop-color="#4051db"/><stop offset="1" stop-color="#2a33a8"/></linearGradient></defs><path d="M59.6 24.0C61.6 30.0 59.1 37.6 55.7 43.8C52.3 50.0 47.3 56.4 40.7 58.4C34.1 60.5 24.9 58.7 19.0 55.2C13.1 51.7 10.1 45.4 7.9 39.0C5.7 32.6 4.2 25.6 6.9 19.6C9.7 13.5 16.6 7.3 23.3 5.6C30.0 3.9 37.7 6.8 44.3 10.1C50.8 13.4 57.5 17.9 59.6 24.0Z" fill="url(#og)"/><g transform="translate(0 1.4)"><path transform="translate(32 24) scale(.8) translate(-32 -24)" d="M32 33.5C26 29 22.5 26 22.5 22C22.5 19.1 24.8 17 27.5 17C29.5 17 31 18.1 32 19.7C33 18.1 34.5 17 36.5 17C39.2 17 41.5 19.1 41.5 22C41.5 26 38 29 32 33.5Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><g fill="#fff"><rect x="30.5" y="30.6" width="3" height="13.4" rx="1.2"/><rect x="32.6" y="37.6" width="4.2" height="2.5" rx=".9"/><rect x="32.6" y="41.4" width="3.2" height="2.5" rx=".9"/></g></g></svg>';
 const PCMARK='<svg class="pcmark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122 100" width="122" height="100"><path fill="currentColor" d="M75.8237 31.6108C74.9391 26.4432 73.0304 21.7412 70.3302 17.5978C67.63 19.2737 65.2557 21.4618 63.347 24.0689C64.9298 26.9088 66.0471 29.9814 66.6058 33.2402C67.63 39.1061 66.373 46.9739 63.0676 56.1453C61.2985 60.9404 58.9708 66.108 56.1309 71.5084C54.9671 73.743 53.7566 75.838 52.5928 77.8398C50.4978 81.378 48.4959 84.5438 46.7734 87.1043C42.8628 84.2179 37.7883 80.2607 32.6207 75.6518C19.4457 63.6872 11.3451 52.1881 9.76223 43.2495C8.41213 35.6611 10.1347 27.9795 14.5574 21.648C18.9801 15.3166 25.5909 11.0801 33.1794 9.77654C34.8553 9.49721 36.5779 9.31099 38.2538 9.31099C43.7008 9.31099 49.0546 10.8939 53.6635 13.8268C55.7119 11.3594 58.0397 9.17132 60.6468 7.30912C54.2687 2.65363 46.4941 0 38.2538 0C36.0658 0 33.8311 0.18622 31.5499 0.605214C10.7864 4.2365 -3.08694 24.0689 0.590904 44.879C5.43262 72.2998 49.1011 100 49.1011 100C49.1011 100 53.0118 94.879 57.9 87.1043C58.1328 86.7318 58.3656 86.3129 58.6449 85.9404C58.8311 85.6145 59.0639 85.2886 59.2501 84.9162C59.7157 84.1713 60.1812 83.3799 60.6468 82.5419C61.0192 81.9367 61.3916 81.2849 61.7641 80.6331C61.8572 80.4469 61.9969 80.2607 62.09 80.0745C62.3227 79.702 62.509 79.3296 62.7417 78.9572C62.8814 78.7244 62.9745 78.4916 63.1142 78.2588C63.3004 77.8864 63.4866 77.5605 63.6728 77.1881C63.7659 77.0019 63.9056 76.8156 63.9987 76.5829C64.6505 75.3724 65.3023 74.162 65.9075 72.905C66.1403 72.486 66.3265 72.067 66.5592 71.6015C66.7455 71.2291 66.9317 70.8101 67.1179 70.4376C67.5369 69.5531 68.0024 68.622 68.4214 67.6909C73.8218 55.8659 77.779 42.6443 75.8237 31.6108Z"/><path fill="currentColor" d="M89.7436 0.605214C87.509 0.18622 85.2743 0 83.0397 0C76.5685 0 70.3302 1.67598 64.8833 4.60894C64.5108 4.79516 64.1849 4.98138 63.859 5.21415C63.5332 5.40037 63.2073 5.58659 62.9279 5.77281C62.5555 6.00559 62.1365 6.28492 61.7641 6.51769C61.4847 6.70391 61.2054 6.89013 60.9261 7.07635C60.8795 7.1229 60.833 7.1229 60.7864 7.16946C60.4605 7.40223 60.1812 7.63501 59.8553 7.86778C59.576 8.10056 59.2501 8.33333 58.9708 8.56611C58.9242 8.61266 58.8777 8.65922 58.8311 8.70577C58.5518 8.93855 58.319 9.12477 58.0397 9.35754C57.9931 9.4041 57.9466 9.45065 57.9 9.45065C57.6207 9.68343 57.3879 9.9162 57.1086 10.149C57.062 10.1955 57.0155 10.2421 56.9689 10.2421C56.7361 10.4749 56.4568 10.7076 56.224 10.987L56.1775 11.0335C55.8982 11.3128 55.6188 11.5922 55.3395 11.8715C55.3395 11.8715 55.3395 11.8715 55.3395 11.9181C55.1067 12.1508 54.9205 12.3371 54.7343 12.5698C54.455 12.8957 54.1756 13.2216 53.8963 13.5475C53.8032 13.6872 53.6635 13.7803 53.5704 13.9199C53.4773 14.0596 53.3376 14.1993 53.2445 14.3389C53.1514 14.4786 53.0117 14.6182 52.9186 14.7579C52.7324 14.9907 52.5928 15.1769 52.4065 15.4097C52.3134 15.5493 52.1738 15.689 52.0807 15.8287C51.941 16.0149 51.8013 16.2011 51.6617 16.4339C51.3823 16.8063 51.1496 17.1788 50.8702 17.5978C48.2166 21.7412 46.3078 26.4432 45.4233 31.6108C43.468 42.6443 47.4252 55.8659 52.8721 67.7374C54.9671 63.6872 56.7361 59.7765 58.1328 56.0987C54.7808 46.9739 53.5704 39.1061 54.5946 33.1937C55.1533 29.8883 56.3172 26.8156 57.8535 24.0223C60.9726 18.4358 65.9075 14.0596 71.7734 11.5456C75.2185 10.1024 79.036 9.26443 82.9931 9.26443C84.6691 9.26443 86.3916 9.4041 88.0676 9.72998C95.6561 11.0801 102.313 15.27 106.736 21.6015C111.159 27.933 112.881 35.6145 111.531 43.203C109.948 52.1881 101.801 63.6406 88.5797 75.5587C83.4121 80.2142 78.3376 84.1713 74.427 87.0112C71.9596 83.2868 68.8404 78.3985 65.8609 72.8585C64.1384 76.257 62.3227 79.5158 60.6002 82.4488C66.6523 92.7374 72.1458 99.9069 72.1458 99.9069C72.1458 99.9069 115.907 72.2998 120.749 44.879C124.38 24.0689 110.507 4.2365 89.7436 0.605214Z"/></svg>';
-const LOCKUP=(tag=true)=>`<div class="lockup"><span class="logo">${OMARK}<span class="lstack"><span class="owm">opal</span>${tag?'<span class="tagl">Health records you control.</span>':''}</span></span><a class="by" href="https://www.pathcheck.org/" target="_blank" rel="noopener" aria-label="By PathCheck Foundation (opens in a new tab)">by ${PCMARK} PathCheck</a></div>`;
-const SHIELD='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>';
+const LOCKUP=(tag=true)=>`<div class="lockup"><a class="logo home" href="/" aria-label="Opal home">${OMARK}<span class="lstack"><span class="owm">opal</span>${tag?'<span class="tagl">Health records you control.</span>':''}</span></a><a class="by" href="https://www.pathcheck.org/" target="_blank" rel="noopener" aria-label="By PathCheck Foundation (opens in a new tab)">by ${PCMARK} PathCheck</a></div>`;
+const SHIELD='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 017 0v3"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor" stroke="none"/><path d="M12 16.4v1.6"/></svg>';
 const NAMES={screen:'Screen views',signup_done:'Sign-ups',clear_verify:'CLEAR1 checks',clinic_match:'Clinic patient lookups',record_added:'Records added',share_created:'Shares created',share_ended:'Shares ended early',share_opened:'Shares opened by clinics',clinic_verify:'Clinic verifications',photo_reviewed:'Photos marked reviewed',photo_part_toggled:'Photo parts hidden or shown',confirm_requested:'Asks to confirm a record',request_sent:'Records requests sent',request_fulfilled:'Requests fulfilled by clinics',request_none:'Clinics with no records',access_requested:'Clinician access requests',help_opened:'Help opened',faq_opened:'FAQ opened',export:'Records downloaded',error:'Errors'};
 const ROLE={patient:'Patient',helper:'Helper',provider:'Clinician',none:'Signed out'};
 const VAL={ok:'Passed',fail:'Failed',none:'No match',verified:'Verified',fixed:'Verified with a fix',cant:"Can't verify",yes:'Parts hidden',no:'Nothing hidden','24h':'24 hours','7d':'7 days','30d':'30 days',once:'One view only',photo:'Photo',scan:'Scanned PDF',pdf:'Typed PDF',clinic:'Sent by a clinic',network:'Health network',phone:'Phone',desktop:'Desktop',js:'App error',api:'Server error'};
@@ -83,7 +106,7 @@ const span=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)+1;
 const weekOf=d=>{const t=new Date(d+'T00:00:00Z');const wd=(t.getUTCDay()+6)%7;return iso(t.getTime()-wd*864e5)};
 
 /* ---------- state ---------- */
-const st={tok:null,name:'',sample:false,tab:'overview',data:null,prev:[],err:'',msg:'',sel:new Set(),page:0,
+const st={tok:null,name:'',sample:false,tab:'patients',sub:'overview',dir:null,tb:{},drawer:null,modal:null,groupSites:false,data:null,prev:[],err:'',msg:'',sel:new Set(),page:0,
  f:{to:today(),from:addD(today(),-29),role:'',surface:'',org:'',event:'',raw:false,report:false},
  ex:{group:'day',metric:'events',prop:''},trend:'share_created'};
 try{const s=JSON.parse(sessionStorage.getItem('opal-admin')||'null');if(s){st.tok=s.tok;st.name=s.name}}catch{}
@@ -105,15 +128,24 @@ function seed(store){const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const 
   if(Math.random()<.25)ev('help_opened',{},'patient',pick(pats));if(Math.random()<.3)ev('faq_opened',{},pick(['patient','none']),pick(pats));if(Math.random()<.12)ev('error',{where:'js'},pick(['patient','provider']),pick(pats));
   if(d===40)for(let i=0;i<25;i++)ev('record_added',{src:'photo'},'patient','testphone0000000');
   store.m.set(`ev/${day}/${new Date(day).getTime()}-seed`,JSON.stringify(evs))}}
+function seedDir(store){const F=['Kayla','Jordan','Amara','Luis','Mei','Dante','Rosa','Tyler','Hana','Omar','Grace','Marcus','Nia','Pablo','Sofia','Ethan','Leah','Isaiah','Maya','Andre','Chloe','Malik','Zoe','Diego','Ruth','Kevin','Ava','Samuel','Lena','Victor'];
+ const Lst=['Lee','Doe','Okafor','Hernandez','Chen','Brooks','Alvarez','Nguyen','Kim','Farah','Johnson','Reed','Owens','Silva','Rossi','Park','Cohen','Wright','Patel','Moore','Diaz','Stone','Ward','Lopez','Ellis','Grant','Young','Ford','Shah','Price'];
+ const now=Date.now(),d=864e5,r=n=>Math.floor(Math.random()*n);
+ const sites=[['Riverside Health','Clinic','Rochester'],['Rochester Free Clinic','Clinic','Rochester'],['Rochester Street Medicine','Street medicine','Rochester'],['Olmsted Medical Center','Hospital','Rochester'],['Dorothy Day Hospitality House','Shelter','Rochester']].map(([name,type,city],i)=>({id:'s'+i,name,type,city,address:'',created:now-(200-i*9)*d}));
+ const patients=Array.from({length:42},(_,i)=>{const f=F[i%30],l=Lst[(i*7)%30],st=i%11===0?'disabled':i%5===0?'invited':'active';return{id:'p'+i,first:f,last:l,email:i%4===0?'':`${f}.${l}${i}@example.org`.toLowerCase(),phone:i%3===0?`(507) 555-${String(1000+i*37).slice(-4)}`:'',status:st,clear:st==='active'&&i%6!==1,helpers:i%7===0?1:0,created:now-r(180)*d,lastActive:st==='invited'?null:now-r(30)*d,addedBy:i%5===0?'Dana Whitfield':null,hasPassword:st!=='invited'}});
+ const roles=['Physician','Nurse practitioner','Nurse','Social worker','Case manager','Front desk / records','Physician assistant'];
+ const clinicians=Array.from({length:16},(_,i)=>{const f=F[(i*3+5)%30],l=Lst[(i*5+2)%30],ss=[sites[i%5].id];if(i%4===0)ss.push(sites[(i+2)%5].id);return{id:'c'+i,first:f,last:l,email:`${f[0]}${l}@${['riverside','rfc','rsm','omc','ddhh'][i%5]}.org`.toLowerCase(),phone:'',role:roles[i%7],npi:i%3===2?'':String(1000000000+i*7919),sites:ss,status:i===9?'disabled':'active',created:now-r(150)*d,lastActive:now-r(20)*d,hasPassword:true}});
+ const requests=[{id:'r1',name:'Priya Raman',role:'Physician',npi:'1902837465',org:'Olmsted Medical Center',email:'praman@omc.org',phone:'(507) 555-0181',created:now-2*d},{id:'r2',name:'Jamal Carter',role:'Case manager',npi:'',org:'Catholic Charities of Southern MN',email:'jcarter@ccsomn.org',phone:'',created:now-5*36e5},{id:'r3',name:'Beth Larson',role:'Front desk / records',npi:'',org:'Rochester Free Clinic',email:'blarson@rfc.org',phone:'',created:now-26*36e5}];
+ store.m.set('dir',JSON.stringify({v:1,patients:patients.map(({hasPassword,...p})=>({...p,...(hasPassword?{pw:{alg:'sample'}}:{})})),clinicians:clinicians.map(({hasPassword,...c})=>({...c,pw:{alg:'sample'}})),sites,requests}))}
 async function api(method,path,body){
- if(st.sample){if(!mem){mem=memStore();seed(mem)}const r=await handle(new Request('https://sample/api/t'+path,{method,body:body?JSON.stringify(body):undefined,headers:st.tok?{authorization:'Bearer '+st.tok}:{}}),mem,{ADMIN_USER:'sample',ADMIN_PASSWORD:'sample'});return r.json()}
+ if(st.sample){if(!mem){mem=memStore();seed(mem);seedDir(mem)}const r=await handle(new Request('https://sample/api/t'+path,{method,body:body?JSON.stringify(body):undefined,headers:st.tok?{authorization:'Bearer '+st.tok}:{}}),mem,{ADMIN_USER:'sample',ADMIN_PASSWORD:'sample'});return r.json()}
  const r=await fetch('/api/t'+path,{method,body:body?JSON.stringify(body):undefined,headers:{'content-type':'application/json',...(st.tok?{authorization:'Bearer '+st.tok}:{})},cache:'no-store'});
  const j=await r.json().catch(()=>({ok:false,err:'Error '+r.status}));if(r.status===401){signout(j.err);throw new Error(j.err)}return j}
 
 /* ---------- sign-in ---------- */
 function loginView(){app.innerHTML=`<header class="abar">${LOCKUP()}<span class="sp"></span><span class="pill dark"><span class="hide-m">PathCheck </span>Admin</span></header>
  <div class="acenter"><div class="acard"><div class="tile">${SHIELD}</div>
- <h1>Admin sign in</h1><p class="muted" style="margin:0 0 22px">For PathCheck staff. Usage stats, settings and the activity log for Opal.</p>
+ <h1>Admin sign in</h1><p class="muted" style="margin:0 0 22px">For PathCheck staff. Manage patient and clinician accounts, sites and access requests, and see how Opal is used.</p>
  ${st.err?`<div class="err">${esc(st.err)}</div>`:''}
  <form class="stack" id="lf" style="gap:16px"><div><label class="lbl" for="lu">Username</label><input class="inp" id="lu" required autocomplete="username" autocapitalize="off" spellcheck="false"></div>
  <div><label class="lbl" for="lk">Password</label><input class="inp" id="lk" type="password" required autocomplete="current-password"></div>
@@ -127,7 +159,8 @@ function loginView(){app.innerHTML=`<header class="abar">${LOCKUP()}<span class=
 function signout(msg){st.tok=null;st.data=null;st.sample=false;mem=null;sessionStorage.removeItem('opal-admin');st.err=msg||'';loginView()}
 
 /* ---------- data ---------- */
-async function load(){st.err='';try{const n=span(st.f.from,st.f.to);const pfrom=addD(st.f.from,-n);
+async function loadDir(){const j=await api('GET','/admin/dir');if(!j.ok)throw new Error(j.err);st.dir=j}
+async function load(){st.err='';try{await loadDir();const n=span(st.f.from,st.f.to);const pfrom=addD(st.f.from,-n);
  const j=await api('GET',`/admin/events?from=${pfrom}&to=${st.f.to}${st.f.raw?'&raw=1':''}`);if(!j.ok)throw new Error(j.err);
  st.data={...j,events:j.events.filter(e=>e.d>=st.f.from)};st.prev=j.events.filter(e=>e.d<st.f.from);
  if(st.tab==='log'){const a=await api('GET','/admin/audit');st.audit=a.items||[]}}catch(x){st.err=x.message}render()}
@@ -207,13 +240,122 @@ function settingsView(){const c=st.data.cfg,orgs=[...new Set((st.data.events||[]
 
 function logView(){return `<div class="card"><h2>Activity log</h2><p class="muted sm" style="margin:-4px 0 10px">Every sign-in and change on this dashboard, newest first.</p><table><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr>${(st.audit||[]).map(a=>`<tr><td class="xs">${esc(new Date(a.t).toLocaleString())}</td><td>${esc(a.who)}</td><td>${esc(a.action)}</td><td class="xs muted">${esc(Object.entries(a.detail||{}).map(([k,v])=>k+': '+(typeof v==='object'?JSON.stringify(v):v)).join(', '))}</td></tr>`).join('')||'<tr><td class="muted" colspan="4">Nothing yet.</td></tr>'}</table></div>`}
 
+/* ---------- accounts ---------- */
+const SRCH='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+const dt=t=>t?new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'—';
+const ago=t=>{if(!t)return 'Never';const d=Math.floor((Date.now()-t)/864e5);return d<1?'Today':d===1?'Yesterday':d<31?d+' days ago':dt(t)};
+const STL={active:'Active',invited:'Invited, no password yet',disabled:'Disabled'};
+const stPill=s=>`<span class="st ${s}">${STL[s]||s}</span>`;
+const siteName=id=>(st.dir.sites.find(x=>x.id===id)||{}).name||'(removed site)';
+const fullName=a=>`${a.first} ${a.last}`;
+const tbs=id=>st.tb[id]||(st.tb[id]={q:'',sort:null,dir:1,page:0,sel:new Set(),f:{}});
+/* A sortable, searchable table. cols: [{k,label,val(row) for sort/search, html(row), w}] */
+function dataTable(id,rows,cols,o={}){const t=tbs(id),q=t.q.trim().toLowerCase();
+ let list=rows.filter(r=>(!q||cols.some(c=>String(c.val(r)??'').toLowerCase().includes(q)))&&(!o.filter||o.filter(r,t.f)));
+ const sc=cols.find(c=>c.k===(t.sort||o.defSort))||cols[0];const dir=t.sort?t.dir:(o.defDir||1);
+ list.sort((a,b)=>{const x=sc.val(a),y=sc.val(b);return (x==null?1:y==null?-1:typeof x==='number'?x-y:String(x).localeCompare(String(y)))*dir});
+ st.tbRows=st.tbRows||{};st.tbRows[id]=list;
+ const per=50,pages=Math.max(1,Math.ceil(list.length/per));t.page=Math.min(t.page,pages-1);const pg=list.slice(t.page*per,(t.page+1)*per);
+ const allOn=pg.length&&pg.every(r=>t.sel.has(r.id));
+ const head=`<tr>${o.bulk?`<th style="width:30px"><input type="checkbox" data-selall="${id}" ${allOn?'checked':''} aria-label="Select all on this page"></th>`:''}${cols.map(c=>`<th class="sortable" data-sort="${id}|${c.k}" ${c.w?`style="width:${c.w}"`:''}>${c.label}${sc.k===c.k?`<span class="ar">${dir>0?'▲':'▼'}</span>`:''}</th>`).join('')}</tr>`;
+ const row=r=>`<tr class="click" data-open="${id}|${r.id}">${o.bulk?`<td><input type="checkbox" data-sel="${id}|${r.id}" ${t.sel.has(r.id)?'checked':''} aria-label="Select ${esc(o.label?o.label(r):r.id)}"></td>`:''}${cols.map(c=>`<td>${c.html?c.html(r):esc(c.val(r)??'')}</td>`).join('')}</tr>`;
+ let body='';
+ if(o.group){const groups=o.group(pg);body=groups.map(([g,rs])=>`<tr class="grp"><td colspan="${cols.length+(o.bulk?1:0)}">${esc(g)} · ${rs.length}</td></tr>${rs.map(row).join('')}`).join('')}else body=pg.map(row).join('');
+ return `<div style="overflow-x:auto"><table>${head}${body||`<tr><td colspan="${cols.length+1}" class="muted" style="padding:18px 8px">${o.empty||'Nothing matches.'}</td></tr>`}</table></div>
+ <div class="row" style="margin-top:10px"><span class="xs muted">${list.length.toLocaleString()} ${o.noun||'rows'}${q||Object.values(t.f).some(Boolean)?' match':''}</span><span class="sp"></span>${pages>1?`<button class="btn sm" data-pg="${id}|-1" ${t.page?'':'disabled'}>Previous</button><span class="xs muted">Page ${t.page+1} of ${pages}</span><button class="btn sm" data-pg="${id}|1" ${t.page<pages-1?'':'disabled'}>Next</button>`:''}</div>`}
+const tbar=(id,ph,filters='',right='')=>`<div class="tbar"><label class="srch">${SRCH}<input type="search" data-q="${id}" value="${esc(tbs(id).q)}" placeholder="${ph}" aria-label="${ph}"></label>${filters}<span class="sp"></span>${right}</div>`;
+const fsel=(id,k,label,opts)=>`<label class="f">${label}<select data-f="${id}|${k}"><option value="">All</option>${opts.map(([v,l])=>`<option value="${esc(v)}" ${tbs(id).f[k]===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
+const bulkbar=(id,btns)=>{const n=tbs(id).sel.size;return n?`<div class="bulkbar">${n} selected<span class="sp"></span>${btns}<button class="btn sm" data-selclear="${id}">Clear</button></div>`:''};
+
+function patientsView(){const P=st.dir.patients;const id='pt';
+ const cols=[{k:'name',label:'Name',val:fullName,html:r=>`<b>${esc(fullName(r))}</b>`},{k:'email',label:'Email',val:r=>r.email||''},{k:'phone',label:'Phone',val:r=>r.phone||''},
+  {k:'status',label:'Status',val:r=>r.status,html:r=>stPill(r.status)},{k:'clear',label:'CLEAR1',val:r=>r.clear?1:0,html:r=>r.clear?'Verified':'<span class="muted">Not yet</span>'},
+  {k:'helpers',label:'Helpers',val:r=>r.helpers||0},{k:'created',label:'Joined',val:r=>r.created,html:r=>dt(r.created)},{k:'last',label:'Last active',val:r=>r.lastActive||0,html:r=>ago(r.lastActive)}];
+ return `<div class="card"><h2>Patients<span class="sp"></span><button class="btn pri" data-new="patient">Add patient</button></h2>
+ <p class="muted sm" style="margin:-4px 0 12px">Account details only. Admins can't see a patient's health records or who they share with.</p>
+ ${tbar(id,'Search by name, email or phone',fsel(id,'status','Status',[['active','Active'],['invited','Invited'],['disabled','Disabled']])+fsel(id,'clear','CLEAR1',[['yes','Verified'],['no','Not yet']])+fsel(id,'helper','Helper',[['yes','Has a helper'],['no','No helper']]),`<button class="btn sm" data-csv="${id}">Download CSV</button>`)}
+ ${bulkbar(id,`<button class="btn sm" data-bulk="patient|enable">Enable</button><button class="btn sm" data-bulk="patient|disable">Disable</button><button class="btn sm dz" data-bulk="patient|delete">Delete</button>`)}
+ ${dataTable(id,P,cols,{bulk:1,noun:'patients',defSort:'name',label:fullName,empty:st.dir.patients.length?'No patients match.':'No patient accounts yet. Use “Add patient” to invite one.',filter:(r,f)=>(!f.status||r.status===f.status)&&(!f.clear||(f.clear==='yes')===!!r.clear)&&(!f.helper||(f.helper==='yes')===!!r.helpers)})}</div>`}
+
+function cliniciansView(){const C=st.dir.clinicians;const id='cl';
+ const cols=[{k:'name',label:'Name',val:fullName,html:r=>`<b>${esc(fullName(r))}</b>`},{k:'email',label:'Work email',val:r=>r.email},{k:'role',label:'Role',val:r=>r.role},{k:'npi',label:'NPI',val:r=>r.npi||''},
+  {k:'sites',label:'Sites',val:r=>r.sites.map(siteName).sort().join(', '),html:r=>r.sites.length?r.sites.map(x=>`<span class="chip">${esc(siteName(x))}</span>`).join(''):'<span class="muted">No site</span>'},
+  {k:'status',label:'Status',val:r=>r.status,html:r=>stPill(r.status)},{k:'created',label:'Added',val:r=>r.created,html:r=>dt(r.created)},{k:'last',label:'Last active',val:r=>r.lastActive||0,html:r=>ago(r.lastActive)}];
+ const siteOpts=[...st.dir.sites.map(x=>[x.id,x.name]).sort((a,b)=>a[1].localeCompare(b[1])),['none','No site']];
+ const group=st.groupSites?rows=>{const g={};rows.forEach(r=>{(r.sites.length?r.sites:['none']).forEach(x=>{const n=x==='none'?'No site':siteName(x);(g[n]=g[n]||[]).push(r)})});return Object.entries(g).sort((a,b)=>a[0]==='No site'?1:b[0]==='No site'?-1:a[0].localeCompare(b[0]))}:null;
+ return `<div class="card"><h2>Clinicians<span class="sp"></span><button class="btn pri" data-new="clinician">Add clinician</button></h2>
+ <p class="muted sm" style="margin:-4px 0 12px">Clinicians can't sign up on their own. Add them here or approve their request. A clinician can belong to several sites.</p>
+ ${tbar(id,'Search by name, email, role, NPI or site',fsel(id,'site','Site',siteOpts)+fsel(id,'role','Role',st.dir.roles.map(x=>[x,x]))+fsel(id,'status','Status',[['active','Active'],['disabled','Disabled']]),`<label class="row xs" style="gap:6px;align-self:center"><input type="checkbox" id="grp" ${st.groupSites?'checked':''}> Group by site</label><button class="btn sm" data-csv="${id}">Download CSV</button>`)}
+ ${bulkbar(id,`<button class="btn sm" data-bulksite="addToSite">Add to site…</button><button class="btn sm" data-bulksite="removeFromSite">Remove from site…</button><button class="btn sm" data-bulk="clinician|enable">Enable</button><button class="btn sm" data-bulk="clinician|disable">Disable</button><button class="btn sm dz" data-bulk="clinician|delete">Delete</button>`)}
+ ${dataTable(id,C,cols,{bulk:1,noun:'clinicians',defSort:'name',label:fullName,group,empty:C.length?'No clinicians match.':'No clinician accounts yet. Add one, or approve a request.',filter:(r,f)=>(!f.site||(f.site==='none'?!r.sites.length:r.sites.includes(f.site)))&&(!f.role||r.role===f.role)&&(!f.status||r.status===f.status)})}</div>`}
+
+function sitesView(){const S=st.dir.sites,id='si',n=sid=>st.dir.clinicians.filter(c=>c.sites.includes(sid)).length;
+ const cols=[{k:'name',label:'Site',val:r=>r.name,html:r=>`<b>${esc(r.name)}</b>`},{k:'type',label:'Type',val:r=>r.type},{k:'city',label:'City',val:r=>r.city||''},{k:'n',label:'Clinicians',val:r=>n(r.id)},{k:'active',label:'Active clinicians',val:r=>st.dir.clinicians.filter(c=>c.sites.includes(r.id)&&c.status==='active').length},{k:'created',label:'Added',val:r=>r.created,html:r=>dt(r.created)}];
+ return `<div class="card"><h2>Sites<span class="sp"></span><button class="btn pri" data-new="site">Add site</button></h2>
+ <p class="muted sm" style="margin:-4px 0 12px">Clinics, hospitals, outreach teams and shelters. Open a site to see and manage its clinicians.</p>
+ ${tbar(id,'Search sites',fsel(id,'type','Type',st.dir.siteTypes.map(x=>[x,x])))}
+ ${dataTable(id,S,cols,{noun:'sites',defSort:'name',empty:'No sites yet. Add the clinics and teams taking part.',filter:(r,f)=>!f.type||r.type===f.type})}</div>`}
+
+function requestsView(){const R=st.dir.requests,id='rq';
+ const cols=[{k:'name',label:'Name',val:r=>r.name,html:r=>`<b>${esc(r.name)}</b>`},{k:'role',label:'Role',val:r=>r.role},{k:'org',label:'Organization',val:r=>r.org},{k:'email',label:'Work email',val:r=>r.email},{k:'npi',label:'NPI',val:r=>r.npi||''},{k:'created',label:'Received',val:r=>r.created,html:r=>ago(r.created)}];
+ return `<div class="card"><h2>Clinician access requests</h2>
+ <p class="muted sm" style="margin:-4px 0 12px">From the “Request clinician access” form in the app. Check each person with their organization before approving. Open a request to approve or decline it.</p>
+ ${tbar(id,'Search requests')}${dataTable(id,R,cols,{noun:'requests',defSort:'created',defDir:-1,empty:'No requests waiting.'})}</div>`}
+
+/* ---------- drawer (details, edit) ---------- */
+const inp=(k,label,v,o={})=>`<label class="f ${o.full?'full':''}">${label}<input data-df="${k}" value="${esc(v??'')}" ${o.type?`type="${o.type}"`:''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.max?`maxlength="${o.max}"`:''}></label>`;
+const sel=(k,label,v,opts,o={})=>`<label class="f ${o.full?'full':''}">${label}<select data-df="${k}">${opts.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+const sitePick=(chosen)=>st.dir.sites.length?`<div class="sitepick">${[...st.dir.sites].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<label><input type="checkbox" data-site="${x.id}" ${chosen.includes(x.id)?'checked':''}>${esc(x.name)} <span class="xs muted">${esc(x.type)}</span></label>`).join('')}</div>`:'<p class="muted sm">No sites yet. Add one in the Sites tab first.</p>';
+function drawerView(){const D=st.drawer;if(!D)return '';let h='';
+ if(D.kind==='patient'){const a=D.id?st.dir.patients.find(x=>x.id===D.id):{first:'',last:'',email:'',phone:''};if(!a)return '';
+  h=`<h2>${D.id?esc(fullName(a)):'Add patient'}</h2>${D.id?`<div style="margin-top:6px">${stPill(a.status)}</div>`:'<p class="muted sm">They get a link to set their password. CLEAR1 verification happens the first time they sign in.</p>'}
+  <div class="dsec"><h3>Details</h3><div class="fgrid">${inp('first','First name',a.first)}${inp('last','Last name',a.last)}${inp('email','Email',a.email,{full:1,type:'email'})}${inp('phone','Phone',a.phone,{full:1,type:'tel'})}</div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" data-save="patient">${D.id?'Save changes':'Add patient'}</button></div></div>
+  ${D.id?`<div class="dsec"><h3>Account</h3><dl class="kv"><dt>Joined</dt><dd>${dt(a.created)}</dd><dt>Last active</dt><dd>${ago(a.lastActive)}</dd><dt>Password</dt><dd>${a.hasPassword?'Set':'Not set yet'}</dd><dt>CLEAR1</dt><dd>${a.clear?'Verified':'Not verified yet'}</dd><dt>Trusted helpers</dt><dd>${a.helpers||0}</dd>${a.addedBy?`<dt>Invited by</dt><dd>${esc(a.addedBy)}</dd>`:''}</dl></div>
+  <div class="dsec"><h3>Actions</h3><div class="row"><button class="btn" data-reset="patient|${a.id}">${a.hasPassword?'Send password reset link':'Send set-password link'}</button>${a.status==='disabled'?`<button class="btn" data-one="patient|enable|${a.id}">Enable account</button>`:`<button class="btn" data-one="patient|disable|${a.id}">Disable account</button>`}<button class="btn dz" data-one="patient|delete|${a.id}">Delete account</button></div>
+  <p class="xs muted" style="margin-top:10px">Disabling stops sign-in and pauses their shares. Deleting removes the account; the patient should download their records first.</p></div>`:''}`}
+ else if(D.kind==='clinician'){const a=D.id?st.dir.clinicians.find(x=>x.id===D.id):{first:'',last:'',email:'',phone:'',role:'Physician',npi:'',sites:[]};if(!a)return '';
+  h=`<h2>${D.id?esc(fullName(a)):'Add clinician'}</h2>${D.id?`<div style="margin-top:6px">${stPill(a.status)}</div>`:'<p class="muted sm">They get a link to set their password.</p>'}
+  <div class="dsec"><h3>Details</h3><div class="fgrid">${inp('first','First name',a.first)}${inp('last','Last name',a.last)}${inp('email','Work email',a.email,{full:1,type:'email'})}${inp('phone','Phone',a.phone,{type:'tel'})}${inp('npi','NPI',a.npi,{max:10,ph:'10 digits'})}${sel('role','Role',a.role,st.dir.roles,{full:1})}</div></div>
+  <div class="dsec"><h3>Sites</h3>${sitePick(a.sites)}</div>
+  <div class="row" style="margin-top:14px"><button class="btn pri" data-save="clinician">${D.id?'Save changes':'Add clinician'}</button></div>
+  ${D.id?`<div class="dsec"><h3>Account</h3><dl class="kv"><dt>Added</dt><dd>${dt(a.created)}${a.addedBy?' by '+esc(a.addedBy):''}</dd><dt>Last active</dt><dd>${ago(a.lastActive)}</dd><dt>Password</dt><dd>${a.hasPassword?'Set':'Not set yet'}</dd>${a.fromRequest?`<dt>Requested as</dt><dd>${esc(a.fromRequest)}</dd>`:''}</dl></div>
+  <div class="dsec"><h3>Actions</h3><div class="row"><button class="btn" data-reset="clinician|${a.id}">${a.hasPassword?'Send password reset link':'Send set-password link'}</button>${a.status==='disabled'?`<button class="btn" data-one="clinician|enable|${a.id}">Enable account</button>`:`<button class="btn" data-one="clinician|disable|${a.id}">Disable account</button>`}<button class="btn dz" data-one="clinician|delete|${a.id}">Delete account</button></div></div>`:''}`}
+ else if(D.kind==='site'){const a=D.id?st.dir.sites.find(x=>x.id===D.id):{name:'',type:'Clinic',city:'',address:''};if(!a)return '';const C=D.id?st.dir.clinicians.filter(c=>c.sites.includes(a.id)):[];const others=st.dir.clinicians.filter(c=>!c.sites.includes(a.id));
+  h=`<h2>${D.id?esc(a.name):'Add site'}</h2><div class="dsec"><h3>Details</h3><div class="fgrid">${inp('name','Site name',a.name,{full:1})}${sel('type','Type',a.type,st.dir.siteTypes)}${inp('city','City',a.city)}${inp('address','Address',a.address,{full:1})}</div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" data-save="site">${D.id?'Save changes':'Add site'}</button></div></div>
+  ${D.id?`<div class="dsec"><h3>Clinicians at this site · ${C.length}</h3>${C.length?`<table>${C.sort((x,y)=>fullName(x).localeCompare(fullName(y))).map(c=>`<tr><td><b>${esc(fullName(c))}</b><div class="xs muted">${esc(c.role)} · ${esc(c.email)}</div></td><td>${stPill(c.status)}</td><td class="n"><button class="btn sm" data-unsite="${c.id}|${a.id}">Remove</button></td></tr>`).join('')}</table>`:'<p class="muted sm">No clinicians yet.</p>'}
+  ${others.length?`<div class="row" style="margin-top:10px"><select id="addc" style="flex:1"><option value="">Add a clinician to this site…</option>${others.sort((x,y)=>fullName(x).localeCompare(fullName(y))).map(c=>`<option value="${c.id}">${esc(fullName(c))} · ${esc(c.role)}</option>`).join('')}</select><button class="btn" data-addc="${a.id}">Add</button></div>`:''}</div>
+  <div class="dsec"><h3>Remove site</h3><p class="xs muted">Clinicians stay, but lose access through this site.</p><button class="btn dz" data-delsite="${a.id}">Delete site</button></div>`:''}`}
+ else if(D.kind==='request'){const r=st.dir.requests.find(x=>x.id===D.id);if(!r)return '';const match=st.dir.sites.filter(x=>x.name.toLowerCase()===r.org.toLowerCase()).map(x=>x.id);
+  h=`<h2>${esc(r.name)}</h2><p class="muted sm" style="margin-top:4px">Asked for clinician access ${ago(r.created).toLowerCase()}.</p>
+  <div class="dsec"><h3>From the request</h3><dl class="kv"><dt>Role</dt><dd>${esc(r.role)}</dd><dt>Organization</dt><dd>${esc(r.org)}</dd><dt>Work email</dt><dd>${esc(r.email)}</dd><dt>Phone</dt><dd>${esc(r.phone||'—')}</dd><dt>NPI</dt><dd>${r.npi?`${esc(r.npi)} · <a href="https://npiregistry.cms.hhs.gov/provider-view/${esc(r.npi)}" target="_blank" rel="noopener">Look up</a>`:'—'}</dd></dl>
+  <div class="note" style="margin-top:12px">Confirm this person works at ${esc(r.org)}, for example by calling the site, before approving.</div></div>
+  <div class="dsec"><h3>Give access at</h3>${sitePick(match)}${match.length?'':`<button class="btn sm" style="margin-top:8px" data-mksite="${r.id}">Create “${esc(r.org)}” as a site</button>`}</div>
+  <div class="row" style="margin-top:14px"><button class="btn pri" data-approve="${r.id}">Approve and create account</button><button class="btn dz" data-decline="${r.id}">Decline</button></div>`}
+ return `<div class="scrim" data-scrim="1"><aside class="drawer" role="dialog" aria-modal="true" aria-label="Details"><div class="row" style="margin-bottom:6px"><span class="sp"></span><button class="btn sm" data-close="1" aria-label="Close">Close</button></div>${h}</aside></div>`}
+
+/* ---------- modal (confirmations and links) ---------- */
+function modalView(){const M=st.modal;if(!M)return '';let h='';
+ if(M.type==='link'){const url=location.origin+'/#reset:'+M.token,subj=M.welcome?'Your Opal clinician account':'Reset your Opal password';
+  const body=`Hi ${M.name||''},\n\n${M.welcome?'Your Opal clinician account is ready. Use this link to set your password':'Use this link to set a new password for Opal'}. It works once and expires in ${M.welcome?'3 days':'24 hours'}:\n\n${url}\n\nIf you didn't ask for this, you can ignore this email.\n\nPathCheck Foundation`;
+  h=`<h2>${M.welcome?'Account created':'Password link ready'}</h2><p class="muted sm">${M.welcome?'Send this link so they can set their password.':'Send this link to the account holder.'} It works once and expires in ${M.welcome?'3 days':'24 hours'}. Opal can't send email yet, so send it yourself.</p>
+  <div class="linkbox"><input readonly value="${esc(url)}" id="lnk" aria-label="Link"><button class="btn" data-copy="1">Copy</button></div>
+  <div class="row">${M.email?`<a class="btn" href="mailto:${encodeURIComponent(M.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body.replace(/\\n/g,'\n'))}">Open email to ${esc(M.email)}</a>`:''}${M.phone?`<a class="btn" href="sms:${encodeURIComponent(M.phone)}?&body=${encodeURIComponent(subj+': '+url)}">Text ${esc(M.phone)}</a>`:''}<span class="sp"></span><button class="btn pri" data-mclose="1">Done</button></div>`}
+ else if(M.type==='confirm'){h=`<h2>${esc(M.title)}</h2><p class="muted sm">${esc(M.text)}</p>${M.reason?`<label class="f" style="margin:10px 0">${M.reasonLabel||'Reason (goes in the activity log)'}<input id="mreason" placeholder="${esc(M.reasonPh||'')}"></label>`:''}<div class="row" style="margin-top:12px"><span class="sp"></span><button class="btn" data-mclose="1">Cancel</button><button class="btn ${M.danger?'dz':'pri'}" data-mok="1">${esc(M.ok)}</button></div>`}
+ else if(M.type==='site'){h=`<h2>${M.action==='addToSite'?'Add to site':'Remove from site'}</h2><p class="muted sm">${tbs('cl').sel.size} clinician(s) selected.</p><label class="f" style="margin:10px 0">Site<select id="msite">${[...st.dir.sites].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label><div class="row"><span class="sp"></span><button class="btn" data-mclose="1">Cancel</button><button class="btn pri" data-msite="1">${M.action==='addToSite'?'Add':'Remove'}</button></div>`}
+ return `<div class="mscrim"><div class="mbox" role="dialog" aria-modal="true">${h}</div></div>`}
+async function dirEdit(body,msg){const j=await api('POST','/admin/dir',body);if(!j.ok){toast(j.err);return null}st.dir={...st.dir,...j.dir};if(msg)toast(msg);return j}
+const askConfirm=o=>new Promise(res=>{st.modal={type:'confirm',...o,res};render()});
+const readDrawer=()=>{const o={};document.querySelectorAll('[data-df]').forEach(e=>o[e.dataset.df]=e.value.trim());const ss=[...document.querySelectorAll('.drawer [data-site]')].filter(e=>e.checked).map(e=>e.dataset.site);return {...o,sites:ss}};
+
 /* ---------- shell ---------- */
 function render(){if(!st.tok)return loginView();const d=st.data,orgs=[...new Set((d?.events||[]).map(e=>e.org).filter(Boolean))].sort();
- const T=[['overview','Overview'],['explore','Explore'],['events','Events'],['notes','Notes'],['settings','Settings'],['log','Activity log']];
+ const nreq=st.dir?.requests?.length||0;const T=[['patients','Patients'],['clinicians','Clinicians'],['sites','Sites'],['requests','Requests'+(nreq?`<span class="badge">${nreq}</span>`:'')],['usage','Usage'],['settings','Usage settings'],['log','Activity log']];const usage=['usage','settings'].includes(st.tab);
  app.innerHTML=`<div class="top">${st.sample?'<div class="banner">Sample data preview. Made-up numbers, nothing is saved. Sign out to leave.</div>':''}
  <div class="bar1">${LOCKUP(false)}<span class="pill dark">PathCheck admin</span><span class="sp"></span><span class="xs muted">Signed in as <b>${esc(st.name)}</b></span><button class="btn sm" id="so">Sign out</button></div>
  <div class="tabs">${T.map(([k,l])=>`<button class="tab ${st.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
- <div class="filters"><label class="f">Range<select id="fr"><option value="">Custom</option>${[7,30,90,365].map(n=>`<option value="${n}" ${span(st.f.from,st.f.to)===n&&st.f.to===today()?'selected':''}>Last ${n} days</option>`).join('')}</select></label>
+ ${!usage?'':`<div class="filters"><label class="f">Range<select id="fr"><option value="">Custom</option>${[7,30,90,365].map(n=>`<option value="${n}" ${span(st.f.from,st.f.to)===n&&st.f.to===today()?'selected':''}>Last ${n} days</option>`).join('')}</select></label>
  <label class="f">From<input type="date" id="ff" value="${st.f.from}"></label><label class="f">To<input type="date" id="ft" value="${st.f.to}"></label>
  <label class="f">Who<select id="fro"><option value="">Everyone</option>${Object.entries(ROLE).map(([k,v])=>`<option value="${k}" ${st.f.role===k?'selected':''}>${v}</option>`).join('')}</select></label>
  <label class="f">Device<select id="fs"><option value="">All</option><option value="phone" ${st.f.surface==='phone'?'selected':''}>Phone</option><option value="desktop" ${st.f.surface==='desktop'?'selected':''}>Desktop</option></select></label>
@@ -221,15 +363,48 @@ function render(){if(!st.tok)return loginView();const d=st.data,orgs=[...new Set
  <label class="f">Event<select id="fe"><option value="">All</option>${Object.keys(NAMES).map(e=>`<option value="${e}" ${st.f.event===e?'selected':''}>${esc(label(e))}</option>`).join('')}</select></label>
  <label class="row xs" style="gap:6px;align-self:center"><input type="checkbox" id="fx" ${st.f.raw?'checked':''}> Show excluded</label>
  <label class="row xs" style="gap:6px;align-self:center"><input type="checkbox" id="frp" ${st.f.report?'checked':''}> Report mode (hide under 11)</label>
- <span class="sp"></span><button class="btn sm" id="fclr">Clear filters</button><button class="btn sm" id="fcsv">Download events CSV</button></div></div>
- <main>${st.err?`<div class="err">${esc(st.err)}</div>`:''}${st.msg?`<div class="ok">${esc(st.msg)}</div>`:''}${!d?'<p class="muted">Loading…</p>':st.tab==='overview'?overview():st.tab==='explore'?explore():st.tab==='events'?eventsView():st.tab==='notes'?notesView():st.tab==='settings'?settingsView():logView()}</main>`;
+ <span class="sp"></span><button class="btn sm" id="fclr">Clear filters</button><button class="btn sm" id="fcsv">Download events CSV</button></div>`}</div>
+ <main>${st.err?`<div class="err">${esc(st.err)}</div>`:''}${st.msg?`<div class="ok">${esc(st.msg)}</div>`:''}${!d||!st.dir?'<p class="muted">Loading…</p>':st.tab==='patients'?patientsView():st.tab==='clinicians'?cliniciansView():st.tab==='sites'?sitesView():st.tab==='requests'?requestsView():st.tab==='usage'?`<div class="subtabs">${[['overview','Overview'],['explore','Explore'],['events','Events'],['notes','Notes']].map(([k,l])=>`<button class="${st.sub===k?'on':''}" data-sub="${k}">${l}</button>`).join('')}</div>${st.sub==='overview'?overview():st.sub==='explore'?explore():st.sub==='events'?eventsView():notesView()}`:st.tab==='settings'?settingsView():logView()}</main>${drawerView()}${modalView()}`;
  st.msg='';wire()}
 
 const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)};
 async function edit(body,msg){const j=await api('POST','/admin/edit',body);if(!j.ok){st.err=j.err;return render()}toast(msg);await load()}
 function csv(name,head,list){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const t=[head.map(q).join(','),...list.map(r=>r.map(q).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name;a.click()}
-function wire(){const on=(s,ev,f)=>{const e=$(s);if(e)e[ev]=f};
- on('#so','onclick',()=>signout());document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;st.sel.clear();st.tab==='log'?load():render()});
+function wire(){const on=(s,ev,f)=>{const e=$(s);if(e)e[ev]=f};const all=(s,f)=>document.querySelectorAll(s).forEach(f);
+ document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{st.sub=b.dataset.sub;render()});
+ all('[data-q]',i=>{i.oninput=()=>{const t=tbs(i.dataset.q);t.q=i.value;t.page=0;const pos=i.selectionStart;render();const n=document.querySelector(`[data-q="${i.dataset.q}"]`);if(n){n.focus();n.setSelectionRange(pos,pos)}}});
+ all('[data-f]',x=>x.onchange=()=>{const [id,k]=x.dataset.f.split('|');const t=tbs(id);t.f[k]=x.value;t.page=0;render()});
+ all('[data-sort]',x=>x.onclick=()=>{const [id,k]=x.dataset.sort.split('|');const t=tbs(id);if(t.sort===k)t.dir=-t.dir;else{t.sort=k;t.dir=1}render()});
+ all('[data-pg]',x=>x.onclick=()=>{const [id,dlt]=x.dataset.pg.split('|');tbs(id).page+=+dlt;render()});
+ all('[data-sel]',c=>{c.onclick=e=>e.stopPropagation();c.onchange=()=>{const [id,rid]=c.dataset.sel.split('|');const t=tbs(id);c.checked?t.sel.add(rid):t.sel.delete(rid);render()}});
+ all('[data-selall]',c=>c.onchange=()=>{const id=c.dataset.selall,t=tbs(id);document.querySelectorAll(`[data-sel^="${id}|"]`).forEach(x=>{const r=x.dataset.sel.split('|')[1];c.checked?t.sel.add(r):t.sel.delete(r)});render()});
+ all('[data-selclear]',b=>b.onclick=()=>{tbs(b.dataset.selclear).sel.clear();render()});
+ all('[data-open]',r=>r.onclick=e=>{if(e.target.closest('input,button,a'))return;const [id,rid]=r.dataset.open.split('|');st.drawer={kind:{pt:'patient',cl:'clinician',si:'site',rq:'request'}[id],id:rid};render()});
+ all('[data-new]',b=>b.onclick=()=>{st.drawer={kind:b.dataset.new,id:null};render()});
+ on('[data-close]','onclick',()=>{st.drawer=null;render()});on('[data-scrim]','onclick',e=>{if(e.target.dataset.scrim){st.drawer=null;render()}});
+ on('#grp','onchange',e=>{st.groupSites=e.target.checked;render()});
+ all('[data-csv]',b=>b.onclick=()=>{const id=b.dataset.csv,rows=st.tbRows[id]||[];if(id==='pt')csv('opal-patients.csv',['first','last','email','phone','status','clear1','helpers','joined','last_active'],rows.map(r=>[r.first,r.last,r.email,r.phone,r.status,r.clear?'verified':'',r.helpers||0,dt(r.created),r.lastActive?dt(r.lastActive):'']));else csv('opal-clinicians.csv',['first','last','email','phone','role','npi','sites','status','added','last_active'],rows.map(r=>[r.first,r.last,r.email,r.phone,r.role,r.npi,r.sites.map(siteName).join('; '),r.status,dt(r.created),r.lastActive?dt(r.lastActive):'']))});
+ all('[data-save]',b=>b.onclick=async()=>{const k=b.dataset.save,D=st.drawer,v=readDrawer();const j=await dirEdit({action:D.id?'update':'add',kind:k,id:D.id,...v},D.id?'Saved':k==='site'?'Site added':'Account added');if(!j)return;
+   if(!D.id&&k!=='site'){st.drawer={kind:k,id:j.out.id};const r=await dirEdit({action:'reset',kind:k,id:j.out.id});if(r)st.modal={type:'link',...r.out,welcome:true}}else if(!D.id){st.drawer={kind:k,id:j.out.id}}render()});
+ all('[data-reset]',b=>b.onclick=async()=>{const [k,id]=b.dataset.reset.split('|');const j=await dirEdit({action:'reset',kind:k,id});if(j){st.modal={type:'link',...j.out};render()}});
+ const act=async(kind,action,ids,label)=>{const one=ids.length===1,acc=(kind==='patient'?st.dir.patients:st.dir.clinicians).find(x=>x.id===ids[0]);const who=one&&acc?fullName(acc):`${ids.length} ${kind}s`;
+   if(action==='enable'){if(await dirEdit({action,kind,ids},'Enabled')){tbs(kind==='patient'?'pt':'cl').sel.clear();render()}return}
+   const ok=await askConfirm(action==='disable'?{title:`Disable ${who}?`,text:kind==='patient'?'They won’t be able to sign in, and their active shares pause. You can enable the account again later.':'They won’t be able to sign in or open shared records. You can enable the account again later.',ok:'Disable',reason:1,reasonPh:'e.g. left the clinic'}:{title:`Delete ${who}?`,text:kind==='patient'?'This removes the account for good. Make sure the patient has downloaded their records, or asked for deletion.':'This removes the clinician account for good. Disabling keeps their history instead.',ok:'Delete for good',danger:1,reason:1,reasonPh:'e.g. asked to be removed'});
+   if(!ok)return;if(await dirEdit({action,kind,ids,reason:ok.reason},action==='disable'?'Disabled':'Deleted')){tbs(kind==='patient'?'pt':'cl').sel.clear();if(action==='delete')st.drawer=null;render()}};
+ all('[data-one]',b=>b.onclick=()=>{const [k,a,id]=b.dataset.one.split('|');act(k,a,[id])});
+ all('[data-bulk]',b=>b.onclick=()=>{const [k,a]=b.dataset.bulk.split('|');act(k,a,[...tbs(k==='patient'?'pt':'cl').sel])});
+ all('[data-bulksite]',b=>b.onclick=()=>{if(!st.dir.sites.length)return toast('Add a site first');st.modal={type:'site',action:b.dataset.bulksite};render()});
+ on('[data-msite]','onclick',async()=>{const site=$('#msite').value,a=st.modal.action,ids=[...tbs('cl').sel];st.modal=null;if(await dirEdit({action:a,kind:'clinician',ids,site},a==='addToSite'?'Added to site':'Removed from site')){tbs('cl').sel.clear()}render()});
+ all('[data-unsite]',b=>b.onclick=async()=>{const [c,si]=b.dataset.unsite.split('|');if(await dirEdit({action:'removeFromSite',kind:'clinician',ids:[c],site:si},'Removed from site'))render()});
+ all('[data-addc]',b=>b.onclick=async()=>{const c=$('#addc').value;if(!c)return;if(await dirEdit({action:'addToSite',kind:'clinician',ids:[c],site:b.dataset.addc},'Added to site'))render()});
+ all('[data-delsite]',b=>b.onclick=async()=>{const s0=st.dir.sites.find(x=>x.id===b.dataset.delsite);const ok=await askConfirm({title:`Delete ${s0.name}?`,text:'Clinicians at this site stay, but lose access through it.',ok:'Delete site',danger:1});if(ok&&await dirEdit({action:'delete',kind:'site',id:s0.id},'Site deleted')){st.drawer=null;render()}});
+ all('[data-mksite]',b=>b.onclick=async()=>{const r=st.dir.requests.find(x=>x.id===b.dataset.mksite);if(await dirEdit({action:'add',kind:'site',name:r.org,type:'Clinic'},'Site created'))render()});
+ all('[data-approve]',b=>b.onclick=async()=>{const sites=readDrawer().sites;const j=await dirEdit({action:'approve',id:b.dataset.approve,sites});if(j){st.drawer={kind:'clinician',id:j.out.id};st.modal={type:'link',...j.out,welcome:true};render()}});
+ all('[data-decline]',b=>b.onclick=async()=>{const r=st.dir.requests.find(x=>x.id===b.dataset.decline);const ok=await askConfirm({title:`Decline ${r.name}?`,text:'The request is removed. They can ask again from the app.',ok:'Decline',danger:1,reason:1,reasonPh:'e.g. couldn’t confirm with the clinic'});if(ok&&await dirEdit({action:'decline',id:r.id,reason:ok.reason},'Request declined')){st.drawer=null;render()}});
+ on('[data-mclose]','onclick',()=>{const M=st.modal;st.modal=null;if(M?.res)M.res(null);render()});
+ on('[data-mok]','onclick',()=>{const M=st.modal;const reason=$('#mreason')?.value.trim()||'';st.modal=null;render();M.res({reason})});
+ on('[data-copy]','onclick',async()=>{const i=$('#lnk');try{await navigator.clipboard.writeText(i.value);toast('Link copied')}catch{i.select();toast('Press Cmd+C to copy')}});
+ on('#so','onclick',()=>signout());document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;st.sel.clear();st.drawer=null;st.tab==='log'?load():render()});
  on('#fr','onchange',e=>{const n=+e.target.value;if(n){st.f.to=today();st.f.from=addD(st.f.to,-(n-1));load()}});
  on('#ff','onchange',e=>{st.f.from=e.target.value;load()});on('#ft','onchange',e=>{st.f.to=e.target.value;load()});
  [['#fro','role'],['#fs','surface'],['#fo','org'],['#fe','event']].forEach(([s,k])=>on(s,'onchange',e=>{st.f[k]=e.target.value;st.page=0;render()}));

@@ -52,6 +52,7 @@ export function clean(raw, now = Date.now()) {
   return out;
 }
 
+import { getDir, publicDir, editDir, addRequest, checkReset, useReset } from './directory.mjs';
 const day = (t) => new Date(t).toISOString().slice(0, 10);
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const DEFAULT_CFG = { disabled: [], excludes: [], notes: [], aliases: {}, labels: {}, keepDays: 400 };
@@ -121,6 +122,17 @@ export async function handle(req, store, env = {}) {
     if (evs.length) await store.setJSON(`ev/${day(now)}/${now}-${Math.random().toString(36).slice(2, 8)}`, evs);
     return json({ ok: true, kept: evs.length });
   }
+  // ---- public: clinician access requests and password reset links ----
+  const ip = (req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim();
+  if (req.method === 'POST' && path === 'access-request') {
+    const b = await req.text(); if (b.length > 4000) return json({ ok: false }, 413);
+    try { await addRequest(store, JSON.parse(b), ip); return json({ ok: true }); } catch (e) { return json({ ok: false, err: e.message }, 400); }
+  }
+  if (path.startsWith('reset/')) {
+    const t = path.slice(6);
+    if (req.method === 'GET') { const g = await checkReset(store, t); return json(g ? { ok: true, kind: g.r.kind, first: g.a.first, welcome: !!g.r.welcome } : { ok: false }, g ? 200 : 404); }
+    if (req.method === 'POST') { const b = await req.json().catch(() => ({})); try { return json({ ok: true, ...(await useReset(store, t, b.password)) }); } catch (e) { return json({ ok: false, err: e.message }, 400); } }
+  }
   // ---- PathCheck admin ----
   if (!path.startsWith('admin')) return json({ ok: false, err: 'not found' }, 404);
   const user = env.ADMIN_USER, pass = env.ADMIN_PASSWORD || env.TELEMETRY_KEY;
@@ -132,7 +144,6 @@ export async function handle(req, store, env = {}) {
     const name = String(b.name || '').trim().slice(0, 60);
     if (!name) return json({ ok: false, err: 'Enter your name.' }, 400);
     // Slow down guessing: 8 failed tries from one address locks it out for 15 minutes.
-    const ip = (req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim();
     const lockKey = 'lock/' + ip.replace(/[^0-9a-fA-F:.]/g, '_');
     const lock = (await store.get(lockKey, { type: 'json' })) || { n: 0, t: 0 };
     if (lock.n >= 8 && Date.now() - lock.t < 15 * 6e4) return json({ ok: false, err: 'Too many tries. Wait 15 minutes and try again.' }, 429);
@@ -154,6 +165,12 @@ export async function handle(req, store, env = {}) {
     const from = url.searchParams.get('from') || day(Date.now() - 29 * 864e5);
     const evs = await readEvents(store, cfg, from, to, url.searchParams.get('raw') === '1');
     return json({ ok: true, from, to, events: evs, cfg, catalog: Object.fromEntries(Object.entries(EVENTS).map(([k, v]) => [k, Object.keys(v)])) });
+  }
+  if (req.method === 'GET' && sub === 'dir') return json({ ok: true, ...publicDir(await getDir(store)) });
+  if (req.method === 'POST' && sub === 'dir') {
+    const b = await req.json().catch(() => ({}));
+    try { const r = await editDir(store, b, who.n); const { kind, ...rest } = r.detail; await audit(store, who.n, `${b.action} ${kind || ''}`.trim(), rest); return json({ ok: true, dir: r.dir, out: r.out }); }
+    catch (e) { return json({ ok: false, err: e.message }, 400); }
   }
   if (req.method === 'GET' && sub === 'audit') {
     const { blobs } = await store.list({ prefix: 'audit/' });
