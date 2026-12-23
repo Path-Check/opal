@@ -123,14 +123,26 @@ export async function handle(req, store, env = {}) {
   }
   // ---- PathCheck admin ----
   if (!path.startsWith('admin')) return json({ ok: false, err: 'not found' }, 404);
-  const secret = env.TELEMETRY_KEY;
-  if (!secret) return json({ ok: false, err: 'Admin access is off. Set TELEMETRY_KEY in Netlify to turn it on.' }, 503);
+  const user = env.ADMIN_USER, pass = env.ADMIN_PASSWORD || env.TELEMETRY_KEY;
+  if (!user || !pass) return json({ ok: false, err: 'Admin access is off. Set ADMIN_USER and ADMIN_PASSWORD in Netlify to turn it on.' }, 503);
+  const secret = (env.ADMIN_TOKEN_SECRET || '') + '|' + pass; // changing the password signs everyone out
   const sub = path.replace(/^admin\/?/, '');
   if (req.method === 'POST' && sub === 'login') {
     const b = await req.json().catch(() => ({}));
     const name = String(b.name || '').trim().slice(0, 60);
     if (!name) return json({ ok: false, err: 'Enter your name.' }, 400);
-    if (!sameKey(String(b.key || ''), secret)) { await audit(store, name, 'sign-in failed', {}); return json({ ok: false, err: 'Wrong admin password.' }, 403); }
+    // Slow down guessing: 8 failed tries from one address locks it out for 15 minutes.
+    const ip = (req.headers.get('x-nf-client-connection-ip') || req.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim();
+    const lockKey = 'lock/' + ip.replace(/[^0-9a-fA-F:.]/g, '_');
+    const lock = (await store.get(lockKey, { type: 'json' })) || { n: 0, t: 0 };
+    if (lock.n >= 8 && Date.now() - lock.t < 15 * 6e4) return json({ ok: false, err: 'Too many tries. Wait 15 minutes and try again.' }, 429);
+    const good = sameKey(String(b.user || ''), user) & sameKey(String(b.key || ''), pass);
+    if (!good) {
+      await store.setJSON(lockKey, { n: Date.now() - lock.t < 15 * 6e4 ? lock.n + 1 : 1, t: Date.now() });
+      await audit(store, name, 'sign-in failed', {});
+      return json({ ok: false, err: 'Wrong username or password.' }, 403);
+    }
+    await store.delete(lockKey);
     await audit(store, name, 'signed in', {});
     return json({ ok: true, token: await makeToken(secret, name), name });
   }

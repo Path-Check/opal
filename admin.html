@@ -84,7 +84,7 @@ function seed(store){const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const 
   if(d===40)for(let i=0;i<25;i++)ev('record_added',{src:'photo'},'patient','testphone0000000');
   store.m.set(`ev/${day}/${new Date(day).getTime()}-seed`,JSON.stringify(evs))}}
 async function api(method,path,body){
- if(st.sample){if(!mem){mem=memStore();seed(mem)}const r=await handle(new Request('https://sample/api/t'+path,{method,body:body?JSON.stringify(body):undefined,headers:st.tok?{authorization:'Bearer '+st.tok}:{}}),mem,{TELEMETRY_KEY:'sample'});return r.json()}
+ if(st.sample){if(!mem){mem=memStore();seed(mem)}const r=await handle(new Request('https://sample/api/t'+path,{method,body:body?JSON.stringify(body):undefined,headers:st.tok?{authorization:'Bearer '+st.tok}:{}}),mem,{ADMIN_USER:'sample',ADMIN_PASSWORD:'sample'});return r.json()}
  const r=await fetch('/api/t'+path,{method,body:body?JSON.stringify(body):undefined,headers:{'content-type':'application/json',...(st.tok?{authorization:'Bearer '+st.tok}:{})},cache:'no-store'});
  const j=await r.json().catch(()=>({ok:false,err:'Error '+r.status}));if(r.status===401){signout(j.err);throw new Error(j.err)}return j}
 
@@ -92,12 +92,13 @@ async function api(method,path,body){
 function loginView(){app.innerHTML=`<div class="login"><div class="logo"><span class="dot"></span>opal <span class="pill dark" style="font:600 11px Inter">PathCheck admin</span></div>
  <h1>Sign in</h1><p class="muted sm" style="margin:0 0 16px">For PathCheck staff only. Patients and clinicians can't reach this page from the app.</p>
  ${st.err?`<div class="err">${esc(st.err)}</div>`:''}
- <form class="stack" id="lf"><label class="f">Your name (shown in the activity log)<input id="ln" required autocomplete="name" value="${esc(st.name)}"></label>
- <label class="f">Admin password<input id="lk" type="password" required autocomplete="current-password"></label>
+ <form class="stack" id="lf"><label class="f">Username<input id="lu" required autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+ <label class="f">Password<input id="lk" type="password" required autocomplete="current-password"></label>
+ <label class="f">Your name (shown in the activity log)<input id="ln" required autocomplete="name" value="${esc(st.name)}"></label>
  <button class="btn pri" type="submit">Sign in</button></form>
  <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px"><button class="btn" id="smp" type="button" style="width:100%">Preview with sample data</button><p class="muted xs" style="margin:6px 0 0">Runs the dashboard on made-up data in this browser only. Nothing is saved.</p></div></div>`;
- $('#lf').onsubmit=async e=>{e.preventDefault();st.err='';st.sample=false;try{const j=await api('POST','/admin/login',{name:$('#ln').value,key:$('#lk').value});if(!j.ok){st.err=j.err;return loginView()}st.tok=j.token;st.name=j.name;sessionStorage.setItem('opal-admin',JSON.stringify({tok:st.tok,name:st.name}));load()}catch(x){st.err=x.message||'Could not reach the server.';loginView()}};
- $('#smp').onclick=async()=>{st.sample=true;mem=null;const j=await api('POST','/admin/login',{name:'Sample admin',key:'sample'});st.tok=j.token;st.name='Sample admin';load()}}
+ $('#lf').onsubmit=async e=>{e.preventDefault();st.err='';st.sample=false;try{const j=await api('POST','/admin/login',{user:$('#lu').value.trim(),key:$('#lk').value,name:$('#ln').value});if(!j.ok){st.err=j.err;return loginView()}st.tok=j.token;st.name=j.name;sessionStorage.setItem('opal-admin',JSON.stringify({tok:st.tok,name:st.name}));load()}catch(x){st.err=x.message||'Could not reach the server.';loginView()}};
+ $('#smp').onclick=async()=>{st.sample=true;mem=null;const j=await api('POST','/admin/login',{user:'sample',key:'sample',name:'Sample admin'});st.tok=j.token;st.name='Sample admin';load()}}
 function signout(msg){st.tok=null;st.data=null;st.sample=false;mem=null;sessionStorage.removeItem('opal-admin');st.err=msg||'';loginView()}
 
 /* ---------- data ---------- */
